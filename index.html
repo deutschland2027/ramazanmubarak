@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پورتال جامع ماه مبارک رمضان</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --bg-primary: #0a192f;
+            --bg-secondary: #112240;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --emerald: #0f766e;
+            --text-main: #e6f1ff;
+            --text-muted: #8892b0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #061020 0%, #0f3433 100%);
+            border-bottom: 2px solid var(--gold);
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--gold-light);
+            font-size: 0.95rem;
+        }
+
+        /* Live Clock & Countdown */
+        .clock-bar {
+            background: var(--bg-secondary);
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .clock-box span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .clock-box strong {
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 2-Row Horizontal Grid Cards */
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-btn {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 12px;
+            padding: 18px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-main);
+        }
+
+        .card-btn:hover, .card-btn.active {
+            background: linear-gradient(145deg, #132c4e, #0f4c45);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-btn .icon {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .card-btn h3 {
+            font-size: 1rem;
+            color: var(--gold-light);
+        }
+
+        /* Details Display Area */
+        .detail-panel {
+            display: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--gold);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .detail-panel.open {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .detail-header h2 {
+            color: var(--gold);
+            font-size: 1.25rem;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+        }
+
+        /* Dua Box */
+        .dua-box {
+            background: rgba(10, 25, 47, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-right: 4px solid var(--gold);
+        }
+
+        .arabic {
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        /* Tasbih Counter */
+        .tasbih-area {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .zikr-select {
+            padding: 10px;
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .counter-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #0f766e 0%, #0a192f 100%);
+            border: 4px solid var(--gold);
+            margin: 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            transition: transform 0.1s;
+        }
+
+        .counter-circle:active {
+            transform: scale(0.95);
+        }
+
+        .reset-btn {
+            background: #991b1b;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Zakat Calculator */
+        .calc-group {
+            margin-bottom: 12px;
+        }
+
+        .calc-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--gold-light);
+        }
+
+        .calc-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: var(--bg-primary);
+            color: #fff;
+        }
+
+        .calc-btn {
+            background: var(--gold);
+            color: #061020;
+            font-weight: bold;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(15, 118, 110, 0.3);
+            border: 1px solid var(--emerald);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--gold-light);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌙 ماه مبارک رمضان کریم</h1>
+    <p>مجموعه اوقات شرعی، ادعیه روزانه، تسبیح‌شمار و محاسبه زکات</p>
+</header>
+
+<div class="container">
+    <!-- Live Time Bar -->
+    <div class="clock-bar">
+        <div class="clock-box">
+            <span>ساعت فعلی</span>
+            <strong id="live-clock">--:--:--</strong>
+        </div>
+        <div class="clock-box">
+            <span>اذان صبح (نمونه)</span>
+            <strong>04:45</strong>
+        </div>
+        <div class="clock-box">
+            <span>اذان مغرب / افطار</span>
+            <strong>18:20</strong>
+        </div>
+    </div>
+
+    <!-- 2-Column Grid Menu -->
+    <div class="grid-menu">
+        <div class="card-btn" onclick="toggleSection('timetable', this)">
+            <span class="icon">🕌</span>
+            <h3>جدول اوقات سحر و افطار</h3>
+        </div>
+        <div class="card-btn" onclick="toggleSection('duas', this)">
+            <span class="icon">🤲</span>
+            <h3>دعاهای سحر، افطار و روزانه</h3>
+        </div>
+        <div class="card-btn" onclick="toggleSection('tasbih', this)">
+            <span class="icon">📿</span>
+            <h3>تسبیح‌شمار دیجیتال</h3>
+        </div>
+        <div class="card-btn" onclick="toggleSection('zakat', this)">
+            <span class="icon">💰</span>
+            <h3>محاسبه زکات و فطریه</h3>
+        </div>
+    </div>
+
+    <!-- Section 1: Timetable -->
+    <div id="timetable" class="detail-panel">
+        <div class="detail-header">
+            <h2>🕌 جدول اوقات شرعی دهه اول رمضان</h2>
+            <button class="close-btn" onclick="closeAll()">بستن ✕</button>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">توجه: این ساعات نمونه هستند و می‌توانید بر اساس شهر خود در کد تغییر دهید.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>روز رمضان</th>
+                    <th>پایان سحر (اذان صبح)</th>
+                    <th>اذان ظهر</th>
+                    <th>وقت افطار (مغرب)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>اول</td><td>04:45</td><td>12:15</td><td>18:20</td></tr>
+                <tr><td>دوم</td><td>04:44</td><td>12:15</td><td>18:21</td></tr>
+                <tr><td>سوم</td><td>04:42</td><td>12:14</td><td>18:22</td></tr>
+                <tr><td>چهارم</td><td>04:41</td><td>12:14</td><td>18:23</td></tr>
+                <tr><td>پنجم</td><td>04:39</td><td>12:14</td><td>18:24</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Section 2: Duas -->
+    <div id="duas" class="detail-panel">
+        <div class="detail-header">
+            <h2>🤲 دعاهای مهم ماه مبارک رمضان</h2>
+            <button class="close-btn" onclick="closeAll()">بستن ✕</button>
+        </div>
+        <div class="dua-box">
+            <h4 style="color: var(--gold); margin-bottom: 5px;">نیت روزه (سحر):</h4>
+            <p class="arabic">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</p>
+            <p>ترجمه: نیت کردم که فردا روزه ماه رمضان بگیرم.</p>
+        </div>
+        <div class="dua-box">
+            <h4 style="color: var(--gold); margin-bottom: 5px;">دعای هنگام افطار:</h4>
+            <p class="arabic">اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</p>
+            <p>ترجمه: خداوندا! برای تو روزه گرفتم و با روزی تو افطار کردم.</p>
+        </div>
+        <div class="dua-box">
+            <h4 style="color: var(--gold); margin-bottom: 5px;">دعای شب قدر:</h4>
+            <p class="arabic">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p>
+            <p>ترجمه: پروردگارا! تو بسیار بخشنده‌ای و بخشش را دوست داری، پس مرا ببخش.</p>
+        </div>
+    </div>
+
+    <!-- Section 3: Tasbih -->
+    <div id="tasbih" class="detail-panel">
+        <div class="detail-header">
+            <h2>📿 تسبیح‌شمار دیجیتال</h2>
+            <button class="close-btn" onclick="closeAll()">بستن ✕</button>
+        </div>
+        <div class="tasbih-area">
+            <select class="zikr-select" id="zikr-list" onchange="resetCounter()">
+                <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ</option>
+                <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ</option>
+                <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ</option>
+                <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</option>
+                <option value="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ">صلوات بر پیامبر (ص)</option>
+            </select>
+            <p id="current-zikr-text" style="color: var(--gold-light); font-size: 1.2rem;">سُبْحَانَ اللَّهِ</p>
+            <div class="counter-circle" onclick="incrementCounter()" id="count-display">0</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">برای شمارش روی دایره کلیک کنید</p>
+            <button class="reset-btn" onclick="resetCounter()">صفر کردن شمارنده</button>
+        </div>
+    </div>
+
+    <!-- Section 4: Zakat Calculator -->
+    <div id="zakat" class="detail-panel">
+        <div class="detail-header">
+            <h2>💰 محاسبه‌گر زکات مال (۲.۵٪)</h2>
+            <button class="close-btn" onclick="closeAll()">بستن ✕</button>
+        </div>
+        <div class="calc-group">
+            <label>مجموع پول نقد، طلا و سرمایه پس‌انداز شده (که یک سال از آن گذشته است):</label>
+            <input type="number" id="wealth-input" placeholder="مثلاً: 100000">
+        </div>
+        <button class="calc-btn" onclick="calculateZakat()">محاسبه مقدار زکات</button>
+        <div class="result-box" id="zakat-result">مقدار زکات واجب شما اینجا نمایش داده می‌شود.</div>
+    </div>
+</div>
+
+<footer>
+    <p>طراحی شده ویژه ماه مبارک رمضان • التماس دعا</p>
+</footer>
+
+<script>
+    // Live Clock
+    function updateClock() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('fa-IR', { hour12: false });
+        document.getElementById('live-clock').textContent = timeString;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Accordion Card Toggle (Opens clicked section, closes others)
+    function toggleSection(sectionId, btnElement) {
+        const targetPanel = document.getElementById(sectionId);
+        const isAlreadyOpen = targetPanel.classList.contains('open');
+
+        closeAll();
+
+        if (!isAlreadyOpen) {
+            targetPanel.classList.add('open');
+            btnElement.classList.add('active');
+        }
+    }
+
+    function closeAll() {
+        document.querySelectorAll('.detail-panel').forEach(panel => {
+            panel.classList.remove('open');
+        });
+        document.querySelectorAll('.card-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+    }
+
+    // Tasbih Logic
+    let count = 0;
+    function incrementCounter() {
+        count++;
+        document.getElementById('count-display').textContent = count;
+    }
+
+    function resetCounter() {
+        count = 0;
+        document.getElementById('count-display').textContent = count;
+        const selectedZikr = document.getElementById('zikr-list').value;
+        document.getElementById('current-zikr-text').textContent = selectedZikr;
+    }
+
+    // Zakat Calculator Logic
+    function calculateZakat() {
+        const wealth = parseFloat(document.getElementById('wealth-input').value);
+        const resultBox = document.getElementById('zakat-result');
+        
+        if (isNaN(wealth) || wealth <= 0) {
+            resultBox.textContent = "لطفاً یک مبلغ معتبر وارد کنید.";
+            return;
+        }
+        
+        const zakatAmount = wealth * 0.025;
+        resultBox.textContent = `مقدار زکات واجب شما (۲.۵٪): ${zakatAmount.toLocaleString('fa-IR')}`;
+    }
+</script>
+
+</body>
+</html>
