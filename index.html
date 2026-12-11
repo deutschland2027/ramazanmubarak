@@ -155,14 +155,14 @@
             color: var(--accent-gold-soft);
         }
 
-        /* Detail Panel */
+        /* Detail Panel (Stays open when switching to other sections) */
         .detail-panel {
             display: none;
             background: var(--bg-panel);
             border: 1px solid var(--accent-gold);
             border-radius: 14px;
             padding: 18px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .detail-panel.open {
@@ -450,7 +450,7 @@
 
 <header>
     <h1>🌙 پورتال جامع اسلامی و رمضان</h1>
-    <p>همه بخش‌ها در یک جا • بدون نیاز به مراجعه به سایت‌های دیگر • تهیه شده توسط KING ASAD</p>
+    <p>هر بخش باز بماند تا راحت به بخش دیگر بروید • تهیه شده توسط KING ASAD</p>
 </header>
 
 <div class="top-actions">
@@ -474,47 +474,111 @@
 </div>
 
 <div class="container">
-    <!-- 2-Column Grid Menu (All Sections Preserved) -->
+    <!-- 2-Column Grid Menu -->
     <div class="grid-menu">
-        <div class="card-btn" onclick="openPanel('prayer-times-panel', this)">
+        <div class="card-btn" id="card-ramadan-guide" onclick="togglePanel('ramadan-guide-panel', this)">
+            <span class="icon">🌙</span>
+            <h3>رمضان، تاریخ دقیق و عید سعید فطر</h3>
+        </div>
+        <div class="card-btn" id="card-prayer-times" onclick="togglePanel('prayer-times-panel', this)">
             <span class="icon">🕌</span>
             <h3>۵ وقت نماز و سحر (آلمان)</h3>
         </div>
-        <div class="card-btn" onclick="openPanel('quran-juz-panel', this)">
+        <div class="card-btn" id="card-quran-juz" onclick="togglePanel('quran-juz-panel', this)">
             <span class="icon">📖</span>
             <h3>۳۰ پاره قرآن کریم با ترجمه و خوانش</h3>
         </div>
-        <div class="card-btn" onclick="openPanel('quran-reciters-panel', this)">
+        <div class="card-btn" id="card-quran-reciters" onclick="togglePanel('quran-reciters-panel', this)">
             <span class="icon">🎧</span>
             <h3>تلاوت ۳۰ پاره با قاریان مشهور</h3>
         </div>
-        <div class="card-btn" onclick="openPanel('kalimas-panel', this)">
+        <div class="card-btn" id="card-kalimas" onclick="togglePanel('kalimas-panel', this)">
             <span class="icon">🕋</span>
             <h3>شش کلمه با معنی</h3>
         </div>
-        <div class="card-btn" onclick="openPanel('how-to-pray-panel', this)">
+        <div class="card-btn" id="card-how-to-pray" onclick="togglePanel('how-to-pray-panel', this)">
             <span class="icon">🧎</span>
             <h3>طریقه نماز خواندن و نیت</h3>
         </div>
-        <div class="card-btn" onclick="openPanel('other-prayers-panel', this)">
-            <span class="icon">🌙</span>
+        <div class="card-btn" id="card-other-prayers" onclick="togglePanel('other-prayers-panel', this)">
+            <span class="icon">✨</span>
             <h3>نماز عید، جمعه، جنازه و سایر نمازها</h3>
         </div>
-        <div class="card-btn" onclick="openPanel('duas-panel', this)">
+        <div class="card-btn" id="card-duas" onclick="togglePanel('duas-panel', this)">
             <span class="icon">🤲</span>
             <h3>دعاهای جامع (رمضان، روزانه و حاجات)</h3>
         </div>
-        <div class="card-btn" onclick="openPanel('quran-qa-panel', this)">
+        <div class="card-btn" id="card-quran-qa" onclick="togglePanel('quran-qa-panel', this)">
             <span class="icon">❓</span>
             <h3>پرسش و پاسخ طبق قرآن کریم</h3>
         </div>
-        <div class="card-btn" onclick="openPanel('tasbih-panel', this)">
+        <div class="card-btn" id="card-tasbih" onclick="togglePanel('tasbih-panel', this)">
             <span class="icon">📿</span>
             <h3>تسبیح‌شمار دیجیتال</h3>
         </div>
-        <div class="card-btn" onclick="openPanel('zakat-panel', this)">
+        <div class="card-btn" id="card-zakat" onclick="togglePanel('zakat-panel', this)">
             <span class="icon">💰</span>
             <h3>محاسبه زکات مال (€)</h3>
+        </div>
+    </div>
+
+    <!-- NEW SECTION: Ramadan Dates, Eid al-Fitr, Suhoor/Iftar by Country & Characteristics -->
+    <div id="ramadan-guide-panel" class="detail-panel">
+        <div class="panel-head">
+            <h2>🌙 تاریخ دقیق رمضان، عید سعید فطر، سحر/افطار و مشخصات رمضان</h2>
+            <button class="close-btn" onclick="closeSinglePanel('ramadan-guide-panel', 'card-ramadan-guide')">بستن ✕</button>
+        </div>
+
+        <div class="item-box">
+            <div class="item-title">📅 تاریخ دقیق شروع رمضان و عید سعید فطر (۱۴۴۸ هجری قمری / ۲۰۲۷ میلادی)</div>
+            <div class="meaning">
+                • <strong>آغاز ماه رمضان ۱۴۴۸:</strong> پیش‌بینی شده دوشنبه <strong>۸ فبروری ۲۰۲۷</strong> (۱۹ دلو ۱۴۰۵) — شب نخست تراویح شامگاه یکشنبه ۷ فبروری ۲۰۲۷.<br>
+                • <strong>شب قدر (شب بیست‌وهفتم):</strong> شامگاه جمعه ۵ یا شنبه ۶ مارچ ۲۰۲۷.<br>
+                • <strong>پایان روزه‌داری و عید سعید فطر (۱ شوال ۱۴۴۸):</strong> پیش‌بینی شده سه‌شنبه <strong>۹ مارچ ۲۰۲۷</strong> یا چهارشنبه <strong>۱۰ مارچ ۲۰۲۷</strong> (بسته به رؤیت هلال و ۲۹ یا ۳۰ روزه بودن ماه رمضان).
+            </div>
+            <div class="note">توجه: آغاز و پایان قطعی ماه قمری همواره به رؤیت هلال و اعلام مراجع رسمی و مساجد محلی بستگی دارد.</div>
+        </div>
+
+        <div class="item-box">
+            <div class="item-title">🌍 اوقات سحری و افطاری به وقت آلمان و کشورهای مختلف</div>
+            <label for="world-country-select">کشور یا شهر مورد نظر را انتخاب کنید:</label>
+            <select id="world-country-select" onchange="fetchWorldSuhoorIftar()">
+                <option value="Berlin|Germany">آلمان — برلین (Berlin)</option>
+                <option value="Munich|Germany">آلمان — مونیخ (München)</option>
+                <option value="Cologne|Germany">آلمان — کلن (Köln)</option>
+                <option value="Kabul|Afghanistan">افغانستان — کابل (Kabul)</option>
+                <option value="Herat|Afghanistan">افغانستان — هرات (Herat)</option>
+                <option value="Tehran|Iran">ایران — تهران (Tehran)</option>
+                <option value="Mashhad|Iran">ایران — مشهد (Mashhad)</option>
+                <option value="Istanbul|Turkey">ترکیه — استانبول (Istanbul)</option>
+                <option value="Mecca|Saudi Arabia">عربستان سعودی — مکه مکرمه</option>
+                <option value="Vienna|Austria">اتریش — وین (Vienna)</option>
+            </select>
+            <div id="world-iftar-status" class="note">در حال دریافت وقت سحر و افطار...</div>
+            <div class="prayer-grid" style="margin-top:10px;">
+                <div class="prayer-box highlight">
+                    <span>پایان سحری (امساک)</span>
+                    <strong id="world-imsak">--:--</strong>
+                </div>
+                <div class="prayer-box">
+                    <span>نماز صبح (فجر)</span>
+                    <strong id="world-fajr">--:--</strong>
+                </div>
+                <div class="prayer-box highlight">
+                    <span>وقت افطاری (مغرب)</span>
+                    <strong id="world-maghrib">--:--</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="item-box">
+            <div class="item-title">✨ مشخصات و ویژگی‌های مهم ماه مبارک رمضان</div>
+            <div class="meaning">
+                • <strong>روزه‌داری از صبح صادق تا غروب:</strong> خودداری از خوردن و آشامیدن و امور مبطل روزه برای تهذیب نفس و تقوا.<br>
+                • <strong>ماه نزول قرآن و تلاوت:</strong> ویژه بودن رمضان به دلیل نزول قرآن و سفارش به تلاوت و تدبر در آیات الهی.<br>
+                • <strong>شب قدر و دهه آخر:</strong> شب قدر که از هزار ماه بهتر است، عمدتاً در شب‌های فرد دهه پایانی رمضان جست‌وجو می‌شود.<br>
+                • <strong>صدقة الفطر و نماز عید:</strong> پرداخت فطریه پیش از نماز عید سعید فطر برای تکمیل روزه و کمک به نیازمندان.
+            </div>
         </div>
     </div>
 
@@ -522,7 +586,7 @@
     <div id="prayer-times-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🕌 اوقات ۵ نماز و سحر شهرهای آلمان</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('prayer-times-panel', 'card-prayer-times')">بستن ✕</button>
         </div>
 
         <label for="german-city">شهر مورد نظر در آلمان را انتخاب کنید:</label>
@@ -581,7 +645,7 @@
     <div id="quran-juz-panel" class="detail-panel">
         <div class="panel-head">
             <h2>📖 ۳۰ پاره قرآن کریم با ترجمه و خوانش آیه</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('quran-juz-panel', 'card-quran-juz')">بستن ✕</button>
         </div>
         <div class="note" style="margin-bottom:10px;">پاره مورد نظر را بزنید و در صورت نیاز به شنیدن آیه، روی «🔊 خواندن آیه» کلیک کنید.</div>
         <div class="juz-grid" id="juz-list-1"></div>
@@ -600,7 +664,7 @@
     <div id="quran-reciters-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🎧 تلاوت ۳۰ پاره با قاریان مشهور و ترجمه</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('quran-reciters-panel', 'card-quran-reciters')">بستن ✕</button>
         </div>
 
         <label for="reciter-select">انتخاب قاری:</label>
@@ -633,7 +697,7 @@
     <div id="kalimas-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🕋 شش کلمه طیبه با معنی</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('kalimas-panel', 'card-kalimas')">بستن ✕</button>
         </div>
 
         <div class="item-box">
@@ -677,7 +741,7 @@
     <div id="how-to-pray-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🧎 طریقه نماز خواندن و نیت کردن</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('how-to-pray-panel', 'card-how-to-pray')">بستن ✕</button>
         </div>
 
         <div class="tabs-row">
@@ -730,7 +794,7 @@
     <div id="other-prayers-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🌙 نماز عید، جمعه، جنازه و نمازهای مختلف</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('other-prayers-panel', 'card-other-prayers')">بستن ✕</button>
         </div>
 
         <div class="item-box">
@@ -758,7 +822,7 @@
     <div id="duas-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🤲 مجموعه دعاهای اسلامی و رمضانی</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('duas-panel', 'card-duas')">بستن ✕</button>
         </div>
 
         <div class="item-box">
@@ -790,7 +854,7 @@
     <div id="quran-qa-panel" class="detail-panel">
         <div class="panel-head">
             <h2>❓ پرسش و پاسخ طبق قرآن کریم</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('quran-qa-panel', 'card-quran-qa')">بستن ✕</button>
         </div>
 
         <div class="quick-questions">
@@ -812,7 +876,7 @@
     <div id="tasbih-panel" class="detail-panel">
         <div class="panel-head">
             <h2>📿 تسبیح‌شمار دیجیتال</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('tasbih-panel', 'card-tasbih')">بستن ✕</button>
         </div>
         <div style="text-align:center;">
             <select id="zikr-select" onchange="resetCounter()" style="max-width:320px;">
@@ -830,7 +894,7 @@
     <div id="zakat-panel" class="detail-panel">
         <div class="panel-head">
             <h2>💰 محاسبه زکات مال (۲.۵٪)</h2>
-            <button class="close-btn" onclick="closePanels()">بستن ✕</button>
+            <button class="close-btn" onclick="closeSinglePanel('zakat-panel', 'card-zakat')">بستن ✕</button>
         </div>
         <label>مجموع سرمایه پس‌انداز شده سالانه (به یورو):</label>
         <input type="number" id="wealth-input" placeholder="مثلاً: 5000">
@@ -874,27 +938,65 @@
     setInterval(updateDateTime, 1000);
     updateDateTime();
 
-    // 2. Navigation
-    function openPanel(panelId, cardEl) {
+    // 2. Toggle Panel WITHOUT closing other open panels
+    function togglePanel(panelId, cardEl) {
         const panel = document.getElementById(panelId);
-        const alreadyOpen = panel.classList.contains('open');
-        closePanels();
-        if (!alreadyOpen) {
-            panel.classList.add('open');
-            if (cardEl) cardEl.classList.add('active');
+        const willOpen = !panel.classList.contains('open');
+        panel.classList.toggle('open', willOpen);
+        if (cardEl) cardEl.classList.toggle('active', willOpen);
+
+        if (willOpen) {
             panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             if (panelId === 'prayer-times-panel') {
                 fetchGermanyPrayerTimes();
+            } else if (panelId === 'ramadan-guide-panel') {
+                fetchWorldSuhoorIftar();
             }
         }
     }
 
-    function closePanels() {
-        document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('open'));
-        document.querySelectorAll('.card-btn').forEach(b => b.classList.remove('active'));
+    function closeSinglePanel(panelId, cardId) {
+        const panel = document.getElementById(panelId);
+        const card = document.getElementById(cardId);
+        if (panel) panel.classList.remove('open');
+        if (card) card.classList.remove('active');
     }
 
-    // 3. Prayer Times (with offline fallback cache)
+    // 3. World Suhoor & Iftar by Country/City
+    async function fetchWorldSuhoorIftar() {
+        const val = document.getElementById('world-country-select').value;
+        const [city, country] = val.split('|');
+        const statusEl = document.getElementById('world-iftar-status');
+        const cacheKey = `world_${city}_${country}`;
+        statusEl.textContent = `در حال دریافت وقت سحری و افطاری برای ${city} (${country})...`;
+
+        try {
+            const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=3`);
+            const data = await res.json();
+            if (data.code === 200) {
+                localStorage.setItem(cacheKey, JSON.stringify(data.data.timings));
+                renderWorldTimings(data.data.timings);
+                statusEl.textContent = `✅ وقت سحر و افطار برای ${city} (${country}) به‌روزرسانی شد.`;
+                return;
+            }
+        } catch (e) {}
+
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+            renderWorldTimings(JSON.parse(cached));
+            statusEl.textContent = `📴 نمایش آخرین وقت ذخیره شده برای ${city} (حالت آفلاین).`;
+        } else {
+            statusEl.textContent = `در حالت آفلاین، پس از یک‌بار اتصال اینترنت، اوقات ${city} ذخیره می‌شود.`;
+        }
+    }
+
+    function renderWorldTimings(t) {
+        document.getElementById('world-imsak').textContent = t.Imsak || '--:--';
+        document.getElementById('world-fajr').textContent = t.Fajr || '--:--';
+        document.getElementById('world-maghrib').textContent = t.Maghrib || '--:--';
+    }
+
+    // 4. Germany Prayer Times
     async function fetchGermanyPrayerTimes() {
         const city = document.getElementById('german-city').value;
         const statusEl = document.getElementById('prayer-status');
@@ -931,7 +1033,7 @@
         document.getElementById('time-isha').textContent = t.Isha || '--:--';
     }
 
-    // 4. Juz Buttons & Offline Cache for Loaded Juz
+    // 5. Juz Buttons & Offline Cache for Loaded Juz
     function initJuzButtons() {
         const l1 = document.getElementById('juz-list-1');
         const l2 = document.getElementById('juz-list-2');
@@ -1086,7 +1188,7 @@
         }
     }
 
-    // 5. Sub-tabs, Q&A, Tasbih, Zakat
+    // 6. Sub-tabs, Q&A, Tasbih, Zakat
     function switchPrayTab(tabName, btnEl) {
         document.querySelectorAll('#how-to-pray-panel .sub-tab').forEach(b => b.classList.remove('active'));
         btnEl.classList.add('active');
@@ -1181,7 +1283,7 @@
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         const swBlob = new Blob([`
-            const CACHE = 'king-asad-islamic-v2';
+            const CACHE = 'king-asad-islamic-v3';
             self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
             self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./')))));
         `], { type: 'application/javascript' });
