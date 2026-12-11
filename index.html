@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b3b32">
-    <title id="page-title">پورتال جامع اسلامی و رمضان - KING ASAD</title>
+    <title id="page-title">موضوعات اسلامی و اوقات شرعی نمازها - KING ASAD</title>
     <style>
         :root {
             --bg-main: #06131c;
@@ -32,14 +32,13 @@
             padding-bottom: 50px;
         }
 
-        /* Cover Header */
         header.hero-cover {
             position: relative;
             background-image: url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1400&q=80');
             background-size: cover;
             background-position: center;
-            border-bottom: 2px solid var(--accent-gold);
-            min-height: 230px;
+            border-bottom: 3px solid var(--accent-gold);
+            min-height: 240px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -48,9 +47,9 @@
 
         .hero-overlay {
             width: 100%;
-            min-height: 230px;
+            min-height: 240px;
             background: linear-gradient(135deg, rgba(4, 13, 19, 0.86) 0%, rgba(11, 59, 50, 0.82) 100%);
-            padding: 24px 15px;
+            padding: 26px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -59,24 +58,24 @@
 
         header h1 {
             color: var(--accent-gold);
-            font-size: 1.5rem;
+            font-size: 1.55rem;
             margin-bottom: 6px;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
         }
 
         header p {
             color: var(--accent-gold-soft);
-            font-size: 0.9rem;
-            margin-bottom: 8px;
+            font-size: 0.92rem;
+            margin-bottom: 10px;
         }
 
         .cover-creator {
-            background: rgba(216, 178, 76, 0.16);
+            background: rgba(216, 178, 76, 0.18);
             border: 1px solid var(--accent-gold);
             color: var(--accent-gold-soft);
-            padding: 4px 14px;
+            padding: 5px 16px;
             border-radius: 20px;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: bold;
         }
 
@@ -182,6 +181,12 @@
             margin-bottom: 18px;
         }
 
+        @media (min-width: 768px) {
+            .grid-menu {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
         .card-btn {
             background: var(--bg-panel);
             border: 1px solid var(--border-soft);
@@ -270,15 +275,6 @@
             font-size: 1rem;
         }
 
-        .arabic {
-            font-size: 1.25rem;
-            color: #ffffff;
-            margin-bottom: 7px;
-            line-height: 2;
-            direction: rtl;
-            text-align: right;
-        }
-
         .meaning {
             color: var(--accent-gold-soft);
             font-size: 0.92rem;
@@ -288,29 +284,6 @@
             color: var(--text-dim);
             font-size: 0.85rem;
             margin-top: 5px;
-        }
-
-        .tabs-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .sub-tab {
-            background: var(--bg-main);
-            color: var(--accent-gold-soft);
-            border: 1px solid var(--border-soft);
-            padding: 7px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-
-        .sub-tab.active {
-            background: var(--accent-gold);
-            color: #06131c;
-            font-weight: bold;
         }
 
         select, input[type="text"], input[type="number"] {
@@ -404,7 +377,7 @@
 
         .table-wrap {
             overflow-x: auto;
-            max-height: 460px;
+            max-height: 420px;
             overflow-y: auto;
             margin-top: 12px;
             border: 1px solid var(--border-soft);
@@ -435,110 +408,6 @@
             background: rgba(216, 178, 76, 0.2);
             color: var(--accent-gold-soft);
             font-weight: bold;
-        }
-
-        tr.qadr-row {
-            background: rgba(20, 122, 102, 0.18);
-        }
-
-        .juz-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-            gap: 7px;
-            margin-bottom: 14px;
-        }
-
-        .juz-btn {
-            background: var(--bg-main);
-            border: 1px solid var(--border-soft);
-            color: var(--accent-gold-soft);
-            padding: 9px 5px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.84rem;
-        }
-
-        .juz-btn:hover, .juz-btn.active {
-            background: var(--accent-gold);
-            color: #06131c;
-            font-weight: bold;
-        }
-
-        .ayah-container {
-            max-height: 540px;
-            overflow-y: auto;
-        }
-
-        .ayah-card {
-            background: var(--bg-main);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-right: 4px solid var(--accent-gold);
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 11px;
-        }
-
-        html[dir="ltr"] .ayah-card {
-            border-right: 1px solid rgba(255, 255, 255, 0.08);
-            border-left: 4px solid var(--accent-gold);
-        }
-
-        .ayah-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-        }
-
-        .play-ayah-btn {
-            background: var(--accent-green);
-            color: #fff;
-            border: none;
-            padding: 5px 11px;
-            border-radius: 18px;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
-
-        .audio-player-box {
-            background: #040d13;
-            border: 1px solid var(--accent-gold);
-            padding: 11px;
-            border-radius: 10px;
-            margin-bottom: 14px;
-        }
-
-        audio {
-            width: 100%;
-            margin-top: 8px;
-            height: 36px;
-        }
-
-        .answer-box {
-            margin-top: 14px;
-            background: rgba(20, 122, 102, 0.16);
-            border: 1px solid var(--accent-green);
-            border-radius: 10px;
-            padding: 14px;
-        }
-
-        .quick-questions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin: 10px 0 14px;
-        }
-
-        .q-chip {
-            background: var(--bg-main);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: var(--text-dim);
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            cursor: pointer;
         }
 
         .counter-circle {
@@ -608,9 +477,9 @@
 
 <header class="hero-cover">
     <div class="hero-overlay">
-        <h1 id="hdr-title">🌙 پورتال جامع اسلامی و رمضان (آلمان و افغانستان)</h1>
-        <p id="hdr-sub">انتخاب کشور و شهر • تغییر زبان دری/آلمانی • ۳۰ جز قرآن با ترجمه</p>
-        <div class="cover-creator" id="cover-creator-badge">تهیه شده توسط: KING ASAD</div>
+        <h1 id="hdr-title">🌙 موضوعات اسلامی و اوقات شرعی نمازها</h1>
+        <p id="hdr-sub">پورتال جامع اسلامی، دعاهای قرآنی، آیت‌الکرسی و اوقات شرعی</p>
+        <div class="cover-creator" id="cover-creator-badge">ساخته شده توسط: KING ASAD</div>
     </div>
 </header>
 
@@ -618,7 +487,7 @@
     <div class="badge-offline" id="net-status">⚡ آماده به کار</div>
     <div class="action-group">
         <button class="lang-btn" id="lang-toggle-btn" onclick="toggleLanguage()">🇩🇪 Deutsch / 🇦🇫 دری</button>
-        <button class="install-btn" id="install-app-btn" onclick="openInstallModal()">📲 نصب در هر مرورگر و گوشی</button>
+        <button class="install-btn" id="install-app-btn" onclick="openInstallModal()">📲 نصب در گوشی و کامپیوتر</button>
     </div>
 </div>
 
@@ -634,7 +503,7 @@
         <span class="status-sub" id="germany-date-month">در حال بروزرسانی...</span>
     </div>
     <div class="status-item">
-        <span id="lbl-hj-clock">🌙 تاریخ، روز و ماه هجری قمری</span>
+        <span id="lbl-hj-clock">🌙 تاریخ و ماه هجری قمری</span>
         <strong id="hijri-date">هجری قمری</strong>
         <span class="status-sub" id="hijri-day-name">در حال بروزرسانی...</span>
     </div>
@@ -642,57 +511,25 @@
 
 <div class="container">
     <div class="grid-menu">
-        <div class="card-btn" id="card-quran-30-juz" onclick="togglePanel('quran-30-juz-panel', this)">
-            <span class="icon">📜</span>
-            <h3 id="c-quran-30">۳۰ جز قرآن کریم (متن عربی + ترجمه دری/آلمانی)</h3>
-        </div>
         <div class="card-btn" id="card-prayer-times" onclick="togglePanel('prayer-times-panel', this)">
             <span class="icon">🕌</span>
-            <h3 id="c-prayer">کشورها و شهرها (وقت اذان، سحر و افطار)</h3>
+            <h3 id="c-prayer">اوقات شرعی نمازها (سحر و افطار)</h3>
         </div>
         <div class="card-btn" id="card-ramadan-guide" onclick="togglePanel('ramadan-guide-panel', this)">
             <span class="icon">🌙</span>
-            <h3 id="c-ramadan">جدول کامل رمضان (روز ۱ تا عید سعید فطر)</h3>
+            <h3 id="c-ramadan">جدول ماه رمضان و عید سعید فطر</h3>
         </div>
-        <div class="card-btn" id="card-quran-juz" onclick="togglePanel('quran-juz-panel', this)">
-            <span class="icon">📖</span>
-            <h3 id="c-quran-juz">۳۰ پاره قرآن کریم با ترجمه و خوانش</h3>
-        </div>
-        <div class="card-btn" id="card-quran-reciters" onclick="togglePanel('quran-reciters-panel', this)">
-            <span class="icon">🎧</span>
-            <h3 id="c-quran-rec">تلاوت ۳۰ پاره با قاریان مشهور</h3>
-        </div>
-        <div class="card-btn" id="card-kalimas" onclick="togglePanel('kalimas-panel', this)">
-            <span class="icon">🕋</span>
-            <h3 id="c-kalimas">شش کلمه با معنی</h3>
-        </div>
-        <div class="card-btn" id="card-how-to-pray" onclick="togglePanel('how-to-pray-panel', this)">
-            <span class="icon">🧎</span>
-            <h3 id="c-howto">طریقه نماز خواندن و نیت</h3>
-        </div>
-        <div class="card-btn" id="card-other-prayers" onclick="togglePanel('other-prayers-panel', this)">
-            <span class="icon">✨</span>
-            <h3 id="c-other-prayers">نماز عید، جمعه، جنازه و سایر نمازها</h3>
-        </div>
-        <div class="card-btn" id="card-duas" onclick="togglePanel('duas-panel', this)">
+        <div class="card-btn" id="card-quran-duas" onclick="togglePanel('quran-duas-panel', this)">
             <span class="icon">🤲</span>
-            <h3 id="c-duas">دعاهای جامع (رمضان، روزانه و حاجات)</h3>
-        </div>
-        <div class="card-btn" id="card-quran-duas-all" onclick="togglePanel('quran-duas-all-panel', this)">
-            <span class="icon">🌿</span>
-            <h3 id="c-quran-duas-all">تمام دعاهای قرآن کریم</h3>
+            <h3 id="c-quran-duas">تمام دعاهای قرآن کریم</h3>
         </div>
         <div class="card-btn" id="card-ayatul-kursi" onclick="togglePanel('ayatul-kursi-panel', this)">
-            <span class="icon">🕌</span>
+            <span class="icon">✨</span>
             <h3 id="c-ayatul-kursi">آیت‌الکرسی شریف</h3>
         </div>
         <div class="card-btn" id="card-useful-ayahs" onclick="togglePanel('useful-ayahs-panel', this)">
-            <span class="icon">💎</span>
+            <span class="icon">📖</span>
             <h3 id="c-useful-ayahs">آیه‌های مفید</h3>
-        </div>
-        <div class="card-btn" id="card-quran-qa" onclick="togglePanel('quran-qa-panel', this)">
-            <span class="icon">❓</span>
-            <h3 id="c-qa">پرسش و پاسخ طبق قرآن کریم</h3>
         </div>
         <div class="card-btn" id="card-tasbih" onclick="togglePanel('tasbih-panel', this)">
             <span class="icon">📿</span>
@@ -704,21 +541,10 @@
         </div>
     </div>
 
-    <div id="quran-30-juz-panel" class="detail-panel">
-        <div class="panel-head">
-            <h2 id="h-quran-30">📜 ۳۰ جز قرآن کریم — متن عربی و ترجمه (دری / آلمانی)</h2>
-            <button class="close-btn" onclick="closeSinglePanel('quran-30-juz-panel', 'card-quran-30-juz')" id="btn-close-0">بستن</button>
-        </div>
-        <div class="note" id="note-quran-30" style="margin-bottom:10px;">یکی از ۳۰ جز را انتخاب کنید. با تغییر زبان سایت، ترجمه آیات به‌صورت خودکار به آلمانی یا دری تبدیل می‌شود.</div>
-        <div class="juz-grid" id="juz-list-0"></div>
-        <div id="juz-content-0" class="ayah-container">
-            <div class="note" id="placeholder-quran-30" style="text-align:center; padding:18px;">جز ۱ تا ۳۰ را برای نمایش متن عربی و ترجمه انتخاب کنید.</div>
-        </div>
-    </div>
-
+    <!-- پنل اوقات شرعی -->
     <div id="prayer-times-panel" class="detail-panel">
         <div class="panel-head">
-            <h2 id="h-prayer">🕌 انتخاب کشور و شهرها — اوقات اذان ۵ گانه، سحری و افطاری</h2>
+            <h2 id="h-prayer">🕌 اوقات شرعی نمازها، سحری و افطاری</h2>
             <button class="close-btn" onclick="closeSinglePanel('prayer-times-panel', 'card-prayer-times')" id="btn-close-1">بستن</button>
         </div>
 
@@ -735,8 +561,8 @@
 
         <label for="custom-city-input" id="lbl-custom-city">یا نام هر شهر دیگر در کشور انتخاب‌شده را بنویسید:</label>
         <div class="search-row">
-            <input type="text" id="custom-city-input" placeholder="Trier, Mazar-i-Sharif, Graz...">
-            <button onclick="searchCustomCityTimes()" id="btn-search-city">نمایش اذان شهر</button>
+            <input type="text" id="custom-city-input" placeholder="Berlin, Kabul, Mazar-i-Sharif...">
+            <button onclick="searchCustomCityTimes()" id="btn-search-city">نمایش اوقات</button>
         </div>
 
         <div id="prayer-status" class="note" style="margin-bottom: 10px;"></div>
@@ -747,7 +573,7 @@
                 <strong id="time-imsak">--:--</strong>
             </div>
             <div class="prayer-box highlight">
-                <span id="p-lbl-fajr">اذان صبح (نماز فجر)</span>
+                <span id="p-lbl-fajr">اذان صبح</span>
                 <strong id="time-fajr">--:--</strong>
             </div>
             <div class="prayer-box">
@@ -763,7 +589,7 @@
                 <strong id="time-asr">--:--</strong>
             </div>
             <div class="prayer-box highlight">
-                <span id="p-lbl-maghrib">اذان مغرب (وقت افطاری)</span>
+                <span id="p-lbl-maghrib">اذان مغرب / افطار</span>
                 <strong id="time-maghrib">--:--</strong>
             </div>
             <div class="prayer-box">
@@ -773,37 +599,33 @@
         </div>
     </div>
 
+    <!-- پنل جدول رمضان -->
     <div id="ramadan-guide-panel" class="detail-panel">
         <div class="panel-head">
-            <h2 id="h-ramadan">🌙 جدول کامل ماه رمضان (روز اول تا آخر رمضان و عید سعید فطر)</h2>
+            <h2 id="h-ramadan">🌙 جدول کامل ماه رمضان تا عید سعید فطر</h2>
             <button class="close-btn" onclick="closeSinglePanel('ramadan-guide-panel', 'card-ramadan-guide')" id="btn-close-2">بستن</button>
         </div>
 
         <div class="item-box">
-            <div class="item-title" id="ramadan-dates-title">📅 تاریخ دقیق آغاز رمضان و عید سعید فطر (۱۴۴۸ هجری قمری / ۲۰۲۷ میلادی)</div>
+            <div class="item-title" id="ramadan-dates-title">📅 تاریخ آغاز رمضان و عید سعید فطر (۱۴۴۸ هجری قمری / ۲۰۲۷ میلادی)</div>
             <div class="meaning" id="ramadan-dates-body"></div>
             <div class="note" id="ramadan-dates-note"></div>
         </div>
 
         <div class="item-box">
-            <div class="item-title" id="ramadan-table-title">📋 لیست کامل اوقات سحری و افطاری (از روز اول رمضان تا روز اول عید سعید فطر)</div>
-            <label for="ramadan-table-city" id="lbl-ramadan-city">شهر مورد نظر را برای مشاهده جدول ۳۰ روزه رمضان انتخاب کنید:</label>
+            <div class="item-title" id="ramadan-table-title">📋 اوقات سحری و افطاری رمضان</div>
+            <label for="ramadan-table-city" id="lbl-ramadan-city">شهر مورد نظر را انتخاب کنید:</label>
             <select id="ramadan-table-city" onchange="generateFullRamadanTable()">
                 <option value="Berlin|Germany">Germany - Berlin</option>
                 <option value="Hamburg|Germany">Germany - Hamburg</option>
                 <option value="Munich|Germany">Germany - Muenchen</option>
                 <option value="Cologne|Germany">Germany - Koeln</option>
                 <option value="Frankfurt am Main|Germany">Germany - Frankfurt</option>
-                <option value="Dusseldorf|Germany">Germany - Duesseldorf</option>
                 <option value="Moenchengladbach|Germany">Germany - Moenchengladbach</option>
-                <option value="Stuttgart|Germany">Germany - Stuttgart</option>
                 <option value="Kabul|Afghanistan">Afghanistan - Kabul</option>
                 <option value="Herat|Afghanistan">Afghanistan - Herat</option>
                 <option value="Mazar-i-Sharif|Afghanistan">Afghanistan - Mazar-i-Sharif</option>
                 <option value="Kandahar|Afghanistan">Afghanistan - Kandahar</option>
-                <option value="Vienna|Austria">Austria - Wien</option>
-                <option value="Zurich|Switzerland">Switzerland - Zuerich</option>
-                <option value="Istanbul|Turkey">Turkey - Istanbul</option>
                 <option value="Mecca|Saudi Arabia">Saudi Arabia - Mecca</option>
             </select>
 
@@ -813,6 +635,742 @@
                 <table>
                     <thead>
                         <tr>
-                            <th id="th-day">روز رمضان</th>
+                            <th id="th-day">روز</th>
                             <th id="th-greg">تاریخ میلادی</th>
-                            <th id="th-shamsi">تاریخ هج
+                            <th id="th-shamsi">تاریخ شمسی</th>
+                            <th id="th-imsak">سحر</th>
+                            <th id="th-fajr">صبح</th>
+                            <th id="th-dhuhr">ظهر</th>
+                            <th id="th-maghrib">افطار</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ramadan-schedule-body">
+                        <tr><td colspan="7">...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- پنل تمام دعاهای قرآن کریم -->
+    <div id="quran-duas-panel" class="detail-panel">
+        <div class="panel-head">
+            <h2 id="h-quran-duas">🤲 مجموعه‌ای از دعاهای معروف قرآن کریم</h2>
+            <button class="close-btn" onclick="closeSinglePanel('quran-duas-panel', 'card-quran-duas')" id="btn-close-3">بستن</button>
+        </div>
+        <div id="quran-duas-list"></div>
+    </div>
+
+    <!-- پنل آیت‌الکرسی شریف -->
+    <div id="ayatul-kursi-panel" class="detail-panel">
+        <div class="panel-head">
+            <h2 id="h-ayatul-kursi">✨ آیت‌الکرسی شریف (سوره بقره، آیه ۲۵۵)</h2>
+            <button class="close-btn" onclick="closeSinglePanel('ayatul-kursi-panel', 'card-ayatul-kursi')" id="btn-close-4">بستن</button>
+        </div>
+        <div id="ayatul-kursi-content"></div>
+    </div>
+
+    <!-- پنل آیه‌های مفید -->
+    <div id="useful-ayahs-panel" class="detail-panel">
+        <div class="panel-head">
+            <h2 id="h-useful-ayahs">📖 آیه‌های مفید و راهگشای قرآن کریم</h2>
+            <button class="close-btn" onclick="closeSinglePanel('useful-ayahs-panel', 'card-useful-ayahs')" id="btn-close-5">بستن</button>
+        </div>
+        <div id="useful-ayahs-list"></div>
+    </div>
+
+    <!-- پنل تسبیح‌شمار -->
+    <div id="tasbih-panel" class="detail-panel">
+        <div class="panel-head">
+            <h2 id="h-tasbih">📿 تسبیح‌شمار دیجیتال</h2>
+            <button class="close-btn" onclick="closeSinglePanel('tasbih-panel', 'card-tasbih')" id="btn-close-6">بستن</button>
+        </div>
+        <div style="text-align:center;">
+            <select id="zikr-select" onchange="resetCounter()" style="max-width:340px;">
+                <option value="Subhanallah">سُبْحَانَ اللَّهِ (Subhanallah)</option>
+                <option value="Alhamdulillah">الْحَمْدُ لِلَّهِ (Alhamdulillah)</option>
+                <option value="Allahu Akbar">اللَّهُ أَكْبَرُ (Allahu Akbar)</option>
+                <option value="Astaghfirullah">أَسْتَغْفِرُ اللَّهَ (Astaghfirullah)</option>
+            </select>
+            <div class="counter-circle" onclick="incrementCounter()" id="count-display">0</div>
+            <button class="close-btn" style="background:#991b1b; border:none;" onclick="resetCounter()" id="btn-reset-tasbih">صفر کردن شمارنده</button>
+        </div>
+    </div>
+
+    <!-- پنل محاسبه زکات -->
+    <div id="zakat-panel" class="detail-panel">
+        <div class="panel-head">
+            <h2 id="h-zakat">💰 محاسبه زکات مال (€)</h2>
+            <button class="close-btn" onclick="closeSinglePanel('zakat-panel', 'card-zakat')" id="btn-close-7">بستن</button>
+        </div>
+        <label for="wealth-input" id="lbl-zakat">مجموع سرمایه پس‌انداز شده سالانه (به یورو):</label>
+        <input type="number" id="wealth-input" placeholder="5000">
+        <button class="primary-btn" onclick="calculateZakat()" id="btn-calc-zakat">محاسبه زکات</button>
+        <div id="zakat-result" class="meaning" style="margin-top:12px; text-align:center; font-weight:bold;"></div>
+    </div>
+</div>
+
+<!-- مودال راهنمای نصب در گوشی و کامپیوتر -->
+<div class="modal-backdrop" id="install-modal">
+    <div class="modal-card">
+        <div class="panel-head">
+            <h2 id="modal-install-title">📲 نصب برنامه در گوشی و کامپیوتر</h2>
+            <button class="close-btn" onclick="closeInstallModal()">✕</button>
+        </div>
+        <div class="meaning" id="modal-install-body" style="margin-bottom:14px;"></div>
+        <button class="primary-btn" id="modal-direct-install-btn" onclick="triggerNativeInstallIfAvailable()" style="display:none; margin-bottom:10px;">نصب مستقیم برنامه</button>
+        <button class="close-btn" style="width:100%; padding:8px;" onclick="closeInstallModal()" id="modal-close-btn">بستن پنجره</button>
+    </div>
+</div>
+
+<footer>
+    <p id="footer-credit">ساخته شده توسط <strong>KING ASAD</strong></p>
+    <a class="wa-link" href="https://wa.me/4915212898695" target="_blank" rel="noopener">WhatsApp: +4915212898695</a>
+</footer>
+
+<script>
+    const COUNTRIES_AND_CITIES = {
+        "Germany": {
+            fa: "آلمان (Germany)",
+            de: "Deutschland (آلمان)",
+            cities: ["Berlin", "Hamburg", "Munich", "Cologne", "Frankfurt am Main", "Stuttgart", "Dusseldorf", "Moenchengladbach", "Schwalmtal"]
+        },
+        "Afghanistan": {
+            fa: "افغانستان (Afghanistan)",
+            de: "Afghanistan (افغانستان)",
+            cities: ["Kabul", "Herat", "Mazar-i-Sharif", "Kandahar", "Jalalabad", "Kunduz", "Ghazni"]
+        },
+        "Turkey": {
+            fa: "ترکیه (Turkey)",
+            de: "Tuerkei (ترکیه)",
+            cities: ["Istanbul", "Ankara", "Izmir", "Bursa", "Antalya"]
+        },
+        "Saudi Arabia": {
+            fa: "عربستان سعودی (Saudi Arabia)",
+            de: "Saudi-Arabien (عربستان)",
+            cities: ["Mecca", "Medina", "Riyadh", "Jeddah"]
+        }
+    };
+
+    const CONTENT_DATA = {
+        fa: {
+            lang: "fa",
+            dir: "rtl",
+            langBtn: "🇩🇪 Deutsch / 🇦🇫 دری",
+            installBtn: "📲 نصب در گوشی و کامپیوتر",
+            hdrTitle: "🌙 موضوعات اسلامی و اوقات شرعی نمازها",
+            hdrSub: "پورتال جامع اسلامی، دعاهای قرآنی، آیت‌الکرسی و اوقات شرعی",
+            coverCreator: "ساخته شده توسط: KING ASAD",
+            lblAf: "🇦🇫 ساعت آنلاین افغانستان (کابل)",
+            lblDe: "🇩🇪 ساعت آنلاین آلمان (برلین)",
+            lblHj: "🌙 تاریخ و ماه هجری قمری",
+            cPrayer: "اوقات شرعی نمازها (سحر و افطار)",
+            cRamadan: "جدول ماه رمضان و عید سعید فطر",
+            cQuranDuas: "تمام دعاهای قرآن کریم",
+            cAyatulKursi: "آیت‌الکرسی شریف",
+            cUsefulAyahs: "آیه‌های مفید",
+            cTasbih: "تسبیح‌شمار دیجیتال",
+            cZakat: "محاسبه زکات مال (€)",
+            hPrayer: "🕌 اوقات شرعی نمازها، سحری و افطاری",
+            lblCountry: "کشور را انتخاب کنید:",
+            lblCity: "شهرهای کشور انتخاب‌شده:",
+            lblCustomCity: "یا نام هر شهر دیگر در کشور انتخاب‌شده را بنویسید:",
+            btnSearchCity: "نمایش اوقات",
+            pImsak: "پایان سحری (امساک)",
+            pFajr: "اذان صبح",
+            pSunrise: "طلوع آفتاب",
+            pDhuhr: "اذان ظهر",
+            pAsr: "اذان عصر",
+            pMaghrib: "اذان مغرب / افطار",
+            pIsha: "اذان عشاء",
+            hRamadan: "🌙 جدول کامل ماه رمضان تا عید سعید فطر",
+            ramadanDatesTitle: "📅 تاریخ آغاز رمضان و عید سعید فطر (۱۴۴۸ هجری قمری / ۲۰۲۷ میلادی)",
+            ramadanDatesBody: "• آغاز احتمالی رمضان ۱۴۴۸: دوشنبه ۸ فبروری ۲۰۲۷ (۱۹ دلو ۱۴۰۵).<br>• عید سعید فطر (۱ شوال ۱۴۴۸): حدود سه‌شنبه ۹ یا چهارشنبه ۱۰ مارچ ۲۰۲۷ (بسته به رؤیت هلال ماه).<br>• شب‌های قدر: شب‌های فرد دهه پایانی رمضان.",
+            ramadanDatesNote: "نکته: مبنای قطعی آغاز ماه و عید، رؤیت هلال ماه است.",
+            ramadanTableTitle: "📋 اوقات سحری و افطاری رمضان",
+            lblRamadanCity: "شهر مورد نظر را انتخاب کنید:",
+            thDay: "روز",
+            thGreg: "تاریخ میلادی",
+            thShamsi: "تاریخ شمسی",
+            thImsak: "سحر",
+            thFajr: "صبح",
+            thDhuhr: "ظهر",
+            thMaghrib: "افطار",
+            hQuranDuas: "🤲 مجموعه‌ای از دعاهای معروف قرآن کریم",
+            hAyatulKursi: "✨ آیت‌الکرسی شریف (سوره بقره، آیه ۲۵۵)",
+            hUsefulAyahs: "📖 آیه‌های مفید و راهگشای قرآن کریم",
+            hTasbih: "📿 تسبیح‌شمار دیجیتال",
+            btnResetTasbih: "صفر کردن شمارنده",
+            hZakat: "💰 محاسبه زکات مال (۲.۵٪)",
+            lblZakat: "مجموع سرمایه پس‌انداز شده سالانه (به یورو):",
+            btnCalcZakat: "محاسبه زکات",
+            footerCredit: "ساخته شده توسط KING ASAD",
+            closeBtn: "بستن",
+            modalTitle: "📲 نصب برنامه در گوشی و کامپیوتر",
+            modalBody: "• <strong>اندروید:</strong> منوی مرورگر را باز کرده و گزینه <em>Add to Home screen</em> یا <em>Install app</em> را بزنید.<br>• <strong>آیفون / آیپد:</strong> دکمه <em>Share</em> را زده و <em>Add to Home Screen</em> را انتخاب کنید.<br>• <strong>کامپیوتر (Chrome / Edge):</strong> روی آیکون نصب در نوار آدرس یا منو کلیک کنید.",
+            modalClose: "بستن پنجره",
+            quranDuas: [
+                { t: "دعای نیکی در دنیا و آخرت — بقره (۲۰۱)", d: "درخواست خیر و نیکی در این جهان و جهان آخرت و پناه بردن از عذاب آتش." },
+                { t: "دعای ثبات قدم و صبر — بقره (۲۵۰)", d: "درخواست فراوانی صبر، استواری قدم‌ها و یاری در برابر دشواری‌ها." },
+                { t: "دعای هدایت قلب پس از توفیق — آل‌عمران (۸)", d: "درخواست اینکه دل‌ها پس از یافتن راه هدایت منحرف نشود و رحمت الهی شامل حال انسان باشد." },
+                { t: "دعای گشایش کار و زبان — طه (۲۵–۲۸)", d: "درخواست گشایش سینه، آسانی کار و رفع گره از زبان برای بیان روشن حق." },
+                { t: "دعای افزایش علم — طه (۱۱۴)", d: "درخواست مستمر برای افزودن دانش و آگاهی سودمند." },
+                { t: "دعای رحمت و توبه در سختی — انبیاء (۸۷)", d: "اقرار به پاکی و یکتایی پروردگار و اعتراف به خطای خویش برای جلب رحمت الهی." }
+            ],
+            ayatulKursi: [
+                {
+                    t: "مفهوم محوری آیت‌الکرسی (بقره، ۲۵۵)",
+                    d: "این آیه بزرگ، توحید مطلق و حیات همیشگی خداوند را بیان می‌کند؛ نه خواب سبک او را فرا می‌گیرد و نه خواب عمیق. آنچه در آسمان‌ها و زمین است از آنِ اوست و شفاعت جز به اذن او انجام نمی‌شود. علم او بر گذشته و آینده و آنچه آشکار یا پنهان است احاطه دارد و کرسی او آسمان‌ها و زمین را در بر می‌گیرد و نگهداری آن‌ها برایش دشوار نیست."
+                },
+                {
+                    t: "زمان‌های توصیه‌شده برای خواندن",
+                    d: "بسیاری از مسلمانان خواندن آیت‌الکرسی را پس از نمازهای واجب، هنگام صبح و شام، و پیش از خواب برای آرامش دل و پناه بردن به خداوند سفارش می‌کنند."
+                }
+            ],
+            usefulAyahs: [
+                { t: "آرامش دل با یاد خدا — رعد (۲۸)", d: "یاد خداوند مایه آرامش و اطمینان خاطر دل‌هاست." },
+                { t: "توکل و گشایش در کارها — طلاق (۳)", d: "هر کس بر خداوند توکل کند، پروردگارش برای او کافی است و راه گشایش فراهم می‌سازد." },
+                { t: "ناامید نشدن از رحمت الهی — زمر (۵۳)", d: "دعوت بندگان به بازگشت و امیدواری به آمرزش گسترده الهی." },
+                { t: "همراهی دشواری با آسانی — شرح (۵–۶)", d: "یادآوری اینکه همراه با هر سختی، آسانی نیز قرار داده شده است." }
+            ]
+        },
+        de: {
+            lang: "de",
+            dir: "ltr",
+            langBtn: "🇦🇫 دری / 🇩🇪 Deutsch",
+            installBtn: "📲 Auf Handy & PC installieren",
+            hdrTitle: "🌙 Islamische Themen & Gebetszeiten",
+            hdrSub: "Islamisches Portal, Koran-Bittgebete, Ayatul Kursi & Gebetszeiten",
+            coverCreator: "Erstellt von: KING ASAD",
+            lblAf: "🇦🇫 Online-Zeit Afghanistan (Kabul)",
+            lblDe: "🇩🇪 Online-Zeit Deutschland (Berlin)",
+            lblHj: "🌙 Hijri-Datum & Monat",
+            cPrayer: "Gebetszeiten (Suhoor & Iftar)",
+            cRamadan: "Ramadan-Plan & Eid al-Fitr",
+            cQuranDuas: "Bittgebete aus dem Koran",
+            cAyatulKursi: "Ayatul Kursi (Sure 2:255)",
+            cUsefulAyahs: "Hilfreiche Koran-Verse",
+            cTasbih: "Digitaler Tasbih-Zaehler",
+            cZakat: "Zakat-Rechner (€)",
+            hPrayer: "🕌 Gebetszeiten, Suhoor & Iftar",
+            lblCountry: "Land auswaehlen:",
+            lblCity: "Staedte des gewaehlten Landes:",
+            lblCustomCity: "Oder eine andere Stadt im Land eingeben:",
+            btnSearchCity: "Zeiten anzeigen",
+            pImsak: "Suhoor-Ende (Imsak)",
+            pFajr: "Fajr (Morgengebet)",
+            pSunrise: "Sonnenaufgang",
+            pDhuhr: "Dhuhr (Mittagsgebet)",
+            pAsr: "Asr (Nachmittagsgebet)",
+            pMaghrib: "Maghrib / Iftar",
+            pIsha: "Isha (Nachtgebet)",
+            hRamadan: "🌙 Ramadan-Plan bis Eid al-Fitr",
+            ramadanDatesTitle: "📅 Voraussichtliche Daten fuer Ramadan & Eid al-Fitr (1448 n. H. / 2027)",
+            ramadanDatesBody: "• Voraussichtlicher Beginn Ramadan 1448: Montag, 8. Februar 2027.<br>• Eid al-Fitr (1. Shawwal 1448): Voraussichtlich 9. oder 10. Maerz 2027 (abhaengig von der Mondsichtung).<br>• Laylat al-Qadr: Ungerade Naechte der letzten zehn Tage.",
+            ramadanDatesNote: "Hinweis: Massgeblich ist die offizielle Mondsichtung.",
+            ramadanTableTitle: "📋 Suhoor- & Iftar-Zeiten im Ramadan",
+            lblRamadanCity: "Stadt auswaehlen:",
+            thDay: "Tag",
+            thGreg: "Gregorianisch",
+            thShamsi: "Shamsi",
+            thImsak: "Suhoor",
+            thFajr: "Fajr",
+            thDhuhr: "Dhuhr",
+            thMaghrib: "Iftar",
+            hQuranDuas: "🤲 Bekannte Bittgebete aus dem Koran",
+            hAyatulKursi: "✨ Ayatul Kursi (Al-Baqarah 2:255)",
+            hUsefulAyahs: "📖 Hilfreiche Verse aus dem Koran",
+            hTasbih: "📿 Digitaler Tasbih-Zaehler",
+            btnResetTasbih: "Zaehler zuruecksetzen",
+            hZakat: "💰 Zakat-Rechner (2,5 %)",
+            lblZakat: "Jaehrliches Gesamtkapital / Ersparnisse in Euro (€):",
+            btnCalcZakat: "Zakat berechnen",
+            footerCredit: "Erstellt von KING ASAD",
+            closeBtn: "Schliessen",
+            modalTitle: "📲 Auf Handy & PC installieren",
+            modalBody: "• <strong>Android:</strong> Browser-Menue oeffnen und <em>Zum Startbildschirm hinzufuegen</em> oder <em>App installieren</em> waehlen.<br>• <strong>iPhone / iPad:</strong> Auf <em>Teilen</em> tippen und <em>Zum Home-Bildschirm</em> waehlen.<br>• <strong>PC (Chrome / Edge):</strong> Ueber das Installationssymbol in der Adressleiste oder im Menue installieren.",
+            modalClose: "Fenster schliessen",
+            quranDuas: [
+                { t: "Gutes im Diesseits & Jenseits — Al-Baqarah (2:201)", d: "Bitte um Gutes in dieser Welt und im Jenseits sowie Schutz vor der Strafe des Feuers." },
+                { t: "Standhaftigkeit & Geduld — Al-Baqarah (2:250)", d: "Bitte um reichlich Geduld, feste Schritte und Beistand in schwierigen Lagen." },
+                { t: "Festigkeit des Herzens — Ali 'Imran (3:8)", d: "Bitte darum, dass das Herz nach der Rechtleitung nicht abirrt und Barmherzigkeit gewaehrt wird." },
+                { t: "Weite des Herzens & Erleichterung — Ta-Ha (25–28)", d: "Bitte um Weite der Brust, Erleichterung der Aufgabe und Klarheit im Wort." },
+                { t: "Mehrung des Wissens — Ta-Ha (2:114)", d: "Bittgebet um Vermehrung nuetzlichen Wissens." },
+                { t: "Reue & Vertrauen in Gottes Barmherzigkeit — Al-Anbiya (21:87)", d: "Anerkennung der Einzigkeit Gottes und Bitte um Vergebung in Bedraengnis." }
+            ],
+            ayatulKursi: [
+                {
+                    t: "Kernaussage von Ayatul Kursi (Al-Baqarah 2:255)",
+                    d: "Der Vers betont die ungeteilte Einzigkeit und das ewige Leben Allahs; weder Schlummer noch Schlaf erfasst ihn. Alles in Himmeln und auf Erden gehoert ihm, sein Wissen umfasst alles, und sein Kursi erstreckt sich ueber Himmel und Erde, deren Bewahrung ihn nicht beschwert."
+                },
+                {
+                    t: "Empfohlene Zeiten",
+                    d: "Viele Glaeubige rezitieren diesen Vers nach den Pflichtgebeten, morgens und abends sowie vor dem Schlafengehen."
+                }
+            ],
+            usefulAyahs: [
+                { t: "Ruhe der Herzen im Gedenken — Ar-Ra'd (13:28)", d: "Im Gedenken an Gott finden die Herzen Ruhe und Frieden." },
+                { t: "Gottvertrauen & Ausweg — At-Talaq (65:3)", d: "Wer auf Gott vertraut, dem genuegt er und oeffnet Auswege." },
+                { t: "Hoffnung auf Vergebung — Az-Zumar (39:53)", d: "Aufruf, an Gottes Barmherzigkeit und Vergebung nicht zu verzweifeln." },
+                { t: "Mit der Erschwernis kommt Erleichterung — Ash-Sharh (94:5–6)", d: "Hinweis darauf, dass mit jeder Erschwernis auch Erleichterung verbunden ist." }
+            ]
+        }
+    };
+
+    let currentLang = 'fa';
+    let count = 0;
+    let deferredPrompt = null;
+
+    function setElText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+    }
+
+    function setElHtml(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = val;
+    }
+
+    function applyLanguage(lang) {
+        currentLang = lang === 'de' ? 'de' : 'fa';
+        const d = CONTENT_DATA[currentLang];
+        const root = document.getElementById('html-root');
+        if (root) {
+            root.lang = d.lang;
+            root.dir = d.dir;
+        }
+
+        setElText('lang-toggle-btn', d.langBtn);
+        setElText('install-app-btn', d.installBtn);
+        setElText('hdr-title', d.hdrTitle);
+        setElText('hdr-sub', d.hdrSub);
+        setElText('cover-creator-badge', d.coverCreator);
+        setElText('lbl-af-clock', d.lblAf);
+        setElText('lbl-de-clock', d.lblDe);
+        setElText('lbl-hj-clock', d.lblHj);
+
+        setElText('c-prayer', d.cPrayer);
+        setElText('c-ramadan', d.cRamadan);
+        setElText('c-quran-duas', d.cQuranDuas);
+        setElText('c-ayatul-kursi', d.cAyatulKursi);
+        setElText('c-useful-ayahs', d.cUsefulAyahs);
+        setElText('c-tasbih', d.cTasbih);
+        setElText('c-zakat', d.cZakat);
+
+        setElText('h-prayer', d.hPrayer);
+        setElText('lbl-country', d.lblCountry);
+        setElText('lbl-city', d.lblCity);
+        setElText('lbl-custom-city', d.lblCustomCity);
+        setElText('btn-search-city', d.btnSearchCity);
+        setElText('p-lbl-imsak', d.pImsak);
+        setElText('p-lbl-fajr', d.pFajr);
+        setElText('p-lbl-sunrise', d.pSunrise);
+        setElText('p-lbl-dhuhr', d.pDhuhr);
+        setElText('p-lbl-asr', d.pAsr);
+        setElText('p-lbl-maghrib', d.pMaghrib);
+        setElText('p-lbl-isha', d.pIsha);
+
+        setElText('h-ramadan', d.hRamadan);
+        setElText('ramadan-dates-title', d.ramadanDatesTitle);
+        setElHtml('ramadan-dates-body', d.ramadanDatesBody);
+        setElText('ramadan-dates-note', d.ramadanDatesNote);
+        setElText('ramadan-table-title', d.ramadanTableTitle);
+        setElText('lbl-ramadan-city', d.lblRamadanCity);
+        setElText('th-day', d.thDay);
+        setElText('th-greg', d.thGreg);
+        setElText('th-shamsi', d.thShamsi);
+        setElText('th-imsak', d.thImsak);
+        setElText('th-fajr', d.thFajr);
+        setElText('th-dhuhr', d.thDhuhr);
+        setElText('th-maghrib', d.thMaghrib);
+
+        setElText('h-quran-duas', d.hQuranDuas);
+        setElText('h-ayatul-kursi', d.hAyatulKursi);
+        setElText('h-useful-ayahs', d.hUsefulAyahs);
+        setElText('h-tasbih', d.hTasbih);
+        setElText('btn-reset-tasbih', d.btnResetTasbih);
+        setElText('h-zakat', d.hZakat);
+        setElText('lbl-zakat', d.lblZakat);
+        setElText('btn-calc-zakat', d.btnCalcZakat);
+        setElText('footer-credit', d.footerCredit);
+        setElText('modal-install-title', d.modalTitle);
+        setElHtml('modal-install-body', d.modalBody);
+        setElText('modal-close-btn', d.modalClose);
+
+        document.querySelectorAll('.close-btn[id^="btn-close-"]').forEach(btn => {
+            btn.textContent = d.closeBtn;
+        });
+
+        setElHtml('quran-duas-list', d.quranDuas.map(item => `
+            <div class="item-box">
+                <div class="item-title">${item.t}</div>
+                <div class="meaning">${item.d}</div>
+            </div>
+        `).join(''));
+
+        setElHtml('ayatul-kursi-content', d.ayatulKursi.map(item => `
+            <div class="item-box">
+                <div class="item-title">${item.t}</div>
+                <div class="meaning">${item.d}</div>
+            </div>
+        `).join(''));
+
+        setElHtml('useful-ayahs-list', d.usefulAyahs.map(item => `
+            <div class="item-box">
+                <div class="item-title">${item.t}</div>
+                <div class="meaning">${item.d}</div>
+            </div>
+        `).join(''));
+
+        refreshCountryDropdownLabels();
+        updateOnlineClocksAndDates();
+        updateNetworkBadge();
+    }
+
+    function toggleLanguage() {
+        applyLanguage(currentLang === 'fa' ? 'de' : 'fa');
+    }
+
+    function toPersianDigits(str) {
+        return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function formatTimeForZone(now, timeZone, useFaDigits) {
+        try {
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).formatToParts(now);
+            const h = parts.find(p => p.type === 'hour')?.value || '00';
+            const m = parts.find(p => p.type === 'minute')?.value || '00';
+            const s = parts.find(p => p.type === 'second')?.value || '00';
+            const raw = `${h}:${m}:${s}`;
+            return useFaDigits ? toPersianDigits(raw) : raw;
+        } catch (e) {
+            return now.toTimeString().slice(0, 8);
+        }
+    }
+
+    function updateOnlineClocksAndDates() {
+        const now = new Date();
+        const isFa = currentLang === 'fa';
+
+        setElText('afghanistan-clock', formatTimeForZone(now, 'Asia/Kabul', isFa));
+        try {
+            const afWd = new Intl.DateTimeFormat(isFa ? 'fa-IR' : 'de-DE', { timeZone: 'Asia/Kabul', weekday: 'long' }).format(now);
+            const afDt = new Intl.DateTimeFormat(isFa ? 'fa-IR-u-ca-persian' : 'de-DE', { timeZone: 'Asia/Kabul', year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+            setElText('afghanistan-date-month', `${afWd} • ${afDt}`);
+        } catch (e) {}
+
+        setElText('germany-clock', formatTimeForZone(now, 'Europe/Berlin', isFa));
+        try {
+            const deWd = new Intl.DateTimeFormat(isFa ? 'fa-IR' : 'de-DE', { timeZone: 'Europe/Berlin', weekday: 'long' }).format(now);
+            const deDt = new Intl.DateTimeFormat(isFa ? 'fa-IR' : 'de-DE', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+            setElText('germany-date-month', `${deWd} • ${deDt}`);
+        } catch (e) {}
+
+        try {
+            const hjDate = new Intl.DateTimeFormat(isFa ? 'fa-IR-u-ca-islamic-umalqura' : 'en-u-ca-islamic-umalqura', {
+                timeZone: 'Europe/Berlin',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            }).format(now);
+            const hjDay = new Intl.DateTimeFormat(isFa ? 'fa-IR-u-ca-islamic-umalqura' : 'de-DE', {
+                timeZone: 'Europe/Berlin',
+                weekday: 'long'
+            }).format(now);
+            setElText('hijri-date', hjDate);
+            setElText('hijri-day-name', hjDay);
+        } catch (e) {
+            setElText('hijri-date', isFa ? 'هجری قمری' : 'Hijri');
+        }
+    }
+
+    function togglePanel(panelId, cardEl) {
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        const willOpen = !panel.classList.contains('open');
+        panel.classList.toggle('open', willOpen);
+        if (cardEl) cardEl.classList.toggle('active', willOpen);
+
+        if (willOpen) {
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (panelId === 'prayer-times-panel') {
+                fetchSelectedCountryCityTimes();
+            } else if (panelId === 'ramadan-guide-panel') {
+                generateFullRamadanTable();
+            }
+        }
+    }
+
+    function closeSinglePanel(panelId, cardId) {
+        const panel = document.getElementById(panelId);
+        const card = document.getElementById(cardId);
+        if (panel) panel.classList.remove('open');
+        if (card) card.classList.remove('active');
+    }
+
+    function initCountryDropdown(preserveCountry = "Germany") {
+        const countrySel = document.getElementById('country-select');
+        if (!countrySel) return;
+        countrySel.innerHTML = '';
+        Object.keys(COUNTRIES_AND_CITIES).forEach(key => {
+            const opt = document.createElement('option');
+            opt.value = key;
+            opt.textContent = COUNTRIES_AND_CITIES[key][currentLang] || key;
+            if (key === preserveCountry) opt.selected = true;
+            countrySel.appendChild(opt);
+        });
+        populateCitiesForCountry(false);
+    }
+
+    function refreshCountryDropdownLabels() {
+        const countrySel = document.getElementById('country-select');
+        if (!countrySel) return;
+        const cur = countrySel.value || "Germany";
+        Array.from(countrySel.options).forEach(opt => {
+            const info = COUNTRIES_AND_CITIES[opt.value];
+            if (info) opt.textContent = info[currentLang] || opt.value;
+        });
+        countrySel.value = cur;
+    }
+
+    function populateCitiesForCountry(autoFetch = true) {
+        const countrySel = document.getElementById('country-select');
+        const citySel = document.getElementById('city-select');
+        if (!countrySel || !citySel) return;
+        const info = COUNTRIES_AND_CITIES[countrySel.value];
+        citySel.innerHTML = '';
+        if (info && info.cities) {
+            info.cities.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c;
+                opt.textContent = c;
+                citySel.appendChild(opt);
+            });
+        }
+        if (autoFetch) fetchSelectedCountryCityTimes();
+    }
+
+    function fetchSelectedCountryCityTimes() {
+        const country = document.getElementById('country-select')?.value;
+        const city = document.getElementById('city-select')?.value;
+        if (city && country) fetchPrayerTimesByCountryCity(city, country);
+    }
+
+    function searchCustomCityTimes() {
+        const country = document.getElementById('country-select')?.value;
+        const customCity = document.getElementById('custom-city-input')?.value.trim();
+        if (customCity) fetchPrayerTimesByCountryCity(customCity, country);
+    }
+
+    function cleanTimeStr(str) {
+        return str ? String(str).split(' ')[0] : '--:--';
+    }
+
+    function renderTimings(t) {
+        setElText('time-imsak', cleanTimeStr(t.Imsak));
+        setElText('time-fajr', cleanTimeStr(t.Fajr));
+        setElText('time-sunrise', cleanTimeStr(t.Sunrise));
+        setElText('time-dhuhr', cleanTimeStr(t.Dhuhr));
+        setElText('time-asr', cleanTimeStr(t.Asr));
+        setElText('time-maghrib', cleanTimeStr(t.Maghrib));
+        setElText('time-isha', cleanTimeStr(t.Isha));
+    }
+
+    async function fetchPrayerTimesByCountryCity(city, country) {
+        const statusEl = document.getElementById('prayer-status');
+        const cacheKey = `prayer_${country}_${city.toLowerCase()}`;
+        if (statusEl) {
+            statusEl.textContent = currentLang === 'fa'
+                ? `در حال دریافت اوقات شرعی برای ${city} (${country})...`
+                : `Lade Gebetszeiten fuer ${city} (${country})...`;
+        }
+        try {
+            const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=3`);
+            const data = await res.json();
+            if (data && data.code === 200 && data.data && data.data.timings) {
+                localStorage.setItem(cacheKey, JSON.stringify(data.data.timings));
+                renderTimings(data.data.timings);
+                if (statusEl) {
+                    statusEl.textContent = currentLang === 'fa'
+                        ? `✅ اوقات شرعی ${city} به‌روزرسانی شد.`
+                        : `✅ Zeiten fuer ${city} aktualisiert.`;
+                }
+                return;
+            }
+        } catch (e) {}
+
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+            renderTimings(JSON.parse(cached));
+            if (statusEl) {
+                statusEl.textContent = currentLang === 'fa'
+                    ? `📴 نمایش اوقات ذخیره شده برای ${city}.`
+                    : `📴 Gespeicherte Zeiten fuer ${city}.`;
+            }
+        }
+    }
+
+    async function generateFullRamadanTable() {
+        const val = document.getElementById('ramadan-table-city')?.value || 'Berlin|Germany';
+        const [city, country] = val.split('|');
+        const statusEl = document.getElementById('ramadan-table-status');
+        const tbody = document.getElementById('ramadan-schedule-body');
+        const cacheKey = `ramadan_1448_${city}_${country}`;
+
+        if (statusEl) {
+            statusEl.textContent = currentLang === 'fa'
+                ? `در حال دریافت جدول رمضان برای ${city}...`
+                : `Lade Ramadan-Tabelle fuer ${city}...`;
+        }
+        try {
+            const [febRes, marRes] = await Promise.all([
+                fetch(`https://api.aladhan.com/v1/calendarByCity/2027/2?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=3`),
+                fetch(`https://api.aladhan.com/v1/calendarByCity/2027/3?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=3`)
+            ]);
+            const febData = await febRes.json();
+            const marData = await marRes.json();
+            if (febData.code === 200 && marData.code === 200) {
+                const combined = [...febData.data, ...marData.data];
+                const startIdx = combined.findIndex(d => d.date.gregorian.date === '08-02-2027');
+                if (startIdx !== -1) {
+                    const slice31 = combined.slice(startIdx, startIdx + 31);
+                    localStorage.setItem(cacheKey, JSON.stringify(slice31));
+                    renderRamadanRows(slice31, tbody);
+                    if (statusEl) {
+                        statusEl.textContent = currentLang === 'fa'
+                            ? `✅ جدول رمضان برای ${city} آماده شد.`
+                            : `✅ Tabelle fuer ${city} geladen.`;
+                    }
+                    return;
+                }
+            }
+        } catch (e) {}
+
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) renderRamadanRows(JSON.parse(cached), tbody);
+    }
+
+    function renderRamadanRows(daysList, tbody) {
+        if (!tbody) return;
+        tbody.innerHTML = daysList.map((dayObj, idx) => {
+            const [dd, mm, yyyy] = dayObj.date.gregorian.date.split('-').map(Number);
+            const jsDate = new Date(yyyy, mm - 1, dd);
+            let shamsiStr = '';
+            try {
+                shamsiStr = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'short', day: 'numeric' }).format(jsDate);
+            } catch (e) {
+                shamsiStr = dayObj.date.gregorian.date;
+            }
+            const isEid = idx === 30;
+            const dayLabel = isEid
+                ? (currentLang === 'fa' ? '🎉 عید فطر' : '🎉 Eid al-Fitr')
+                : (currentLang === 'fa' ? `روز ${idx + 1}` : `Tag ${idx + 1}`);
+            const t = dayObj.timings;
+            return `
+                <tr class="${isEid ? 'eid-row' : ''}">
+                    <td><strong>${dayLabel}</strong></td>
+                    <td>${dd}.${String(mm).padStart(2, '0')}.${yyyy}</td>
+                    <td>${shamsiStr}</td>
+                    <td><strong>${cleanTimeStr(t.Imsak)}</strong></td>
+                    <td>${cleanTimeStr(t.Fajr)}</td>
+                    <td>${cleanTimeStr(t.Dhuhr)}</td>
+                    <td><strong>${cleanTimeStr(t.Maghrib)}</strong></td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function incrementCounter() {
+        count++;
+        setElText('count-display', count);
+    }
+
+    function resetCounter() {
+        count = 0;
+        setElText('count-display', count);
+    }
+
+    function calculateZakat() {
+        const w = parseFloat(document.getElementById('wealth-input')?.value);
+        const res = document.getElementById('zakat-result');
+        if (!res) return;
+        if (isNaN(w) || w <= 0) {
+            res.textContent = currentLang === 'fa' ? 'لطفاً مبلغ معتبر وارد کنید.' : 'Bitte einen gueltigen Betrag eingeben.';
+            return;
+        }
+        const val = (w * 0.025).toLocaleString(currentLang === 'fa' ? 'fa-IR' : 'de-DE');
+        res.textContent = currentLang === 'fa' ? `مقدار زکات (۲.۵٪): ${val} €` : `Zakat (2,5 %): ${val} €`;
+    }
+
+    function updateNetworkBadge() {
+        const el = document.getElementById('net-status');
+        if (!el) return;
+        if (currentLang === 'fa') {
+            el.textContent = navigator.onLine ? '🌐 آنلاین • آماده' : '📴 آفلاین';
+        } else {
+            el.textContent = navigator.onLine ? '🌐 Online • Bereit' : '📴 Offline';
+        }
+    }
+
+    window.addEventListener('online', updateNetworkBadge);
+    window.addEventListener('offline', updateNetworkBadge);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const btn = document.getElementById('modal-direct-install-btn');
+        if (btn) btn.style.display = 'block';
+    });
+
+    function openInstallModal() {
+        document.getElementById('install-modal')?.classList.add('show');
+    }
+
+    function closeInstallModal() {
+        document.getElementById('install-modal')?.classList.remove('show');
+    }
+
+    function triggerNativeInstallIfAvailable() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt = null;
+            closeInstallModal();
+        }
+    }
+
+    function setupDynamicManifest() {
+        try {
+            const manifest = {
+                name: "موضوعات اسلامی و اوقات شرعی - KING ASAD",
+                short_name: "KING ASAD",
+                start_url: "./",
+                display: "standalone",
+                background_color: "#06131c",
+                theme_color: "#0b3b32"
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(blob);
+            document.head.appendChild(link);
+        } catch (e) {}
+    }
+
+    updateOnlineClocksAndDates();
+    window.addEventListener('DOMContentLoaded', () => {
+        setupDynamicManifest();
+        initCountryDropdown("Germany");
+        applyLanguage('fa');
+        updateOnlineClocksAndDates();
+        setInterval(updateOnlineClocksAndDates, 1000);
+    });
+</script>
+
+</body>
+</html>
