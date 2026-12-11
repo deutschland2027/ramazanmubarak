@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0b3b32">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>پورتال جامع اسلامی و رمضان - KING ASAD</title>
+    <title>پورتال جامع اسلامی و رمضان آلمان - KING ASAD</title>
     <style>
         :root {
             --bg-main: #06131c;
@@ -53,7 +53,7 @@
         }
 
         .top-actions {
-            max-width: 980px;
+            max-width: 1000px;
             margin: 14px auto 0;
             padding: 0 15px;
             display: flex;
@@ -85,7 +85,7 @@
 
         .status-bar {
             background: var(--bg-panel);
-            max-width: 980px;
+            max-width: 1000px;
             margin: 14px auto;
             padding: 14px;
             border-radius: 14px;
@@ -114,7 +114,7 @@
         }
 
         .container {
-            max-width: 980px;
+            max-width: 1000px;
             margin: 16px auto 0;
             padding: 0 15px;
         }
@@ -155,7 +155,7 @@
             color: var(--accent-gold-soft);
         }
 
-        /* Detail Panel (Stays open when switching to other sections) */
+        /* Detail Panel (Stays open until user closes it) */
         .detail-panel {
             display: none;
             background: var(--bg-panel);
@@ -261,6 +261,28 @@
             margin-bottom: 10px;
         }
 
+        .search-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .search-row input {
+            margin-bottom: 0;
+            flex: 1;
+        }
+
+        .search-row button {
+            background: var(--accent-green);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0 16px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
         label {
             display: block;
             font-size: 0.86rem;
@@ -282,7 +304,7 @@
 
         .prayer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
             gap: 10px;
             margin-top: 10px;
         }
@@ -297,7 +319,7 @@
 
         .prayer-box.highlight {
             border-color: var(--accent-green);
-            background: rgba(20, 122, 102, 0.16);
+            background: rgba(20, 122, 102, 0.2);
         }
 
         .prayer-box span {
@@ -309,6 +331,50 @@
         .prayer-box strong {
             font-size: 1.2rem;
             color: var(--accent-gold);
+        }
+
+        /* Ramadan 30-Day Table */
+        .table-wrap {
+            overflow-x: auto;
+            max-height: 460px;
+            overflow-y: auto;
+            margin-top: 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        th, td {
+            padding: 9px 7px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        th {
+            background: #103245;
+            color: var(--accent-gold);
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tr.eid-row {
+            background: rgba(216, 178, 76, 0.2) !important;
+            color: var(--accent-gold-soft);
+            font-weight: bold;
+        }
+
+        tr.qadr-row {
+            background: rgba(20, 122, 102, 0.18);
         }
 
         .juz-grid {
@@ -424,7 +490,7 @@
         }
 
         footer {
-            max-width: 980px;
+            max-width: 1000px;
             margin: 28px auto 0;
             padding: 16px 15px 0;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -449,8 +515,8 @@
 <body>
 
 <header>
-    <h1>🌙 پورتال جامع اسلامی و رمضان</h1>
-    <p>هر بخش باز بماند تا راحت به بخش دیگر بروید • تهیه شده توسط KING ASAD</p>
+    <h1>🌙 پورتال جامع اسلامی و رمضان آلمان</h1>
+    <p>تمام شهرهای آلمان • جدول کامل ۱ تا ۳۰ رمضان و عید فطر • ۳۰ پاره قرآن با ترجمه • تهیه شده توسط KING ASAD</p>
 </header>
 
 <div class="top-actions">
@@ -476,13 +542,13 @@
 <div class="container">
     <!-- 2-Column Grid Menu -->
     <div class="grid-menu">
-        <div class="card-btn" id="card-ramadan-guide" onclick="togglePanel('ramadan-guide-panel', this)">
-            <span class="icon">🌙</span>
-            <h3>رمضان، تاریخ دقیق و عید سعید فطر</h3>
-        </div>
         <div class="card-btn" id="card-prayer-times" onclick="togglePanel('prayer-times-panel', this)">
             <span class="icon">🕌</span>
-            <h3>۵ وقت نماز و سحر (آلمان)</h3>
+            <h3>تمام شهرهای آلمان (وقت اذان، سحر و افطار)</h3>
+        </div>
+        <div class="card-btn" id="card-ramadan-guide" onclick="togglePanel('ramadan-guide-panel', this)">
+            <span class="icon">🌙</span>
+            <h3>جدول کامل رمضان (روز ۱ تا عید سعید فطر)</h3>
         </div>
         <div class="card-btn" id="card-quran-juz" onclick="togglePanel('quran-juz-panel', this)">
             <span class="icon">📖</span>
@@ -522,100 +588,82 @@
         </div>
     </div>
 
-    <!-- NEW SECTION: Ramadan Dates, Eid al-Fitr, Suhoor/Iftar by Country & Characteristics -->
-    <div id="ramadan-guide-panel" class="detail-panel">
-        <div class="panel-head">
-            <h2>🌙 تاریخ دقیق رمضان، عید سعید فطر، سحر/افطار و مشخصات رمضان</h2>
-            <button class="close-btn" onclick="closeSinglePanel('ramadan-guide-panel', 'card-ramadan-guide')">بستن ✕</button>
-        </div>
-
-        <div class="item-box">
-            <div class="item-title">📅 تاریخ دقیق شروع رمضان و عید سعید فطر (۱۴۴۸ هجری قمری / ۲۰۲۷ میلادی)</div>
-            <div class="meaning">
-                • <strong>آغاز ماه رمضان ۱۴۴۸:</strong> پیش‌بینی شده دوشنبه <strong>۸ فبروری ۲۰۲۷</strong> (۱۹ دلو ۱۴۰۵) — شب نخست تراویح شامگاه یکشنبه ۷ فبروری ۲۰۲۷.<br>
-                • <strong>شب قدر (شب بیست‌وهفتم):</strong> شامگاه جمعه ۵ یا شنبه ۶ مارچ ۲۰۲۷.<br>
-                • <strong>پایان روزه‌داری و عید سعید فطر (۱ شوال ۱۴۴۸):</strong> پیش‌بینی شده سه‌شنبه <strong>۹ مارچ ۲۰۲۷</strong> یا چهارشنبه <strong>۱۰ مارچ ۲۰۲۷</strong> (بسته به رؤیت هلال و ۲۹ یا ۳۰ روزه بودن ماه رمضان).
-            </div>
-            <div class="note">توجه: آغاز و پایان قطعی ماه قمری همواره به رؤیت هلال و اعلام مراجع رسمی و مساجد محلی بستگی دارد.</div>
-        </div>
-
-        <div class="item-box">
-            <div class="item-title">🌍 اوقات سحری و افطاری به وقت آلمان و کشورهای مختلف</div>
-            <label for="world-country-select">کشور یا شهر مورد نظر را انتخاب کنید:</label>
-            <select id="world-country-select" onchange="fetchWorldSuhoorIftar()">
-                <option value="Berlin|Germany">آلمان — برلین (Berlin)</option>
-                <option value="Munich|Germany">آلمان — مونیخ (München)</option>
-                <option value="Cologne|Germany">آلمان — کلن (Köln)</option>
-                <option value="Kabul|Afghanistan">افغانستان — کابل (Kabul)</option>
-                <option value="Herat|Afghanistan">افغانستان — هرات (Herat)</option>
-                <option value="Tehran|Iran">ایران — تهران (Tehran)</option>
-                <option value="Mashhad|Iran">ایران — مشهد (Mashhad)</option>
-                <option value="Istanbul|Turkey">ترکیه — استانبول (Istanbul)</option>
-                <option value="Mecca|Saudi Arabia">عربستان سعودی — مکه مکرمه</option>
-                <option value="Vienna|Austria">اتریش — وین (Vienna)</option>
-            </select>
-            <div id="world-iftar-status" class="note">در حال دریافت وقت سحر و افطار...</div>
-            <div class="prayer-grid" style="margin-top:10px;">
-                <div class="prayer-box highlight">
-                    <span>پایان سحری (امساک)</span>
-                    <strong id="world-imsak">--:--</strong>
-                </div>
-                <div class="prayer-box">
-                    <span>نماز صبح (فجر)</span>
-                    <strong id="world-fajr">--:--</strong>
-                </div>
-                <div class="prayer-box highlight">
-                    <span>وقت افطاری (مغرب)</span>
-                    <strong id="world-maghrib">--:--</strong>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-box">
-            <div class="item-title">✨ مشخصات و ویژگی‌های مهم ماه مبارک رمضان</div>
-            <div class="meaning">
-                • <strong>روزه‌داری از صبح صادق تا غروب:</strong> خودداری از خوردن و آشامیدن و امور مبطل روزه برای تهذیب نفس و تقوا.<br>
-                • <strong>ماه نزول قرآن و تلاوت:</strong> ویژه بودن رمضان به دلیل نزول قرآن و سفارش به تلاوت و تدبر در آیات الهی.<br>
-                • <strong>شب قدر و دهه آخر:</strong> شب قدر که از هزار ماه بهتر است، عمدتاً در شب‌های فرد دهه پایانی رمضان جست‌وجو می‌شود.<br>
-                • <strong>صدقة الفطر و نماز عید:</strong> پرداخت فطریه پیش از نماز عید سعید فطر برای تکمیل روزه و کمک به نیازمندان.
-            </div>
-        </div>
-    </div>
-
-    <!-- 1. Germany Prayer & Sahur Times -->
+    <!-- 1. ALL GERMAN CITIES PRAYER, SUHOOR & IFTAR TIMES -->
     <div id="prayer-times-panel" class="detail-panel">
         <div class="panel-head">
-            <h2>🕌 اوقات ۵ نماز و سحر شهرهای آلمان</h2>
+            <h2>🕌 اوقات اذان ۵ گانه، سحری و افطاری تمام شهرهای آلمان</h2>
             <button class="close-btn" onclick="closeSinglePanel('prayer-times-panel', 'card-prayer-times')">بستن ✕</button>
         </div>
 
-        <label for="german-city">شهر مورد نظر در آلمان را انتخاب کنید:</label>
-        <select id="german-city" onchange="fetchGermanyPrayerTimes()">
+        <label for="german-city">انتخاب از فهرست شهرهای آلمان:</label>
+        <select id="german-city" onchange="selectGermanCityFromList()">
             <option value="Berlin">برلین (Berlin)</option>
             <option value="Hamburg">هامبورگ (Hamburg)</option>
             <option value="Munich">مونیخ (München)</option>
             <option value="Cologne">کلن (Köln)</option>
-            <option value="Frankfurt">فرانکفورت (Frankfurt)</option>
-            <option value="Dusseldorf">دوسلدورف (Düsseldorf)</option>
-            <option value="Moenchengladbach">مونشن‌گلادباخ (Mönchengladbach)</option>
+            <option value="Frankfurt am Main">فرانکفورت (Frankfurt am Main)</option>
             <option value="Stuttgart">اشتوتگارت (Stuttgart)</option>
+            <option value="Dusseldorf">دوسلدورف (Düsseldorf)</option>
+            <option value="Leipzig">لایپزیگ (Leipzig)</option>
             <option value="Dortmund">دورتموند (Dortmund)</option>
             <option value="Essen">اسن (Essen)</option>
             <option value="Bremen">برمن (Bremen)</option>
+            <option value="Dresden">درسدن (Dresden)</option>
             <option value="Hannover">هانوفر (Hannover)</option>
             <option value="Nuremberg">نورنبرگ (Nürnberg)</option>
+            <option value="Duisburg">دویسبورگ (Duisburg)</option>
+            <option value="Bochum">بوخوم (Bochum)</option>
+            <option value="Wuppertal">ووپرتال (Wuppertal)</option>
+            <option value="Bielefeld">بیله‌فلد (Bielefeld)</option>
             <option value="Bonn">بن (Bonn)</option>
+            <option value="Munster">مونستر (Münster)</option>
+            <option value="Mannheim">مانهایم (Mannheim)</option>
+            <option value="Karlsruhe">کارلسروهه (Karlsruhe)</option>
+            <option value="Augsburg">آوگسبورگ (Augsburg)</option>
+            <option value="Wiesbaden">ویسبادن (Wiesbaden)</option>
+            <option value="Moenchengladbach">مونشن‌گلادباخ (Mönchengladbach)</option>
+            <option value="Gelsenkirchen">گلزنکیرشن (Gelsenkirchen)</option>
+            <option value="Aachen">آخن (Aachen)</option>
+            <option value="Braunschweig">براونشوایگ (Braunschweig)</option>
+            <option value="Kiel">کیل (Kiel)</option>
+            <option value="Chemnitz">کمنیتس (Chemnitz)</option>
+            <option value="Halle">هاله (Halle)</option>
+            <option value="Magdeburg">ماگدبورگ (Magdeburg)</option>
+            <option value="Freiburg">فرایبورگ (Freiburg im Breisgau)</option>
+            <option value="Krefeld">کرفلد (Krefeld)</option>
+            <option value="Mainz">ماینتس (Mainz)</option>
+            <option value="Lubeck">لوبک (Lübeck)</option>
+            <option value="Erfurt">ارفورت (Erfurt)</option>
+            <option value="Oberhausen">اوبرهاوزن (Oberhausen)</option>
+            <option value="Rostock">روستوک (Rostock)</option>
+            <option value="Kassel">کاسل (Kassel)</option>
+            <option value="Hagen">هاگن (Hagen)</option>
+            <option value="Saarbrucken">زاربروکن (Saarbrücken)</option>
+            <option value="Potsdam">پوتسدام (Potsdam)</option>
+            <option value="Oldenburg">اولدنبورگ (Oldenburg)</option>
+            <option value="Osnabruck">اسنابروک (Osnabrück)</option>
+            <option value="Solingen">زولینگن (Solingen)</option>
+            <option value="Heidelberg">هایدلبرگ (Heidelberg)</option>
+            <option value="Darmstadt">دارمشتات (Darmstadt)</option>
+            <option value="Regensburg">رگنسبورگ (Regensburg)</option>
+            <option value="Schwalmtal">شوالمنتال (Schwalmtal)</option>
         </select>
+
+        <label for="custom-german-city">یا نام هر شهر/منطقه دیگر در آلمان را بنویسید (به انگلیسی یا آلمانی):</label>
+        <div class="search-row">
+            <input type="text" id="custom-german-city" placeholder="مثلاً: Trier, Ulm, Koblenz, Jena...">
+            <button onclick="searchCustomGermanCity()">نمایش اذان شهر</button>
+        </div>
 
         <div id="prayer-status" class="note" style="margin-bottom: 10px;">اوقات شرعی به وقت محلی آلمان:</div>
 
         <div class="prayer-grid">
             <div class="prayer-box highlight">
-                <span>پایان سحر (امساک)</span>
+                <span>پایان سحری (امساک)</span>
                 <strong id="time-imsak">--:--</strong>
             </div>
             <div class="prayer-box highlight">
-                <span>نماز صبح (فجر)</span>
+                <span>اذان صبح (نماز فجر)</span>
                 <strong id="time-fajr">--:--</strong>
             </div>
             <div class="prayer-box">
@@ -623,25 +671,100 @@
                 <strong id="time-sunrise">--:--</strong>
             </div>
             <div class="prayer-box">
-                <span>نماز ظهر</span>
+                <span>اذان ظهر</span>
                 <strong id="time-dhuhr">--:--</strong>
             </div>
             <div class="prayer-box">
-                <span>نماز عصر</span>
+                <span>اذان عصر</span>
                 <strong id="time-asr">--:--</strong>
             </div>
             <div class="prayer-box highlight">
-                <span>نماز مغرب / افطار</span>
+                <span>اذان مغرب (وقت افطاری)</span>
                 <strong id="time-maghrib">--:--</strong>
             </div>
             <div class="prayer-box">
-                <span>نماز عشاء</span>
+                <span>اذان عشاء</span>
                 <strong id="time-isha">--:--</strong>
             </div>
         </div>
     </div>
 
-    <!-- 2. 30 Juz Quran with Translation + Click-to-Read Audio -->
+    <!-- 2. FULL RAMADAN SCHEDULE (DAY 1 TO DAY 30 + EID AL-FITR) -->
+    <div id="ramadan-guide-panel" class="detail-panel">
+        <div class="panel-head">
+            <h2>🌙 جدول کامل ماه رمضان (روز اول تا آخر رمضان و عید سعید فطر)</h2>
+            <button class="close-btn" onclick="closeSinglePanel('ramadan-guide-panel', 'card-ramadan-guide')">بستن ✕</button>
+        </div>
+
+        <div class="item-box">
+            <div class="item-title">📅 تاریخ دقیق آغاز رمضان و عید سعید فطر (۱۴۴۸ هجری قمری / ۲۰۲۷ میلادی)</div>
+            <div class="meaning">
+                • <strong>شروع روز اول ماه مبارک رمضان ۱۴۴۸:</strong> دوشنبه <strong>۸ فبروری ۲۰۲۷</strong> (۱۹ دلو ۱۴۰۵ هجری شمسی) — شب اول تراویح شامگاه یکشنبه ۷ فبروری ۲۰۲۷.<br>
+                • <strong>شب‌های قدر:</strong> شب‌های فرد دهه پایانی رمضان (به‌ویژه شب ۲۷ رمضان مصادف با شامگاه جمعه ۵ مارچ ۲۰۲۷).<br>
+                • <strong>آخرین روز رمضان (روز ۳۰):</strong> سه‌شنبه <strong>۹ مارچ ۲۰۲۷</strong> (در صورت ۳۰ روزه بودن ماه).<br>
+                • <strong>روز اول عید سعید فطر (۱ شوال ۱۴۴۸):</strong> سه‌شنبه <strong>۹ مارچ ۲۰۲۷</strong> (در صورت ۲۹ روزه بودن ماه) یا چهارشنبه <strong>۱۰ مارچ ۲۰۲۷</strong> (۱۹ حوت ۱۴۰۵).
+            </div>
+            <div class="note">نکته: تاریخ دقیق شروع و عید سعید فطر بر اساس تقویم نجومی ام‌القری تنظیم شده و با رؤیت هلال ماه در آلمان و کشورهای اسلامی قطعی می‌گردد.</div>
+        </div>
+
+        <div class="item-box">
+            <div class="item-title">📋 لیست کامل اوقات سحری و افطاری (از روز اول رمضان تا روز اول عید فطر)</div>
+            <label for="ramadan-table-city">شهر آلمان یا کشور را برای مشاهده جدول ۳۰ روزه رمضان انتخاب کنید:</label>
+            <select id="ramadan-table-city" onchange="generateFullRamadanTable()">
+                <option value="Berlin|Germany">آلمان — برلین (Berlin)</option>
+                <option value="Hamburg|Germany">آلمان — هامبورگ (Hamburg)</option>
+                <option value="Munich|Germany">آلمان — مونیخ (München)</option>
+                <option value="Cologne|Germany">آلمان — کلن (Köln)</option>
+                <option value="Frankfurt am Main|Germany">آلمان — فرانکفورت (Frankfurt)</option>
+                <option value="Dusseldorf|Germany">آلمان — دوسلدورف (Düsseldorf)</option>
+                <option value="Moenchengladbach|Germany">آلمان — مونشن‌گلادباخ (Mönchengladbach)</option>
+                <option value="Stuttgart|Germany">آلمان — اشتوتگارت (Stuttgart)</option>
+                <option value="Dortmund|Germany">آلمان — دورتموند (Dortmund)</option>
+                <option value="Essen|Germany">آلمان — اسن (Essen)</option>
+                <option value="Hannover|Germany">آلمان — هانوفر (Hannover)</option>
+                <option value="Bremen|Germany">آلمان — برمن (Bremen)</option>
+                <option value="Nuremberg|Germany">آلمان — نورنبرگ (Nürnberg)</option>
+                <option value="Bonn|Germany">آلمان — بن (Bonn)</option>
+                <option value="Kabul|Afghanistan">افغانستان — کابل (Kabul)</option>
+                <option value="Herat|Afghanistan">افغانستان — هرات (Herat)</option>
+                <option value="Tehran|Iran">ایران — تهران (Tehran)</option>
+                <option value="Istanbul|Turkey">ترکیه — استانبول (Istanbul)</option>
+                <option value="Mecca|Saudi Arabia">عربستان سعودی — مکه مکرمه</option>
+            </select>
+
+            <div id="ramadan-table-status" class="note">در حال آماده‌سازی جدول ۳۰ روزه رمضان...</div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>روز رمضان</th>
+                            <th>تاریخ میلادی</th>
+                            <th>تاریخ هجری شمسی</th>
+                            <th>پایان سحر (امساک)</th>
+                            <th>اذان صبح</th>
+                            <th>اذان ظهر</th>
+                            <th>وقت افطار (مغرب)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ramadan-schedule-body">
+                        <tr><td colspan="7">در حال بارگذاری جدول...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="item-box">
+            <div class="item-title">✨ مشخصات و احکام مهم ماه مبارک رمضان</div>
+            <div class="meaning">
+                • <strong>سحری و امساک:</strong> خوردن سحری سنت است و پیش از طلوع فجر (اذان صبح) پایان می‌یابد.<br>
+                • <strong>وقت افطاری:</strong> بلافاصله پس از غروب آفتاب و شنیدن اذان مغرب، افطار کردن مستحب است.<br>
+                • <strong>زکات فطر (فطریه):</strong> پیش از اقامه نماز عید سعید فطر برای هر عضو خانواده پرداخت می‌شود.
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 30 Juz Quran with Translation + Click-to-Read Audio -->
     <div id="quran-juz-panel" class="detail-panel">
         <div class="panel-head">
             <h2>📖 ۳۰ پاره قرآن کریم با ترجمه و خوانش آیه</h2>
@@ -660,7 +783,7 @@
         </div>
     </div>
 
-    <!-- 3. 30 Juz Quran by Famous Reciters -->
+    <!-- 4. 30 Juz Quran by Famous Reciters -->
     <div id="quran-reciters-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🎧 تلاوت ۳۰ پاره با قاریان مشهور و ترجمه</h2>
@@ -693,7 +816,7 @@
         </div>
     </div>
 
-    <!-- 4. Six Kalimas -->
+    <!-- 5. Six Kalimas -->
     <div id="kalimas-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🕋 شش کلمه طیبه با معنی</h2>
@@ -737,7 +860,7 @@
         </div>
     </div>
 
-    <!-- 5. How to Pray & Intention -->
+    <!-- 6. How to Pray & Intention -->
     <div id="how-to-pray-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🧎 طریقه نماز خواندن و نیت کردن</h2>
@@ -790,10 +913,10 @@
         </div>
     </div>
 
-    <!-- 6. Eid, Friday, Funeral & Other Prayers -->
+    <!-- 7. Eid, Friday, Funeral & Other Prayers -->
     <div id="other-prayers-panel" class="detail-panel">
         <div class="panel-head">
-            <h2>🌙 نماز عید، جمعه، جنازه و نمازهای مختلف</h2>
+            <h2>✨ نماز عید، جمعه، جنازه و نمازهای مختلف</h2>
             <button class="close-btn" onclick="closeSinglePanel('other-prayers-panel', 'card-other-prayers')">بستن ✕</button>
         </div>
 
@@ -818,7 +941,7 @@
         </div>
     </div>
 
-    <!-- 7. Comprehensive Duas -->
+    <!-- 8. Comprehensive Duas -->
     <div id="duas-panel" class="detail-panel">
         <div class="panel-head">
             <h2>🤲 مجموعه دعاهای اسلامی و رمضانی</h2>
@@ -850,7 +973,7 @@
         </div>
     </div>
 
-    <!-- 8. Quranic Q&A -->
+    <!-- 9. Quranic Q&A -->
     <div id="quran-qa-panel" class="detail-panel">
         <div class="panel-head">
             <h2>❓ پرسش و پاسخ طبق قرآن کریم</h2>
@@ -872,7 +995,7 @@
         <div id="quran-a-result" class="answer-box" style="display:none;"></div>
     </div>
 
-    <!-- 9. Tasbih -->
+    <!-- 10. Tasbih -->
     <div id="tasbih-panel" class="detail-panel">
         <div class="panel-head">
             <h2>📿 تسبیح‌شمار دیجیتال</h2>
@@ -890,7 +1013,7 @@
         </div>
     </div>
 
-    <!-- 10. Zakat -->
+    <!-- 11. Zakat -->
     <div id="zakat-panel" class="detail-panel">
         <div class="panel-head">
             <h2>💰 محاسبه زکات مال (۲.۵٪)</h2>
@@ -948,9 +1071,9 @@
         if (willOpen) {
             panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             if (panelId === 'prayer-times-panel') {
-                fetchGermanyPrayerTimes();
+                selectGermanCityFromList();
             } else if (panelId === 'ramadan-guide-panel') {
-                fetchWorldSuhoorIftar();
+                generateFullRamadanTable();
             }
         }
     }
@@ -962,54 +1085,33 @@
         if (card) card.classList.remove('active');
     }
 
-    // 3. World Suhoor & Iftar by Country/City
-    async function fetchWorldSuhoorIftar() {
-        const val = document.getElementById('world-country-select').value;
-        const [city, country] = val.split('|');
-        const statusEl = document.getElementById('world-iftar-status');
-        const cacheKey = `world_${city}_${country}`;
-        statusEl.textContent = `در حال دریافت وقت سحری و افطاری برای ${city} (${country})...`;
-
-        try {
-            const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=3`);
-            const data = await res.json();
-            if (data.code === 200) {
-                localStorage.setItem(cacheKey, JSON.stringify(data.data.timings));
-                renderWorldTimings(data.data.timings);
-                statusEl.textContent = `✅ وقت سحر و افطار برای ${city} (${country}) به‌روزرسانی شد.`;
-                return;
-            }
-        } catch (e) {}
-
-        const cached = localStorage.getItem(cacheKey);
-        if (cached) {
-            renderWorldTimings(JSON.parse(cached));
-            statusEl.textContent = `📴 نمایش آخرین وقت ذخیره شده برای ${city} (حالت آفلاین).`;
-        } else {
-            statusEl.textContent = `در حالت آفلاین، پس از یک‌بار اتصال اینترنت، اوقات ${city} ذخیره می‌شود.`;
-        }
-    }
-
-    function renderWorldTimings(t) {
-        document.getElementById('world-imsak').textContent = t.Imsak || '--:--';
-        document.getElementById('world-fajr').textContent = t.Fajr || '--:--';
-        document.getElementById('world-maghrib').textContent = t.Maghrib || '--:--';
-    }
-
-    // 4. Germany Prayer Times
-    async function fetchGermanyPrayerTimes() {
+    // 3. German Cities Prayer, Suhoor & Iftar Times (Dropdown + Custom Search)
+    function selectGermanCityFromList() {
         const city = document.getElementById('german-city').value;
+        fetchGermanyPrayerTimes(city);
+    }
+
+    function searchCustomGermanCity() {
+        const custom = document.getElementById('custom-german-city').value.trim();
+        if (!custom) {
+            alert('لطفاً نام شهر آلمان را وارد کنید.');
+            return;
+        }
+        fetchGermanyPrayerTimes(custom);
+    }
+
+    async function fetchGermanyPrayerTimes(city) {
         const statusEl = document.getElementById('prayer-status');
-        const cacheKey = `prayer_${city}`;
-        statusEl.textContent = `در حال دریافت اوقات شرعی ${city}...`;
+        const cacheKey = `prayer_de_${city.toLowerCase()}`;
+        statusEl.textContent = `در حال دریافت اوقات اذان، سحر و افطار برای ${city} (آلمان)...`;
 
         try {
-            const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Germany&method=3`);
+            const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Germany&method=3`);
             const data = await res.json();
             if (data.code === 200) {
                 localStorage.setItem(cacheKey, JSON.stringify(data.data.timings));
                 renderTimings(data.data.timings);
-                statusEl.textContent = `✅ اوقات شرعی ${city} (آلمان) به‌روزرسانی شد.`;
+                statusEl.textContent = `✅ اوقات شرعی و افطاری امروز برای شهر «${city}» (آلمان) به‌روزرسانی شد.`;
                 return;
             }
         } catch (e) {}
@@ -1017,9 +1119,9 @@
         const cached = localStorage.getItem(cacheKey);
         if (cached) {
             renderTimings(JSON.parse(cached));
-            statusEl.textContent = `📴 نمایش آخرین اوقات ذخیره شده برای ${city} (حالت آفلاین).`;
+            statusEl.textContent = `📴 نمایش آخرین اوقات ذخیره شده برای «${city}» (حالت آفلاین).`;
         } else {
-            statusEl.textContent = `در حالت آفلاین، پس از یک‌بار اتصال اینترنت، اوقات ${city} ذخیره می‌شود.`;
+            statusEl.textContent = `در حالت آفلاین، پس از یک‌بار اتصال اینترنت، اوقات «${city}» در گوشی ذخیره می‌شود.`;
         }
     }
 
@@ -1031,6 +1133,87 @@
         document.getElementById('time-asr').textContent = t.Asr || '--:--';
         document.getElementById('time-maghrib').textContent = t.Maghrib || '--:--';
         document.getElementById('time-isha').textContent = t.Isha || '--:--';
+    }
+
+    // 4. Generate Full 30-Day Ramadan Table + Eid al-Fitr (Ramadan 1448: Feb 8, 2027 - Mar 10, 2027)
+    async function generateFullRamadanTable() {
+        const val = document.getElementById('ramadan-table-city').value;
+        const [city, country] = val.split('|');
+        const statusEl = document.getElementById('ramadan-table-status');
+        const tbody = document.getElementById('ramadan-schedule-body');
+        const cacheKey = `ramadan_table_1448_${city}_${country}`;
+
+        statusEl.textContent = `در حال دریافت جدول کامل ۳۰ روزه رمضان تا عید سعید فطر برای ${city}...`;
+
+        try {
+            // Fetch February 2027 and March 2027 calendars for the selected city
+            const [febRes, marRes] = await Promise.all([
+                fetch(`https://api.aladhan.com/v1/calendarByCity/2027/2?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=3`),
+                fetch(`https://api.aladhan.com/v1/calendarByCity/2027/3?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=3`)
+            ]);
+            const febData = await febRes.json();
+            const marData = await marRes.json();
+
+            if (febData.code === 200 && marData.code === 200) {
+                const combined = [...febData.data, ...marData.data];
+                // Ramadan 1448 starts on Feb 8, 2027 (index 7 in Feb) and runs 30 days + Eid on Day 31 (Mar 10, 2027)
+                const startIndex = combined.findIndex(d => d.date.gregorian.date === '08-02-2027');
+                if (startIndex !== -1) {
+                    const slice31 = combined.slice(startIndex, startIndex + 31);
+                    localStorage.setItem(cacheKey, JSON.stringify(slice31));
+                    renderRamadanRows(slice31, tbody);
+                    statusEl.textContent = `✅ جدول کامل از روز اول رمضان تا عید سعید فطر برای ${city} آماده شد.`;
+                    return;
+                }
+            }
+        } catch (e) {}
+
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+            renderRamadanRows(JSON.parse(cached), tbody);
+            statusEl.textContent = `📴 نمایش جدول ذخیره شده رمضان برای ${city} (حالت آفلاین).`;
+        } else {
+            statusEl.textContent = `برای دریافت اولیه جدول ۳۰ روزه ${city} یک‌بار به اینترنت متصل شوید تا ذخیره گردد.`;
+        }
+    }
+
+    function cleanTimeStr(str) {
+        return str ? str.split(' ')[0] : '--:--';
+    }
+
+    function renderRamadanRows(daysList, tbody) {
+        let html = '';
+        daysList.forEach((dayObj, idx) => {
+            const gDateStr = dayObj.date.gregorian.date; // DD-MM-YYYY
+            const [dd, mm, yyyy] = gDateStr.split('-').map(Number);
+            const jsDate = new Date(yyyy, mm - 1, dd);
+
+            const shamsiStr = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+                month: 'short',
+                day: 'numeric'
+            }).format(jsDate);
+
+            const gregLabel = `${dd} ${mm === 2 ? 'فبروری' : 'مارچ'} ${yyyy}`;
+            const t = dayObj.timings;
+
+            const isEid = idx === 30;
+            const isQadr = [20, 22, 24, 26, 28].includes(idx); // Nights of 21, 23, 25, 27, 29
+            const dayLabel = isEid ? '🎉 اول عید سعید فطر' : `روز ${idx + 1} رمضان`;
+            const rowClass = isEid ? 'eid-row' : (isQadr ? 'qadr-row' : '');
+
+            html += `
+                <tr class="${rowClass}">
+                    <td><strong>${dayLabel}</strong></td>
+                    <td>${gregLabel}</td>
+                    <td>${shamsiStr}</td>
+                    <td><strong>${cleanTimeStr(t.Imsak)}</strong></td>
+                    <td>${cleanTimeStr(t.Fajr)}</td>
+                    <td>${cleanTimeStr(t.Dhuhr)}</td>
+                    <td><strong>${cleanTimeStr(t.Maghrib)}</strong></td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
     }
 
     // 5. Juz Buttons & Offline Cache for Loaded Juz
@@ -1283,7 +1466,7 @@
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         const swBlob = new Blob([`
-            const CACHE = 'king-asad-islamic-v3';
+            const CACHE = 'king-asad-islamic-v4';
             self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
             self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./')))));
         `], { type: 'application/javascript' });
