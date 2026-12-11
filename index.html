@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پورتال جامع ماه مبارک رمضان</title>
+    <title>پورتال جامع اسلامی و رمضان - آلمان</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         :root {
-            --bg-primary: #0a192f;
-            --bg-secondary: #112240;
+            --bg-primary: #071324;
+            --bg-secondary: #0f2342;
+            --bg-card: #132c52;
             --gold: #d4af37;
-            --gold-light: #f3e5ab;
-            --emerald: #0f766e;
-            --text-main: #e6f1ff;
-            --text-muted: #8892b0;
+            --gold-light: #f6e7b4;
+            --emerald: #0d9488;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
         }
 
         * {
@@ -26,109 +27,114 @@
         body {
             background-color: var(--bg-primary);
             color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 40px;
+            line-height: 1.7;
+            padding-bottom: 50px;
         }
 
         /* Header */
         header {
-            background: linear-gradient(135deg, #061020 0%, #0f3433 100%);
+            background: linear-gradient(135deg, #040b16 0%, #0b3b36 100%);
             border-bottom: 2px solid var(--gold);
             padding: 25px 15px;
             text-align: center;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
         }
 
         header h1 {
             color: var(--gold);
-            font-size: 1.8rem;
-            margin-bottom: 8px;
+            font-size: 1.7rem;
+            margin-bottom: 6px;
         }
 
         header p {
             color: var(--gold-light);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
-        /* Live Clock & Countdown */
-        .clock-bar {
+        /* Date & Germany Time Bar */
+        .status-bar {
             background: var(--bg-secondary);
-            max-width: 900px;
-            margin: 20px auto;
+            max-width: 960px;
+            margin: 18px auto;
             padding: 15px;
-            border-radius: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
             text-align: center;
         }
 
-        .clock-box span {
+        .status-item {
+            background: rgba(7, 19, 36, 0.5);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .status-item span {
             display: block;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
         }
 
-        .clock-box strong {
-            font-size: 1.2rem;
+        .status-item strong {
+            font-size: 1.05rem;
             color: var(--gold);
         }
 
-        /* Main Container */
+        /* Container */
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
             padding: 0 15px;
         }
 
-        /* 2-Row Horizontal Grid Cards */
+        /* 2-Column Horizontal Grid Cards */
         .grid-menu {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .card-btn {
             background: var(--bg-secondary);
             border: 1px solid rgba(212, 175, 55, 0.25);
             border-radius: 12px;
-            padding: 18px 12px;
+            padding: 16px 10px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             color: var(--text-main);
         }
 
         .card-btn:hover, .card-btn.active {
-            background: linear-gradient(145deg, #132c4e, #0f4c45);
+            background: linear-gradient(145deg, #163461, #0d544d);
             border-color: var(--gold);
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.15);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.2);
         }
 
         .card-btn .icon {
             font-size: 1.8rem;
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .card-btn h3 {
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: var(--gold-light);
         }
 
-        /* Details Display Area */
+        /* Detail Panel */
         .detail-panel {
             display: none;
             background: var(--bg-secondary);
             border: 1px solid var(--gold);
             border-radius: 14px;
             padding: 20px;
-            margin-bottom: 20px;
-            animation: fadeIn 0.3s ease-in-out;
+            margin-bottom: 22px;
+            animation: fadeIn 0.3s ease;
         }
 
         .detail-panel.open {
@@ -136,7 +142,7 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-8px); }
+            from { opacity: 0; transform: translateY(-6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -144,158 +150,217 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 10px;
-            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
         }
 
         .detail-header h2 {
             color: var(--gold);
-            font-size: 1.25rem;
+            font-size: 1.15rem;
         }
 
         .close-btn {
-            background: transparent;
+            background: rgba(255,255,255,0.08);
             border: 1px solid var(--text-muted);
-            color: var(--text-muted);
-            padding: 4px 10px;
+            color: var(--text-main);
+            padding: 4px 12px;
             border-radius: 6px;
             cursor: pointer;
             font-size: 0.85rem;
         }
 
-        .close-btn:hover {
-            color: #fff;
-            border-color: #fff;
-        }
-
-        /* Table Styles */
-        table {
+        /* Form Controls */
+        select, input {
             width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            font-size: 0.9rem;
-        }
-
-        th, td {
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            padding: 10px;
-            text-align: center;
-        }
-
-        th {
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--gold);
-        }
-
-        /* Dua Box */
-        .dua-box {
-            background: rgba(10, 25, 47, 0.6);
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            border-right: 4px solid var(--gold);
-        }
-
-        .arabic {
-            font-size: 1.3rem;
-            color: var(--gold-light);
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        /* Tasbih Counter */
-        .tasbih-area {
-            text-align: center;
-            padding: 15px 0;
-        }
-
-        .zikr-select {
-            padding: 10px;
+            padding: 10px 12px;
             border-radius: 8px;
             background: var(--bg-primary);
             color: var(--gold-light);
             border: 1px solid var(--gold);
-            font-size: 1rem;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            margin-bottom: 5px;
+        }
+
+        /* Prayer Grid */
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .prayer-box {
+            background: var(--bg-primary);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .prayer-box.highlight {
+            border-color: var(--emerald);
+            background: rgba(13, 148, 136, 0.15);
+        }
+
+        .prayer-box span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .prayer-box strong {
+            font-size: 1.25rem;
+            color: var(--gold);
+        }
+
+        /* Juz Grid */
+        .juz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+            gap: 8px;
             margin-bottom: 15px;
+        }
+
+        .juz-btn {
+            background: var(--bg-primary);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: var(--gold-light);
+            padding: 10px 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .juz-btn:hover, .juz-btn.active {
+            background: var(--gold);
+            color: #040b16;
+            font-weight: bold;
+        }
+
+        /* Ayah Cards */
+        .ayah-container {
+            max-height: 550px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+
+        .ayah-card {
+            background: var(--bg-primary);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 4px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .ayah-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .play-ayah-btn {
+            background: var(--emerald);
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .play-ayah-btn:hover {
+            background: #0f766e;
+        }
+
+        .arabic-text {
+            font-size: 1.45rem;
+            line-height: 2.1;
+            color: #fff;
+            text-align: right;
+            margin-bottom: 10px;
+            font-family: 'Traditional Arabic', 'Amiri', 'Vazirmatn', serif;
+        }
+
+        .persian-text {
+            font-size: 0.95rem;
+            color: var(--gold-light);
+            border-top: 1px dashed rgba(255,255,255,0.12);
+            padding-top: 8px;
+        }
+
+        /* Audio Player Bar */
+        .audio-player-box {
+            background: #040b16;
+            border: 1px solid var(--gold);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        audio {
             width: 100%;
-            max-width: 320px;
+            margin-top: 8px;
+            height: 38px;
+        }
+
+        /* Dua & Tasbih */
+        .dua-box {
+            background: var(--bg-primary);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-right: 4px solid var(--emerald);
         }
 
         .counter-circle {
-            width: 140px;
-            height: 140px;
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
-            background: radial-gradient(circle, #0f766e 0%, #0a192f 100%);
+            background: radial-gradient(circle, #0d9488 0%, #071324 100%);
             border: 4px solid var(--gold);
             margin: 15px auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             font-weight: bold;
-            color: #fff;
             cursor: pointer;
             user-select: none;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
-            transition: transform 0.1s;
         }
 
-        .counter-circle:active {
-            transform: scale(0.95);
-        }
-
-        .reset-btn {
-            background: #991b1b;
-            color: #fff;
-            border: none;
-            padding: 8px 18px;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        /* Zakat Calculator */
-        .calc-group {
-            margin-bottom: 12px;
-        }
-
-        .calc-group label {
-            display: block;
-            margin-bottom: 5px;
-            color: var(--gold-light);
-        }
-
-        .calc-group input {
-            width: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            background: var(--bg-primary);
-            color: #fff;
-        }
-
-        .calc-btn {
+        .action-btn {
             background: var(--gold);
-            color: #061020;
+            color: #040b16;
             font-weight: bold;
             border: none;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 8px;
             cursor: pointer;
             width: 100%;
-            margin-top: 10px;
         }
 
-        .result-box {
-            margin-top: 15px;
-            padding: 12px;
-            background: rgba(15, 118, 110, 0.3);
-            border: 1px solid var(--emerald);
-            border-radius: 8px;
+        .loader {
             text-align: center;
-            font-weight: bold;
-            color: var(--gold-light);
+            padding: 20px;
+            color: var(--gold);
         }
 
         footer {
@@ -309,194 +374,497 @@
 <body>
 
 <header>
-    <h1>🌙 ماه مبارک رمضان کریم</h1>
-    <p>مجموعه اوقات شرعی، ادعیه روزانه، تسبیح‌شمار و محاسبه زکات</p>
+    <h1>🌙 پورتال جامع اسلامی و رمضان (آلمان)</h1>
+    <p>اوقات شرعی شهرهای آلمان • تقویم هجری شمسی و قمری • قرآن کریم ۳۰ پاره با صوت و ترجمه</p>
 </header>
 
 <div class="container">
-    <!-- Live Time Bar -->
-    <div class="clock-bar">
-        <div class="clock-box">
-            <span>ساعت فعلی</span>
-            <strong id="live-clock">--:--:--</strong>
+    <!-- Live Germany Time & Hijri/Shamsi Dates -->
+    <div class="status-bar">
+        <div class="status-item">
+            <span>⏰ ساعت رسمی آلمان (برلین)</span>
+            <strong id="germany-clock">--:--:--</strong>
         </div>
-        <div class="clock-box">
-            <span>اذان صبح (نمونه)</span>
-            <strong>04:45</strong>
+        <div class="status-item">
+            <span>📅 تاریخ هجری شمسی</span>
+            <strong id="shamsi-date">در حال محاسبه...</strong>
         </div>
-        <div class="clock-box">
-            <span>اذان مغرب / افطار</span>
-            <strong>18:20</strong>
+        <div class="status-item">
+            <span>🌙 تاریخ هجری قمری</span>
+            <strong id="hijri-date">در حال محاسبه...</strong>
         </div>
     </div>
 
-    <!-- 2-Column Grid Menu -->
+    <!-- 2-Column Horizontal Grid Cards -->
     <div class="grid-menu">
-        <div class="card-btn" onclick="toggleSection('timetable', this)">
+        <div class="card-btn" onclick="toggleSection('prayer-section', this)">
             <span class="icon">🕌</span>
-            <h3>جدول اوقات سحر و افطار</h3>
+            <h3>اوقات نماز و سحر (شهرهای آلمان)</h3>
         </div>
-        <div class="card-btn" onclick="toggleSection('duas', this)">
+        <div class="card-btn" onclick="toggleSection('quran-juz-section', this)">
+            <span class="icon">📖</span>
+            <h3>قرآن کریم (۳۰ پاره با ترجمه و خوانش)</h3>
+        </div>
+        <div class="card-btn" onclick="toggleSection('quran-reciters-section', this)">
+            <span class="icon">🎧</span>
+            <h3>تلاوت ۳۰ پاره با قاریان مشهور</h3>
+        </div>
+        <div class="card-btn" onclick="toggleSection('duas-section', this)">
             <span class="icon">🤲</span>
-            <h3>دعاهای سحر، افطار و روزانه</h3>
+            <h3>دعاهای سحر، افطار و شب قدر</h3>
         </div>
-        <div class="card-btn" onclick="toggleSection('tasbih', this)">
+        <div class="card-btn" onclick="toggleSection('tasbih-section', this)">
             <span class="icon">📿</span>
             <h3>تسبیح‌شمار دیجیتال</h3>
         </div>
-        <div class="card-btn" onclick="toggleSection('zakat', this)">
+        <div class="card-btn" onclick="toggleSection('zakat-section', this)">
             <span class="icon">💰</span>
             <h3>محاسبه زکات و فطریه</h3>
         </div>
     </div>
 
-    <!-- Section 1: Timetable -->
-    <div id="timetable" class="detail-panel">
+    <!-- SECTION 1: GERMANY PRAYER TIMES -->
+    <div id="prayer-section" class="detail-panel">
         <div class="detail-header">
-            <h2>🕌 جدول اوقات شرعی دهه اول رمضان</h2>
+            <h2>🕌 اوقات نماز ۵ گانه و سحری شهرهای آلمان</h2>
             <button class="close-btn" onclick="closeAll()">بستن ✕</button>
         </div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">توجه: این ساعات نمونه هستند و می‌توانید بر اساس شهر خود در کد تغییر دهید.</p>
-        <table>
-            <thead>
-                <tr>
-                    <th>روز رمضان</th>
-                    <th>پایان سحر (اذان صبح)</th>
-                    <th>اذان ظهر</th>
-                    <th>وقت افطار (مغرب)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>اول</td><td>04:45</td><td>12:15</td><td>18:20</td></tr>
-                <tr><td>دوم</td><td>04:44</td><td>12:15</td><td>18:21</td></tr>
-                <tr><td>سوم</td><td>04:42</td><td>12:14</td><td>18:22</td></tr>
-                <tr><td>چهارم</td><td>04:41</td><td>12:14</td><td>18:23</td></tr>
-                <tr><td>پنجم</td><td>04:39</td><td>12:14</td><td>18:24</td></tr>
-            </tbody>
-        </table>
+
+        <label for="german-city">شهر محل سکونت خود در آلمان را انتخاب کنید:</label>
+        <select id="german-city" onchange="fetchGermanyPrayerTimes()">
+            <option value="Berlin">برلین (Berlin)</option>
+            <option value="Hamburg">هامبورگ (Hamburg)</option>
+            <option value="Munich">مونیخ (München)</option>
+            <option value="Cologne">کلن (Köln)</option>
+            <option value="Frankfurt">فرانکفورت (Frankfurt am Main)</option>
+            <option value="Dusseldorf">دوسلدورف (Düsseldorf)</option>
+            <option value="Moenchengladbach">مونشن‌گلادباخ (Mönchengladbach)</option>
+            <option value="Stuttgart">اشتوتگارت (Stuttgart)</option>
+            <option value="Dortmund">دورتموند (Dortmund)</option>
+            <option value="Essen">اسن (Essen)</option>
+            <option value="Bremen">برمن (Bremen)</option>
+            <option value="Hannover">هانوفر (Hannover)</option>
+            <option value="Nuremberg">نورنبرگ (Nürnberg)</option>
+            <option value="Bielefeld">بیله‌فلد (Bielefeld)</option>
+            <option value="Bonn">بن (Bonn)</option>
+        </select>
+
+        <div id="prayer-status" style="font-size: 0.85rem; color: var(--gold-light); margin-bottom: 10px;">
+            اوقات شرعی به وقت محلی آلمان (CET/CEST):
+        </div>
+
+        <div class="prayer-grid" id="prayer-times-grid">
+            <div class="prayer-box highlight">
+                <span>پایان سحر (امساک)</span>
+                <strong id="time-imsak">--:--</strong>
+            </div>
+            <div class="prayer-box highlight">
+                <span>نماز صبح (فجر)</span>
+                <strong id="time-fajr">--:--</strong>
+            </div>
+            <div class="prayer-box">
+                <span>طلوع آفتاب</span>
+                <strong id="time-sunrise">--:--</strong>
+            </div>
+            <div class="prayer-box">
+                <span>نماز ظهر</span>
+                <strong id="time-dhuhr">--:--</strong>
+            </div>
+            <div class="prayer-box">
+                <span>نماز عصر</span>
+                <strong id="time-asr">--:--</strong>
+            </div>
+            <div class="prayer-box highlight">
+                <span>نماز مغرب (وقت افطار)</span>
+                <strong id="time-maghrib">--:--</strong>
+            </div>
+            <div class="prayer-box">
+                <span>نماز عشاء</span>
+                <strong id="time-isha">--:--</strong>
+            </div>
+        </div>
     </div>
 
-    <!-- Section 2: Duas -->
-    <div id="duas" class="detail-panel">
+    <!-- SECTION 2: 30 JUZ QURAN WITH TRANSLATION & CLICK-TO-READ AUDIO -->
+    <div id="quran-juz-section" class="detail-panel">
+        <div class="detail-header">
+            <h2>📖 قرآن کریم (۳۰ پاره با ترجمه فارسی و قابلیت شنیدن آیه)</h2>
+            <button class="close-btn" onclick="closeAll()">بستن ✕</button>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+            پاره مورد نظر را انتخاب کنید. اگر خواندن آیه‌ای برایتان دشوار است، روی دکمه <strong>«🔊 خواندن آیه»</strong> کنار همان آیه کلیک کنید تا تلاوت شود.
+        </p>
+
+        <div class="juz-grid" id="juz-list-1"></div>
+
+        <div class="audio-player-box" id="ayah-player-box" style="display:none;">
+            <span id="now-playing-ayah" style="font-size: 0.85rem; color: var(--gold);">در حال پخش آیه...</span>
+            <audio id="single-ayah-audio" controls></audio>
+        </div>
+
+        <div id="juz-content-1" class="ayah-container">
+            <div style="text-align:center; color: var(--text-muted); padding: 20px;">
+                لطفاً یکی از ۳۰ پاره بالا را انتخاب نمایید.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: 30 JUZ QURAN BY FAMOUS RECITERS WITH TRANSLATION -->
+    <div id="quran-reciters-section" class="detail-panel">
+        <div class="detail-header">
+            <h2>🎧 ختم کامل ۳۰ پاره قرآن کریم با قاریان مشهور و ترجمه</h2>
+            <button class="close-btn" onclick="closeAll()">بستن ✕</button>
+        </div>
+
+        <label for="reciter-select">انتخاب قاری مشهور جهان اسلام:</label>
+        <select id="reciter-select" onchange="reloadReciterJuz()">
+            <option value="ar.alafasy">شیخ مشاری راشد العفاسی (Mishary Alafasy)</option>
+            <option value="ar.abdulbasitmurattal">استاد عبدالباسط عبدالصمد (مرتل)</option>
+            <option value="ar.husary">استاد محمود خلیل الحصری (آموزشی و شمرده)</option>
+            <option value="ar.minshawi">استاد محمد صدیق المنشاوی</option>
+            <option value="ar.sudais">شیخ عبدالرحمن السدیس</option>
+            <option value="ar.mahermuaiqly">شیخ ماهر المعیقلی</option>
+        </select>
+
+        <label>انتخاب پاره (۱ تا ۳۰) برای پخش پیوسته و نمایش متن و ترجمه:</label>
+        <div class="juz-grid" id="juz-list-2"></div>
+
+        <div class="audio-player-box" id="reciter-player-box" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span id="reciter-now-playing" style="font-size: 0.88rem; color: var(--gold);">آماده پخش</span>
+                <button class="play-ayah-btn" onclick="playNextAyahInQueue()">⏭ آیه بعدی</button>
+            </div>
+            <audio id="reciter-audio-player" controls onended="playNextAyahInQueue()"></audio>
+        </div>
+
+        <div id="juz-content-2" class="ayah-container">
+            <div style="text-align:center; color: var(--text-muted); padding: 20px;">
+                قاری و پاره مورد نظر خود را انتخاب کنید تا تلاوت پیوسته همراه با متن عربی و ترجمه فارسی نمایش داده شود.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: DUAS -->
+    <div id="duas-section" class="detail-panel">
         <div class="detail-header">
             <h2>🤲 دعاهای مهم ماه مبارک رمضان</h2>
             <button class="close-btn" onclick="closeAll()">بستن ✕</button>
         </div>
         <div class="dua-box">
-            <h4 style="color: var(--gold); margin-bottom: 5px;">نیت روزه (سحر):</h4>
-            <p class="arabic">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</p>
-            <p>ترجمه: نیت کردم که فردا روزه ماه رمضان بگیرم.</p>
+            <h4 style="color: var(--gold);">نیت روزه (هنگام سحر):</h4>
+            <p class="arabic-text" style="font-size:1.25rem;">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</p>
+            <p class="persian-text">نیت کردم که فردا روزه ماه مبارک رمضان بگیرم.</p>
         </div>
         <div class="dua-box">
-            <h4 style="color: var(--gold); margin-bottom: 5px;">دعای هنگام افطار:</h4>
-            <p class="arabic">اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</p>
-            <p>ترجمه: خداوندا! برای تو روزه گرفتم و با روزی تو افطار کردم.</p>
+            <h4 style="color: var(--gold);">دعای افطار:</h4>
+            <p class="arabic-text" style="font-size:1.25rem;">اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ وَعَلَيْكَ تَوَكَّلْتُ</p>
+            <p class="persian-text">خداوندا! برای تو روزه گرفتم و با روزی تو افطار کردم و بر تو توکل نمودم.</p>
         </div>
         <div class="dua-box">
-            <h4 style="color: var(--gold); margin-bottom: 5px;">دعای شب قدر:</h4>
-            <p class="arabic">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p>
-            <p>ترجمه: پروردگارا! تو بسیار بخشنده‌ای و بخشش را دوست داری، پس مرا ببخش.</p>
+            <h4 style="color: var(--gold);">دعای شب‌های قدر:</h4>
+            <p class="arabic-text" style="font-size:1.25rem;">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p>
+            <p class="persian-text">پروردگارا! تو بسیار بخشنده و عفوکننده‌ای و بخشش را دوست داری، پس مرا ببخش.</p>
         </div>
     </div>
 
-    <!-- Section 3: Tasbih -->
-    <div id="tasbih" class="detail-panel">
+    <!-- SECTION 5: TASBIH -->
+    <div id="tasbih-section" class="detail-panel">
         <div class="detail-header">
             <h2>📿 تسبیح‌شمار دیجیتال</h2>
             <button class="close-btn" onclick="closeAll()">بستن ✕</button>
         </div>
-        <div class="tasbih-area">
-            <select class="zikr-select" id="zikr-list" onchange="resetCounter()">
+        <div style="text-align:center;">
+            <select id="zikr-select" onchange="resetCounter()" style="max-width:320px;">
                 <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ</option>
                 <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ</option>
                 <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ</option>
                 <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</option>
-                <option value="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ">صلوات بر پیامبر (ص)</option>
+                <option value="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ آلِ مُحَمَّدٍ">صلوات بر پیامبر (ص)</option>
             </select>
-            <p id="current-zikr-text" style="color: var(--gold-light); font-size: 1.2rem;">سُبْحَانَ اللَّهِ</p>
             <div class="counter-circle" onclick="incrementCounter()" id="count-display">0</div>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">برای شمارش روی دایره کلیک کنید</p>
-            <button class="reset-btn" onclick="resetCounter()">صفر کردن شمارنده</button>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom:10px;">برای شمارش روی دایره کلیک کنید</p>
+            <button class="close-btn" style="background:#991b1b; border:none;" onclick="resetCounter()">صفر کردن شمارنده</button>
         </div>
     </div>
 
-    <!-- Section 4: Zakat Calculator -->
-    <div id="zakat" class="detail-panel">
+    <!-- SECTION 6: ZAKAT -->
+    <div id="zakat-section" class="detail-panel">
         <div class="detail-header">
-            <h2>💰 محاسبه‌گر زکات مال (۲.۵٪)</h2>
+            <h2>💰 محاسبه زکات مال (۲.۵٪) به یورو (€)</h2>
             <button class="close-btn" onclick="closeAll()">بستن ✕</button>
         </div>
-        <div class="calc-group">
-            <label>مجموع پول نقد، طلا و سرمایه پس‌انداز شده (که یک سال از آن گذشته است):</label>
-            <input type="number" id="wealth-input" placeholder="مثلاً: 100000">
-        </div>
-        <button class="calc-btn" onclick="calculateZakat()">محاسبه مقدار زکات</button>
-        <div class="result-box" id="zakat-result">مقدار زکات واجب شما اینجا نمایش داده می‌شود.</div>
+        <label>مجموع پول نقد، طلا و پس‌انداز سالانه خود را به یورو وارد کنید:</label>
+        <input type="number" id="wealth-input" placeholder="مثلاً: 10000">
+        <button class="action-btn" onclick="calculateZakat()">محاسبه مقدار زکات</button>
+        <div id="zakat-result" style="margin-top:12px; text-align:center; color:var(--gold-light); font-weight:bold;"></div>
     </div>
 </div>
 
 <footer>
-    <p>طراحی شده ویژه ماه مبارک رمضان • التماس دعا</p>
+    <p>پورتال اسلامی ویژه فارسی‌زبانان مقیم آلمان • التماس دعا</p>
 </footer>
 
 <script>
-    // Live Clock
-    function updateClock() {
+    // 1. Live Germany Clock & Shamsi/Hijri Dates
+    function updateDateTime() {
         const now = new Date();
-        const timeString = now.toLocaleTimeString('fa-IR', { hour12: false });
-        document.getElementById('live-clock').textContent = timeString;
+        
+        // Germany Time (Europe/Berlin)
+        const germanyTime = now.toLocaleTimeString('fa-IR', {
+            timeZone: 'Europe/Berlin',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
+        document.getElementById('germany-clock').textContent = germanyTime;
+
+        // Solar Hijri (Shamsi) Date
+        const shamsiDate = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+            timeZone: 'Europe/Berlin',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            weekday: 'long'
+        }).format(now);
+        document.getElementById('shamsi-date').textContent = shamsiDate;
+
+        // Lunar Hijri (Qamari) Date
+        const hijriDate = new Intl.DateTimeFormat('fa-IR-u-ca-islamic-umalqura', {
+            timeZone: 'Europe/Berlin',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        }).format(now);
+        document.getElementById('hijri-date').textContent = hijriDate;
     }
-    setInterval(updateClock, 1000);
-    updateClock();
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
 
-    // Accordion Card Toggle (Opens clicked section, closes others)
+    // 2. Accordion Card Navigation
     function toggleSection(sectionId, btnElement) {
-        const targetPanel = document.getElementById(sectionId);
-        const isAlreadyOpen = targetPanel.classList.contains('open');
-
+        const target = document.getElementById(sectionId);
+        const isOpen = target.classList.contains('open');
         closeAll();
-
-        if (!isAlreadyOpen) {
-            targetPanel.classList.add('open');
+        if (!isOpen) {
+            target.classList.add('open');
             btnElement.classList.add('active');
+            if (sectionId === 'prayer-section') {
+                fetchGermanyPrayerTimes();
+            }
         }
     }
 
     function closeAll() {
-        document.querySelectorAll('.detail-panel').forEach(panel => {
-            panel.classList.remove('open');
-        });
-        document.querySelectorAll('.card-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
+        document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('open'));
+        document.querySelectorAll('.card-btn').forEach(b => b.classList.remove('active'));
     }
 
-    // Tasbih Logic
+    // 3. Fetch Accurate Germany Prayer Times by City (Aladhan API)
+    async function fetchGermanyPrayerTimes() {
+        const city = document.getElementById('german-city').value;
+        const statusEl = document.getElementById('prayer-status');
+        statusEl.textContent = `در حال دریافت اوقات شرعی شهر ${city}...`;
+
+        try {
+            const response = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Germany&method=3`);
+            const data = await response.json();
+            if (data.code === 200) {
+                const t = data.data.timings;
+                document.getElementById('time-imsak').textContent = t.Imsak;
+                document.getElementById('time-fajr').textContent = t.Fajr;
+                document.getElementById('time-sunrise').textContent = t.Sunrise;
+                document.getElementById('time-dhuhr').textContent = t.Dhuhr;
+                document.getElementById('time-asr').textContent = t.Asr;
+                document.getElementById('time-maghrib').textContent = t.Maghrib;
+                document.getElementById('time-isha').textContent = t.Isha;
+                statusEl.textContent = `✅ اوقات شرعی امروز برای شهر ${city} (آلمان) به‌روزرسانی شد.`;
+            }
+        } catch (error) {
+            statusEl.textContent = "خطا در اتصال به سرور اوقات شرعی. لطفاً اینترنت خود را بررسی کنید.";
+        }
+    }
+
+    // 4. Generate 30 Juz Buttons for Both Sections
+    function initJuzButtons() {
+        const list1 = document.getElementById('juz-list-1');
+        const list2 = document.getElementById('juz-list-2');
+        for (let i = 1; i <= 30; i++) {
+            const btn1 = document.createElement('button');
+            btn1.className = 'juz-btn';
+            btn1.textContent = `پاره ${i}`;
+            btn1.onclick = () => loadJuzWithClickAudio(i, btn1);
+            list1.appendChild(btn1);
+
+            const btn2 = document.createElement('button');
+            btn2.className = 'juz-btn';
+            btn2.textContent = `پاره ${i}`;
+            btn2.onclick = () => loadJuzForReciter(i, btn2);
+            list2.appendChild(btn2);
+        }
+    }
+    initJuzButtons();
+
+    // 5. Section 2: Load Juz with Persian Translation + Click-to-Read Audio per Ayah
+    async function loadJuzWithClickAudio(juzNumber, btnEl) {
+        document.querySelectorAll('#juz-list-1 .juz-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+
+        const container = document.getElementById('juz-content-1');
+        container.innerHTML = `<div class="loader">⏳ در حال بارگذاری متن عربی و ترجمه فارسی پاره ${juzNumber}...</div>`;
+
+        try {
+            // Fetch Arabic (Alafasy audio edition includes ayah audio URLs) & Persian Translation (Makarem)
+            const [arRes, faRes] = await Promise.all([
+                fetch(`https://api.alquran.cloud/v1/juz/${juzNumber}/ar.alafasy`),
+                fetch(`https://api.alquran.cloud/v1/juz/${juzNumber}/fa.makarem`)
+            ]);
+            const arData = await arRes.json();
+            const faData = await faRes.json();
+
+            const arAyahs = arData.data.ayahs;
+            const faAyahs = faData.data.ayahs;
+
+            let html = '';
+            arAyahs.forEach((ayah, index) => {
+                const translation = faAyahs[index] ? faAyahs[index].text : '';
+                html += `
+                    <div class="ayah-card">
+                        <div class="ayah-top">
+                            <span>سوره ${ayah.surah.name} - آیه ${ayah.numberInSurah}</span>
+                            <button class="play-ayah-btn" onclick="playSingleAyah('${ayah.audio}', '${ayah.surah.name} - آیه ${ayah.numberInSurah}')">
+                                🔊 خواندن آیه
+                            </button>
+                        </div>
+                        <div class="arabic-text">${ayah.text}</div>
+                        <div class="persian-text">${translation}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        } catch (err) {
+            container.innerHTML = `<div class="loader">خطا در دریافت اطلاعات قرآن کریم. لطفاً اتصال اینترنت را بررسی کنید.</div>`;
+        }
+    }
+
+    function playSingleAyah(audioUrl, label) {
+        const playerBox = document.getElementById('ayah-player-box');
+        const audio = document.getElementById('single-ayah-audio');
+        const title = document.getElementById('now-playing-ayah');
+
+        playerBox.style.display = 'block';
+        title.textContent = `🔊 در حال خواندن: ${label}`;
+        audio.src = audioUrl;
+        audio.play();
+    }
+
+    // 6. Section 3: 30 Juz Recitation by Famous Reciters with Continuous Playback & Translation
+    let currentReciterQueue = [];
+    let currentQueueIndex = 0;
+    let selectedJuzForReciter = 1;
+
+    function reloadReciterJuz() {
+        const activeBtn = document.querySelector('#juz-list-2 .juz-btn.active');
+        if (activeBtn) {
+            loadJuzForReciter(selectedJuzForReciter, activeBtn);
+        }
+    }
+
+    async function loadJuzForReciter(juzNumber, btnEl) {
+        selectedJuzForReciter = juzNumber;
+        document.querySelectorAll('#juz-list-2 .juz-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+
+        const reciter = document.getElementById('reciter-select').value;
+        const container = document.getElementById('juz-content-2');
+        container.innerHTML = `<div class="loader">⏳ در حال آماده‌سازی تلاوت پاره ${juzNumber} همراه با ترجمه...</div>`;
+
+        try {
+            const [arRes, faRes] = await Promise.all([
+                fetch(`https://api.alquran.cloud/v1/juz/${juzNumber}/${reciter}`),
+                fetch(`https://api.alquran.cloud/v1/juz/${juzNumber}/fa.makarem`)
+            ]);
+            const arData = await arRes.json();
+            const faData = await faRes.json();
+
+            const arAyahs = arData.data.ayahs;
+            const faAyahs = faData.data.ayahs;
+            currentReciterQueue = [];
+
+            let html = '';
+            arAyahs.forEach((ayah, index) => {
+                const translation = faAyahs[index] ? faAyahs[index].text : '';
+                currentReciterQueue.push({
+                    audio: ayah.audio,
+                    title: `پاره ${juzNumber} | سوره ${ayah.surah.name} - آیه ${ayah.numberInSurah}`,
+                    elementId: `reciter-ayah-${index}`
+                });
+
+                html += `
+                    <div class="ayah-card" id="reciter-ayah-${index}">
+                        <div class="ayah-top">
+                            <span>سوره ${ayah.surah.name} - آیه ${ayah.numberInSurah}</span>
+                            <button class="play-ayah-btn" onclick="startQueueAt(${index})">▶ پخش از این آیه</button>
+                        </div>
+                        <div class="arabic-text">${ayah.text}</div>
+                        <div class="persian-text">${translation}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            startQueueAt(0);
+        } catch (err) {
+            container.innerHTML = `<div class="loader">خطا در بارگذاری تلاوت. لطفاً مجدداً تلاش کنید.</div>`;
+        }
+    }
+
+    function startQueueAt(index) {
+        if (index >= currentReciterQueue.length) return;
+        currentQueueIndex = index;
+        const item = currentReciterQueue[index];
+
+        const playerBox = document.getElementById('reciter-player-box');
+        const audio = document.getElementById('reciter-audio-player');
+        const label = document.getElementById('reciter-now-playing');
+
+        playerBox.style.display = 'block';
+        label.textContent = `🎧 در حال پخش: ${item.title}`;
+        audio.src = item.audio;
+        audio.play();
+
+        // Highlight active ayah
+        document.querySelectorAll('#juz-content-2 .ayah-card').forEach(c => c.style.borderColor = 'rgba(255,255,255,0.08)');
+        const activeCard = document.getElementById(item.elementId);
+        if (activeCard) {
+            activeCard.style.borderColor = '#d4af37';
+            activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    function playNextAyahInQueue() {
+        if (currentQueueIndex + 1 < currentReciterQueue.length) {
+            startQueueAt(currentQueueIndex + 1);
+        }
+    }
+
+    // 7. Tasbih & Zakat Functions
     let count = 0;
     function incrementCounter() {
         count++;
         document.getElementById('count-display').textContent = count;
     }
-
     function resetCounter() {
         count = 0;
         document.getElementById('count-display').textContent = count;
-        const selectedZikr = document.getElementById('zikr-list').value;
-        document.getElementById('current-zikr-text').textContent = selectedZikr;
     }
-
-    // Zakat Calculator Logic
     function calculateZakat() {
         const wealth = parseFloat(document.getElementById('wealth-input').value);
-        const resultBox = document.getElementById('zakat-result');
-        
+        const res = document.getElementById('zakat-result');
         if (isNaN(wealth) || wealth <= 0) {
-            resultBox.textContent = "لطفاً یک مبلغ معتبر وارد کنید.";
+            res.textContent = "لطفاً مبلغ معتبر وارد کنید.";
             return;
         }
-        
-        const zakatAmount = wealth * 0.025;
-        resultBox.textContent = `مقدار زکات واجب شما (۲.۵٪): ${zakatAmount.toLocaleString('fa-IR')}`;
+        res.textContent = `مقدار زکات واجب شما (۲.۵٪): ${(wealth * 0.025).toLocaleString('fa-IR')} یورو (€)`;
     }
 </script>
 
