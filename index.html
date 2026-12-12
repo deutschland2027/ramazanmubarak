@@ -5,21 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>موضوعات عمومی و ماه رمضان | طراحی: KING ASAD</title>
     <style>
-        /* تنظیمات پایه و متغیرهای رنگ برای تم روز و شب */
+        /* متغیرهای رنگ و طراحی برای حالت روز و شب */
         :root {
-            --bg-main: #f6f4ee;
+            --bg-main: #f5f3ec;
             --bg-card: #ffffff;
             --bg-soft: #eef2ef;
             --text-main: #1e293b;
             --text-muted: #475569;
-            --emerald-dark: #063729;
-            --emerald-mid: #0b533e;
-            --emerald-light: #10b981;
+            --emerald-dark: #04241b;
+            --emerald-mid: #064e3b;
+            --emerald-accent: #059669;
             --gold-main: #d97706;
             --gold-bright: #f59e0b;
             --gold-soft: #fef3c7;
-            --border-color: rgba(6, 55, 41, 0.14);
-            --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+            --border-color: rgba(6, 78, 59, 0.15);
+            --shadow-card: 0 10px 24px -6px rgba(4, 36, 27, 0.08), 0 4px 10px -3px rgba(0, 0, 0, 0.04);
         }
 
         html.dark {
@@ -28,14 +28,14 @@
             --bg-soft: #1e293b;
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
-            --emerald-dark: #04241b;
+            --emerald-dark: #031a13;
             --emerald-mid: #064e3b;
-            --emerald-light: #34d399;
+            --emerald-accent: #34d399;
             --gold-main: #f59e0b;
             --gold-bright: #fbbf24;
-            --gold-soft: rgba(245, 158, 11, 0.14);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --shadow-card: 0 12px 28px -5px rgba(0, 0, 0, 0.45);
+            --gold-soft: rgba(245, 158, 11, 0.15);
+            --border-color: rgba(255, 255, 255, 0.11);
+            --shadow-card: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
         }
 
         * {
@@ -82,12 +82,13 @@
             z-index: 1000;
             background: linear-gradient(135deg, #04241b 0%, #063729 60%, #094937 100%);
             color: #fff;
-            border-bottom: 2px solid rgba(245, 158, 11, 0.4);
+            border-bottom: 2px solid rgba(245, 158, 11, 0.45);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
         }
 
         .header-top {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             padding: 12px 0;
@@ -104,7 +105,7 @@
             width: 46px;
             height: 46px;
             border-radius: 14px;
-            background: linear-gradient(135deg, #f59e0b, #b45309);
+            background: linear-gradient(135deg, #fbbf24, #b45309);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -114,28 +115,28 @@
         }
 
         .brand-title h1 {
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             font-weight: 900;
             color: #fbbf24;
             line-height: 1.3;
         }
 
         .brand-title p {
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             color: #a7f3d0;
         }
 
         .creator-pill {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            background: rgba(245, 158, 11, 0.18);
-            border: 1px solid rgba(251, 191, 36, 0.45);
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(251, 191, 36, 0.5);
             color: #fde68a;
-            padding: 2px 10px;
+            padding: 4px 12px;
             border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 800;
+            font-size: 0.76rem;
+            font-weight: 900;
         }
 
         .header-actions {
@@ -145,44 +146,43 @@
         }
 
         .btn-icon {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             color: #fff;
             padding: 8px 12px;
             border-radius: 12px;
             cursor: pointer;
             font-size: 0.8rem;
             font-weight: 700;
+            font-family: inherit;
             transition: all 0.2s;
         }
 
         .btn-icon:hover {
-            background: rgba(245, 158, 11, 0.25);
+            background: rgba(245, 158, 11, 0.28);
             border-color: #fbbf24;
         }
 
-        /* منوی ناوبری تب‌ها */
         .nav-tabs-bar {
             display: flex;
             align-items: center;
             gap: 6px;
             overflow-x: auto;
             padding: 8px 0 12px 0;
-            scrollbar-width: thin;
         }
 
         .nav-tab-btn {
             background: rgba(255, 255, 255, 0.08);
             color: #e2e8f0;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             padding: 8px 14px;
             border-radius: 12px;
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            transition: all 0.2s;
             font-family: inherit;
+            transition: all 0.2s;
         }
 
         .nav-tab-btn:hover {
@@ -191,18 +191,18 @@
         }
 
         .nav-tab-btn.active {
-            background: linear-gradient(135deg, #f59e0b, #d97706);
+            background: linear-gradient(135deg, #fbbf24, #d97706);
             color: #04241b;
             border-color: #fde68a;
             font-weight: 900;
             box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
         }
 
-        /* بخش‌های اصلی سایت (تب‌ها) */
+        /* تب‌ها */
         .tab-panel {
             display: none;
             padding: 24px 0 48px 0;
-            animation: fadeIn 0.25s ease;
+            animation: fadeIn 0.22s ease;
         }
 
         .tab-panel.active {
@@ -210,22 +210,22 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* بنر خوش‌آمدگویی و معرفی سازنده */
+        /* بنر خوش‌آمدگویی و ساعت زنده */
         .hero-banner {
-            background: linear-gradient(135deg, #04241b 0%, #064e3b 55%, #0f172a 100%);
+            background: linear-gradient(135deg, #04241b 0%, #064e3b 58%, #0f172a 100%);
             color: #fff;
             border-radius: 24px;
-            padding: 28px;
-            margin-bottom: 24px;
+            padding: 26px;
+            margin-bottom: 22px;
             border: 1px solid rgba(251, 191, 36, 0.35);
-            box-shadow: 0 15px 35px rgba(4, 36, 27, 0.25);
+            box-shadow: 0 14px 32px rgba(4, 36, 27, 0.22);
             display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 24px;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 22px;
             align-items: center;
         }
 
@@ -240,16 +240,16 @@
             display: inline-block;
             background: rgba(251, 191, 36, 0.18);
             color: #fde68a;
-            border: 1px solid rgba(251, 191, 36, 0.4);
+            border: 1px solid rgba(251, 191, 36, 0.42);
             padding: 4px 14px;
             border-radius: 999px;
             font-size: 0.78rem;
             font-weight: 800;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .hero-banner h2 {
-            font-size: 1.75rem;
+            font-size: 1.7rem;
             font-weight: 900;
             line-height: 1.35;
             margin-bottom: 10px;
@@ -275,26 +275,26 @@
             background: linear-gradient(135deg, #fbbf24, #d97706);
             color: #04241b;
             border: none;
-            padding: 10px 18px;
-            border-radius: 14px;
+            padding: 9px 16px;
+            border-radius: 13px;
             font-weight: 900;
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             cursor: pointer;
             font-family: inherit;
             transition: transform 0.15s, box-shadow 0.15s;
         }
 
         .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(245, 158, 11, 0.38);
         }
 
         .btn-outline-light {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.11);
             color: #fff;
             border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 10px 16px;
-            border-radius: 14px;
+            padding: 9px 15px;
+            border-radius: 13px;
             font-weight: 700;
             font-size: 0.82rem;
             cursor: pointer;
@@ -305,10 +305,9 @@
             background: rgba(255, 255, 255, 0.2);
         }
 
-        /* کارت ساعت آنلاین افغانستان و آلمان */
         .clocks-card {
             background: rgba(0, 0, 0, 0.32);
-            border: 1px solid rgba(251, 191, 36, 0.3);
+            border: 1px solid rgba(251, 191, 36, 0.32);
             border-radius: 20px;
             padding: 18px;
         }
@@ -317,30 +316,30 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 14px;
+            padding: 11px 14px;
             background: rgba(255, 255, 255, 0.06);
             border-radius: 14px;
             margin-bottom: 10px;
         }
 
-        .clock-row:last-child {
+        .clock-row:last-of-type {
             margin-bottom: 0;
         }
 
         .clock-time {
-            font-size: 1.45rem;
+            font-size: 1.42rem;
             font-weight: 900;
             color: #fbbf24;
         }
 
-        /* کارت‌های عمومی */
+        /* کارت‌ها و بخش‌ها */
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 22px;
             padding: 22px;
             box-shadow: var(--shadow-card);
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .section-header {
@@ -355,7 +354,7 @@
         }
 
         .section-title {
-            font-size: 1.3rem;
+            font-size: 1.28rem;
             font-weight: 900;
             color: var(--emerald-mid);
         }
@@ -365,11 +364,10 @@
         }
 
         .section-subtitle {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
         }
 
-        /* کنترل‌های جستجو و انتخاب شهر */
         .controls-row {
             display: flex;
             flex-wrap: wrap;
@@ -406,7 +404,7 @@
             background: var(--bg-soft);
             color: var(--text-main);
             border: 1px solid var(--border-color);
-            padding: 9px 14px;
+            padding: 8px 13px;
             border-radius: 12px;
             font-size: 0.84rem;
             font-weight: 700;
@@ -418,7 +416,7 @@
             border-color: var(--gold-bright);
         }
 
-        /* نوار شمارش معکوس سحر و افطار */
+        /* باکس شمارش معکوس ختم سحری و افطاری */
         .countdown-box {
             background: linear-gradient(135deg, #063729, #0b533e);
             color: #fff;
@@ -434,7 +432,7 @@
         }
 
         .countdown-timer {
-            font-size: 2rem;
+            font-size: 1.9rem;
             font-weight: 900;
             color: #fbbf24;
             background: rgba(0, 0, 0, 0.28);
@@ -442,10 +440,10 @@
             border-radius: 14px;
         }
 
-        /* شبکه ۵ وقت نماز */
+        /* شبکه ۵ وقت نماز + ختم سحری و طلوع */
         .prayer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
             gap: 12px;
         }
 
@@ -458,30 +456,42 @@
         }
 
         .prayer-item.highlight-sahr {
-            border: 2px solid #10b981;
-            background: rgba(16, 185, 129, 0.08);
+            border: 2px solid #059669;
+            background: rgba(5, 150, 105, 0.1);
         }
 
         .prayer-item.highlight-iftar {
-            border: 2px solid #f59e0b;
-            background: rgba(245, 158, 11, 0.12);
+            border: 2px solid #d97706;
+            background: rgba(217, 119, 6, 0.12);
         }
 
         .prayer-item .p-name {
             display: block;
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: var(--text-main);
             margin-bottom: 4px;
         }
 
         .prayer-item .p-time {
-            font-size: 1.4rem;
+            display: block;
+            font-size: 1.42rem;
             font-weight: 900;
-            color: var(--text-main);
+            color: var(--emerald-mid);
+            margin-bottom: 4px;
         }
 
-        /* جداول واکنش‌گرا */
+        html.dark .prayer-item .p-time {
+            color: #fbbf24;
+        }
+
+        .prayer-item .p-note {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        /* فهرست عمومی و جدول ۳۰ روزه رمضان */
         .table-wrapper {
             overflow-x: auto;
             border-radius: 16px;
@@ -491,33 +501,37 @@
         table.data-table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 720px;
-            font-size: 0.84rem;
+            min-width: 740px;
+            font-size: 0.83rem;
             text-align: center;
         }
 
         table.data-table thead th {
             background: #063729;
             color: #fde68a;
-            padding: 12px 10px;
+            padding: 11px 8px;
             font-weight: 800;
         }
 
         table.data-table tbody td {
-            padding: 10px 8px;
+            padding: 9px 8px;
             border-bottom: 1px solid var(--border-color);
         }
 
+        table.data-table tbody tr:nth-child(even) {
+            background: rgba(6, 78, 59, 0.03);
+        }
+
         table.data-table tbody tr:hover {
-            background: rgba(245, 158, 11, 0.06);
+            background: rgba(245, 158, 11, 0.08);
         }
 
         table.data-table tbody tr.qadr-row {
-            background: rgba(245, 158, 11, 0.14);
+            background: rgba(245, 158, 11, 0.15);
             font-weight: 800;
         }
 
-        /* کارت‌های محتوایی */
+        /* کارت‌ها و گریدها */
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -526,7 +540,7 @@
 
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
             gap: 16px;
         }
 
@@ -541,12 +555,42 @@
             gap: 12px;
         }
 
+        .card-actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .btn-voice {
+            background: linear-gradient(135deg, #059669, #064e3b);
+            color: #fff;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn-voice:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-voice.speaking {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            color: #04241b;
+        }
+
         .arabic-box {
             background: var(--bg-card);
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            border: 1px solid rgba(245, 158, 11, 0.38);
             border-radius: 14px;
             padding: 14px;
-            font-size: 1.35rem;
+            font-size: 1.32rem;
             line-height: 2;
             color: var(--emerald-dark);
             text-align: right;
@@ -560,7 +604,7 @@
             background: var(--bg-card);
             color: var(--text-main);
             border: 1px solid var(--border-color);
-            padding: 6px 12px;
+            padding: 6px 11px;
             border-radius: 10px;
             font-size: 0.76rem;
             font-weight: 800;
@@ -573,7 +617,6 @@
             color: #04241b;
         }
 
-        /* تب‌های داخلی نمازهای خاص */
         .inner-tabs {
             display: flex;
             flex-wrap: wrap;
@@ -585,9 +628,9 @@
             background: var(--bg-soft);
             color: var(--text-main);
             border: 1px solid var(--border-color);
-            padding: 9px 15px;
+            padding: 8px 14px;
             border-radius: 12px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 800;
             cursor: pointer;
             font-family: inherit;
@@ -602,7 +645,7 @@
         /* ۳۰ پاره قرآن کریم */
         .juz-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
             gap: 12px;
         }
 
@@ -621,20 +664,20 @@
         }
 
         .juz-card.completed {
-            border: 2px solid #10b981;
-            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid #059669;
+            background: rgba(5, 150, 105, 0.1);
         }
 
-        /* مودال نمایش پاره قرآن */
+        /* مودال تلاوت ۳۰ پاره قرآن کریم */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.72);
+            background: rgba(0, 0, 0, 0.75);
             z-index: 2000;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 14px;
         }
 
         .modal-overlay.open {
@@ -645,8 +688,8 @@
             background: var(--bg-card);
             color: var(--text-main);
             width: 100%;
-            max-width: 850px;
-            max-height: 88vh;
+            max-width: 880px;
+            max-height: 90vh;
             border-radius: 24px;
             border: 2px solid #f59e0b;
             display: flex;
@@ -657,8 +700,19 @@
         .modal-header {
             background: #063729;
             color: #fbbf24;
-            padding: 16px 20px;
+            padding: 14px 20px;
             display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-controls {
+            padding: 12px 20px;
+            background: var(--bg-soft);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
@@ -667,7 +721,6 @@
         .modal-body {
             padding: 20px;
             overflow-y: auto;
-            space-y: 14px;
         }
 
         .ayah-block {
@@ -678,7 +731,15 @@
             border: 1px solid var(--border-color);
         }
 
-        /* تسبیح‌شمار دیجیتال */
+        .ayah-translation {
+            font-size: 0.88rem;
+            color: var(--text-main);
+            margin-top: 6px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        /* تسبیح‌شمار */
         .tasbih-box {
             max-width: 560px;
             margin: 0 auto;
@@ -691,51 +752,53 @@
         }
 
         .tasbih-number {
-            font-size: 4.5rem;
+            font-size: 4.4rem;
             font-weight: 900;
             color: #fbbf24;
             margin: 12px 0;
-        }
-
-        /* آکاردئون سوالات شرعی */
-        details.faq-item {
-            background: var(--bg-soft);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 14px 18px;
-            margin-bottom: 10px;
-        }
-
-        details.faq-item summary {
-            font-weight: 800;
-            cursor: pointer;
-            color: var(--emerald-mid);
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        html.dark details.faq-item summary {
-            color: #fbbf24;
-        }
-
-        details.faq-item p {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.88rem;
-            color: var(--text-main);
         }
 
         /* فوتر */
         footer.site-footer {
             background: #04241b;
             color: #d1fae5;
-            border-top: 2px solid rgba(251, 191, 36, 0.4);
-            padding: 28px 0;
+            border-top: 2px solid rgba(251, 191, 36, 0.45);
+            padding: 26px 0;
             text-align: center;
             font-size: 0.85rem;
+        }
+
+        /* استایل اختصاصی چاپ فهرست ۳۰ روزه رمضان */
+        @media print {
+            header.site-header,
+            .hero-banner,
+            .controls-row,
+            .btn-gold,
+            .btn-outline-light,
+            .btn-voice,
+            .btn-copy,
+            footer.site-footer {
+                display: none !important;
+            }
+            body {
+                background: #fff !important;
+                color: #000 !important;
+            }
+            .tab-panel {
+                display: none !important;
+            }
+            #tab-ramadan-table {
+                display: block !important;
+                padding: 0 !important;
+            }
+            .card {
+                box-shadow: none !important;
+                border: 1px solid #333 !important;
+            }
+            table.data-table {
+                min-width: 100% !important;
+                font-size: 0.75rem !important;
+            }
         }
     </style>
 </head>
@@ -749,25 +812,24 @@
                     <div class="brand-icon">🕌</div>
                     <div class="brand-title">
                         <h1>موضوعات عمومی و ماه رمضان</h1>
-                        <p>پایگاه جامع معارف اسلامی اهل سنت و جماعت (فقه حنفی)</p>
+                        <p>پایگاه جامع معارف اسلامی، اوقات شرعی، نماز، قرآن کریم و ادعیه</p>
                     </div>
                 </div>
 
                 <div class="header-actions">
-                    <span class="creator-pill">✨ طراحی و توسعه: KING ASAD</span>
+                    <span class="creator-pill">👑 سازنده سایت: KING ASAD</span>
+                    <button type="button" class="btn-icon" data-action="stop-voice" id="stop-voice-btn" title="توقف پخش صدای معلومات">🔇 قطع صدا</button>
                     <button type="button" class="btn-icon" data-action="toggle-theme" id="theme-btn">🌙 حالت شب</button>
                 </div>
             </div>
 
-            <!-- نوار منوی اصلی (تب‌های کاملاً فعال) -->
             <nav class="nav-tabs-bar" aria-label="منوی اصلی سایت">
                 <button type="button" class="nav-tab-btn active" data-tab="tab-home">🏠 صفحه اصلی و اوقات نماز</button>
-                <button type="button" class="nav-tab-btn" data-tab="tab-ramadan-table">📅 جدول ۳۰ روزه رمضان</button>
+                <button type="button" class="nav-tab-btn" data-tab="tab-ramadan-table">📅 فهرست ۳۰ روزه رمضان</button>
                 <button type="button" class="nav-tab-btn" data-tab="tab-kalimas">📿 شش کلمه طیبه</button>
-                <button type="button" class="nav-tab-btn" data-tab="tab-salah">🕌 آموزش نماز و طهارت (اهل سنت)</button>
-                <button type="button" class="nav-tab-btn" data-tab="tab-quran">📖 قرآن کریم (۳۰ پاره با ترجمه)</button>
-                <button type="button" class="nav-tab-btn" data-tab="tab-duas">🤲 دعاهای مسنون</button>
-                <button type="button" class="nav-tab-btn" data-tab="tab-encyclopedia">📚 دانشنامه و سوالات شرعی</button>
+                <button type="button" class="nav-tab-btn" data-tab="tab-salah">🕌 آموزش نماز و طهارت</button>
+                <button type="button" class="nav-tab-btn" data-tab="tab-quran">📖 قرآن کریم (۳۰ پاره + قاری برکت الله سلیم)</button>
+                <button type="button" class="nav-tab-btn" data-tab="tab-general-islamic">🎙️ معلومات عمومی اسلامی و ادعیه</button>
                 <button type="button" class="nav-tab-btn" data-tab="tab-tasbih">🔢 تسبیح‌شمار</button>
             </nav>
         </div>
@@ -781,119 +843,124 @@
         <section id="tab-home" class="tab-panel active">
             <div class="hero-banner">
                 <div>
-                    <span class="hero-badge">🌙 مرجع کامل اهل سنت و جماعت | سازنده سایت: KING ASAD</span>
+                    <span class="hero-badge">🌙 سایت عمومی و جامع | طراحی و توسعه: KING ASAD</span>
                     <h2>پایگاه جامع <span>موضوعات عمومی و ماه مبارک رمضان</span></h2>
                     <p>
-                        در این پایگاه جامع تمامی نیازهای دینی و رمضانی خود را یکجا بیابید: ساعت آنلاین افغانستان و آلمان، اوقات شرعی ۵ وقت نماز به وقت حنفی برای ۵۰ شهر آلمان و ۲۰ ولایت افغانستان، جدول ۳۰ روزه رمضان، شش کلمه طیبه، طریقه کامل نماز خواندن، تلاوت ۳۰ پاره قرآن کریم با ترجمه فارسی و دعاهای مسنون.
+                        این سایت عمومی و جامع توسط <strong>KING ASAD</strong> طراحی شده تا همه موضوعات دینی و رمضانی در یک مکان واضح و منظم در دسترس باشد: ساعت آنلاین افغانستان و آلمان، زمان دقیق <strong>ختم سحری</strong> و <strong>افطاری</strong>، ۵ وقت نماز، فهرست ۳۰ روزه رمضان، شش کلمه طیبه، آموزش طریقه نماز خواندن، تلاوت ۳۰ پاره قرآن کریم با <strong>قاری برکت الله سلیم</strong> و ترجمه فارسی، و معلومات عمومی اسلامی با <strong>پخش صوتی</strong>.
                     </p>
                     <div class="quick-jump-grid">
-                        <button type="button" class="btn-gold" data-tab="tab-salah">🕌 آموزش طریقه نماز خواندن</button>
-                        <button type="button" class="btn-outline-light" data-tab="tab-ramadan-table">📅 جدول ۳۰ روزه رمضان</button>
-                        <button type="button" class="btn-outline-light" data-tab="tab-quran">📖 تلاوت ۳۰ پاره قرآن</button>
-                        <button type="button" class="btn-outline-light" data-tab="tab-kalimas">📿 شش کلمه طیبه</button>
+                        <button type="button" class="btn-gold" data-tab="tab-quran">📖 قرآن کریم (قاری برکت الله سلیم)</button>
+                        <button type="button" class="btn-outline-light" data-tab="tab-general-islamic">🎙️ معلومات عمومی و ادعیه</button>
+                        <button type="button" class="btn-outline-light" data-tab="tab-ramadan-table">📅 فهرست ۳۰ روزه رمضان</button>
+                        <button type="button" class="btn-outline-light" data-tab="tab-salah">🕌 آموزش نماز خواندن</button>
                     </div>
                 </div>
 
-                <!-- ساعت زنده آنلاین افغانستان و آلمان -->
+                <!-- ساعت آنلاین زنده افغانستان و آلمان -->
                 <div class="clocks-card">
-                    <div style="font-size: 0.82rem; font-weight: 800; color: #fde68a; margin-bottom: 10px;">
+                    <div style="font-size: 0.84rem; font-weight: 800; color: #fde68a; margin-bottom: 10px;">
                         🕒 ساعت آنلاین زنده افغانستان و آلمان
                     </div>
                     <div class="clock-row">
                         <div>
-                            <strong style="display:block; font-size:0.9rem;">🇦🇫 افغانستان (کابل)</strong>
+                            <strong style="display:block; font-size:0.92rem;">🇦🇫 افغانستان (کابل)</strong>
                             <span id="date-af" style="font-size:0.74rem; color:#a7f3d0;">در حال بارگذاری...</span>
                         </div>
                         <div class="clock-time mono" id="clock-af">--:--:--</div>
                     </div>
                     <div class="clock-row">
                         <div>
-                            <strong style="display:block; font-size:0.9rem;">🇩🇪 آلمان (برلین / کلن)</strong>
+                            <strong style="display:block; font-size:0.92rem;">🇩🇪 آلمان (برلین / اروپا)</strong>
                             <span id="date-de" style="font-size:0.74rem; color:#a7f3d0;">در حال بارگذاری...</span>
                         </div>
                         <div class="clock-time mono" id="clock-de">--:--:--</div>
                     </div>
-                    <div style="margin-top: 10px; text-align: center; font-size: 0.75rem; color: #fde68a;">
-                        برنامه‌نویس و طراح سایت: <strong>KING ASAD</strong>
+                    <div style="margin-top: 10px; text-align: center; font-size: 0.76rem; color: #fde68a;">
+                        سازنده و برنامه‌نویس سایت: <strong>KING ASAD</strong>
                     </div>
                 </div>
             </div>
 
-            <!-- کارت اوقات شرعی ۵ وقت نماز و تایمر زنده سحر و افطار -->
+            <!-- کارت اوقات شرعی ۵ وقت نماز و تایمر زنده ختم سحری و افطاری -->
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <h3 class="section-title">🕌 اوقات شرعی ۵ وقت نماز (طبق فقه حنفی) و سحر و افطار</h3>
-                        <p class="section-subtitle" id="selected-city-info">پوشش کامل ۵۰ شهر در تمام ۱۶ ایالت آلمان و ۲۰ ولایت افغانستان</p>
+                        <h3 class="section-title">🕌 زمان ختم سحری، افطاری و اوقات ۵ وقت نماز</h3>
+                        <p class="section-subtitle" id="selected-city-info">انتخاب شهر از افغانستان و آلمان / اروپا با نمایش واضح زمان ختم سحری</p>
                     </div>
 
                     <div class="controls-row">
                         <div class="filter-pill-group">
-                            <button type="button" class="filter-pill active" data-region="all">همه (۷۰ شهر)</button>
-                            <button type="button" class="filter-pill" data-region="AF">🇦🇫 افغانستان (۲۰)</button>
-                            <button type="button" class="filter-pill" data-region="DE">🇩🇪 آلمان (۵۰)</button>
+                            <button type="button" class="filter-pill active" data-region="all">همه شهرها</button>
+                            <button type="button" class="filter-pill" data-region="AF">🇦🇫 افغانستان</button>
+                            <button type="button" class="filter-pill" data-region="DE">🇩🇪 آلمان / اروپا</button>
                         </div>
 
-                        <input type="text" id="city-search-input" class="input-control" placeholder="جستجوی شهر (مثلاً کلن، کابل)...">
+                        <input type="text" id="city-search-input" class="input-control" placeholder="جستجوی شهر (کابل، هرات، برلین، کلن)...">
 
-                        <select id="city-select" class="select-control" aria-label="انتخاب شهر">
-                            <!-- گزینه‌ها توسط جاوااسکریپت پر می‌شوند -->
-                        </select>
+                        <select id="city-select" class="select-control" aria-label="انتخاب شهر"></select>
                     </div>
                 </div>
 
-                <!-- نوار شمارش معکوس سحر یا افطار -->
+                <!-- شمارش معکوس زنده تا ختم سحری یا افطاری -->
                 <div class="countdown-box">
                     <div>
-                        <span style="font-size:0.78rem; color:#fde68a; display:block;">⏳ وضعیت فعلی روزه در شهر انتخاب‌شده:</span>
-                        <strong id="countdown-title" style="font-size:1.15rem;">زمان باقی‌مانده تا اذان مغرب (افطاری)</strong>
+                        <span style="font-size:0.8rem; color:#fde68a; display:block;">⏳ شمارش معکوس زنده روزه:</span>
+                        <strong id="countdown-title" style="font-size:1.12rem;">زمان باقی‌مانده تا ختم سحری</strong>
                     </div>
                     <div class="countdown-timer mono" id="countdown-display">00:00:00</div>
                 </div>
 
-                <!-- ۵ وقت نماز + طلوع آفتاب -->
+                <!-- نمایش واضح ختم سحری، طلوع و ۵ وقت نماز -->
                 <div class="prayer-grid">
                     <div class="prayer-item highlight-sahr">
-                        <span class="p-name">۱. نماز فجر (ختم سحری)</span>
+                        <span class="p-name">🛑 ختم سحری (اذان صبح / فجر)</span>
                         <span class="p-time mono" id="p-fajr">--:--</span>
+                        <span class="p-note">پایان خوردن و نوشیدن سحری</span>
                     </div>
                     <div class="prayer-item">
-                        <span class="p-name">طلوع آفتاب</span>
+                        <span class="p-name">🌅 طلوع آفتاب</span>
                         <span class="p-time mono" id="p-sunrise">--:--</span>
+                        <span class="p-note">برآمدن آفتاب</span>
                     </div>
                     <div class="prayer-item">
-                        <span class="p-name">۲. نماز ظهر (پیشین)</span>
+                        <span class="p-name">☀️ نماز ظهر</span>
                         <span class="p-time mono" id="p-dhuhr">--:--</span>
+                        <span class="p-note">وقت نماز پیشین</span>
                     </div>
                     <div class="prayer-item">
-                        <span class="p-name">۳. نماز عصر (وقت حنفی)</span>
+                        <span class="p-name">🌤️ نماز عصر</span>
                         <span class="p-time mono" id="p-asr">--:--</span>
+                        <span class="p-note">وقت نماز عصر</span>
                     </div>
                     <div class="prayer-item highlight-iftar">
-                        <span class="p-name">۴. نماز مغرب (وقت افطاری)</span>
+                        <span class="p-name">🍽️ وقت افطاری (اذان مغرب)</span>
                         <span class="p-time mono" id="p-maghrib">--:--</span>
+                        <span class="p-note">زمان باز کردن روزه و مغرب</span>
                     </div>
                     <div class="prayer-item">
-                        <span class="p-name">۵. نماز عشاء و وتر</span>
+                        <span class="p-name">🌙 نماز عشاء</span>
                         <span class="p-time mono" id="p-isha">--:--</span>
+                        <span class="p-note">وقت نماز خفتن و تراویح</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- تب ۲: جدول ۳۰ روزه اوقات سحری و افطاری ماه مبارک رمضان -->
+        <!-- تب ۲: فهرست عمومی و منظم ۳۰ روزه ماه مبارک رمضان -->
         <!-- ========================================================= -->
         <section id="tab-ramadan-table" class="tab-panel">
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <h3 class="section-title">📅 جدول کامل ۳۰ روزه سحری و افطاری ماه مبارک رمضان</h3>
-                        <p class="section-subtitle">از اول تا سی‌ام رمضان با تاریخ افغانستان (شمسی) و آلمان (میلادی) و برجسته‌سازی شب‌های قدر</p>
+                        <h3 class="section-title">📅 فهرست عمومی ۳۰ روزه سحری و افطاری ماه رمضان</h3>
+                        <p class="section-subtitle">فهرست منظم از روز ۱ تا ۳۰ رمضان با تاریخ افغانستان و آلمان و ستون واضح «ختم سحری»</p>
                     </div>
                     <div class="controls-row">
-                        <select id="schedule-city-select" class="select-control" aria-label="شهر جدول رمضان"></select>
-                        <button type="button" class="btn-gold" data-action="print-table">🖨️ چاپ جدول</button>
+                        <select id="schedule-city-select" class="select-control" aria-label="شهر فهرست رمضان"></select>
+                        <input type="text" id="ramadan-day-filter" class="input-control" placeholder="فیلتر روز (مثلاً ۲۷ یا قدر)..." style="max-width:210px;">
+                        <button type="button" class="btn-gold" data-action="print-table">🖨️ پرینت فهرست</button>
                     </div>
                 </div>
 
@@ -902,140 +969,124 @@
                         <thead>
                             <tr>
                                 <th>روز رمضان</th>
-                                <th>تاریخ افغانستان (شمسی)</th>
-                                <th>تاریخ آلمان (میلادی)</th>
-                                <th>ختم سحری (فجر)</th>
-                                <th>طلوع</th>
+                                <th>تاریخ افغانستان</th>
+                                <th>تاریخ آلمان</th>
+                                <th>🛑 ختم سحری</th>
+                                <th>طلوع آفتاب</th>
                                 <th>نماز ظهر</th>
-                                <th>عصر (حنفی)</th>
-                                <th>افطاری (مغرب)</th>
+                                <th>نماز عصر</th>
+                                <th>🍽️ افطاری</th>
                                 <th>نماز عشاء</th>
                             </tr>
                         </thead>
-                        <tbody id="ramadan-tbody">
-                            <!-- ۳۰ ردیف با جاوااسکریپت ساخته می‌شود -->
-                        </tbody>
+                        <tbody id="ramadan-tbody"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- تب ۳: شش کلمه طیبه با متن عربی، تلفظ و ترجمه فارسی -->
+        <!-- تب ۳: شش کلمه طیبه -->
         <!-- ========================================================= -->
         <section id="tab-kalimas" class="tab-panel">
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <h3 class="section-title">📿 شش کلمه طیبه اسلام با ترجمه فارسی</h3>
-                        <p class="section-subtitle">متن کامل عربی اعراب‌گذاری‌شده، تلفظ روان و ترجمه فارسی هر شش کلمه مبارک</p>
+                        <h3 class="section-title">📿 شش کلمه طیبه با متن عربی، تلفظ و ترجمه فارسی</h3>
+                        <p class="section-subtitle">کلمه طیبه، شهادت، تمجید، توحید، استغفار و رد کفر</p>
                     </div>
                 </div>
-                <div class="grid-2" id="kalimas-container">
-                    <!-- کارت‌های شش کلمه با جاوااسکریپت ساخته می‌شود -->
-                </div>
+                <div class="grid-2" id="kalimas-container"></div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- تب ۴: آموزش جامع نماز و طهارت (فقه اهل سنت - مذهب حنفی) -->
+        <!-- تب ۴: آموزش جامع طهارت و نمازها (مطابق فقه اهل سنت) -->
         <!-- ========================================================= -->
         <section id="tab-salah" class="tab-panel">
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <h3 class="section-title">🕌 آموزش کامل طهارت، نمازهای پنج‌گانه و نمازهای ویژه اهل سنت (فقه حنفی)</h3>
-                        <p class="section-subtitle">طریقه صحیح وضو، غسل، تیمم، نیت کردن، رکعت‌های ۵ وقت نماز و نمازهای تراویح، جمعه، عیدین، جنازه، تهجد و نوافل</p>
+                        <h3 class="section-title">🕌 آموزش کامل طهارت و نمازها (مطابق فقه اهل سنت)</h3>
+                        <p class="section-subtitle">وضو، غسل، تیمم، رکعت‌های ۵ وقت نماز، نیت و طریقه نماز خواندن، تراویح، جمعه، عیدین، جنازه، تهجد و نوافل</p>
                     </div>
                 </div>
 
-                <!-- تب‌های داخلی بخش نماز -->
                 <div class="inner-tabs" id="salah-inner-tabs">
-                    <button type="button" class="inner-tab-btn active" data-salah-sub="steps">🧭 طریقه کامل نماز خواندن و نیت</button>
-                    <button type="button" class="inner-tab-btn" data-salah-sub="rakats">📊 جدول رکعت‌های ۵ وقت نماز</button>
-                    <button type="button" class="inner-tab-btn" data-salah-sub="tahara">💧 احکام وضو، غسل و تیمم</button>
-                    <button type="button" class="inner-tab-btn" data-salah-sub="taraweeh">🌙 نماز تراویح (۲۰ رکعت)</button>
+                    <button type="button" class="inner-tab-btn active" data-salah-sub="steps">🧭 طریقه نماز و نیت</button>
+                    <button type="button" class="inner-tab-btn" data-salah-sub="rakats">📊 رکعت‌های ۵ وقت نماز</button>
+                    <button type="button" class="inner-tab-btn" data-salah-sub="tahara">💧 وضو، غسل و تیمم</button>
+                    <button type="button" class="inner-tab-btn" data-salah-sub="taraweeh">🌙 نماز تراویح</button>
                     <button type="button" class="inner-tab-btn" data-salah-sub="jummah">🕌 نماز جمعه</button>
                     <button type="button" class="inner-tab-btn" data-salah-sub="eid">✨ نماز عیدین</button>
                     <button type="button" class="inner-tab-btn" data-salah-sub="janazah">🤲 نماز جنازه</button>
-                    <button type="button" class="inner-tab-btn" data-salah-sub="tahajjud">🌌 نماز تهجد و نوافل</button>
+                    <button type="button" class="inner-tab-btn" data-salah-sub="tahajjud">🌌 تهجد و نوافل</button>
                 </div>
 
-                <div id="salah-sub-content">
-                    <!-- محتوای تب انتخاب‌شده نماز با جاوااسکریپت رندر می‌شود -->
-                </div>
+                <div id="salah-sub-content"></div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- تب ۵: تلاوت ۳۰ پاره قرآن کریم با ترجمه فارسی -->
+        <!-- تب ۵: تلاوت ۳۰ پاره قرآن کریم با ترجمه فارسی و قاری برکت الله سلیم -->
         <!-- ========================================================= -->
         <section id="tab-quran" class="tab-panel">
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <h3 class="section-title">📖 تلاوت قرآن کریم با ترجمه فارسی (۳۰ پاره / جزء کامل)</h3>
-                        <p class="section-subtitle">روی هر پاره کلیک کنید تا آیات عربی، ترجمه فارسی و پخش صوتی آن باز شود</p>
+                        <h3 class="section-title">📖 تلاوت ۳۰ پاره قرآن کریم با ترجمه فارسی</h3>
+                        <p class="section-subtitle">شامل <strong>قاری برکت الله سلیم</strong> و قاریان مشهور همراه با متن عربی، ترجمه فارسی و پخش صدای تلاوت و ترجمه</p>
                     </div>
-                    <div style="font-size:0.85rem; font-weight:800; color:var(--emerald-mid);" id="quran-progress-text">
-                        پیشرفت ختم قرآن: ۰ از ۳۰ پاره
+                    <div class="controls-row">
+                        <label for="global-qari-select" style="font-size:0.82rem; font-weight:800;">انتخاب قاری:</label>
+                        <select id="global-qari-select" class="select-control">
+                            <option value="barkatullah">🎙️ قاری برکت الله سلیم (شاخص)</option>
+                            <option value="afasy">🎙️ مشاری راشد العفاسی</option>
+                            <option value="minshawi">🎙️ محمد صدیق المنشاوی</option>
+                            <option value="sudais">🎙️ عبدالرحمن السدیس</option>
+                        </select>
+                        <span style="font-size:0.84rem; font-weight:800; color:var(--emerald-mid);" id="quran-progress-text">ختم: ۰ از ۳۰ پاره</span>
                     </div>
                 </div>
 
-                <div class="juz-grid" id="juz-grid-container">
-                    <!-- ۳۰ پاره قرآن کریم با جاوااسکریپت ساخته می‌شود -->
-                </div>
+                <div class="juz-grid" id="juz-grid-container"></div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- تب ۶: دعاهای مسنون و مفید -->
+        <!-- تب ۶: معلومات عمومی اسلامی با پخش صدا و دعاهای مفید -->
         <!-- ========================================================= -->
-        <section id="tab-duas" class="tab-panel">
+        <section id="tab-general-islamic" class="tab-panel">
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <h3 class="section-title">🤲 دعاهای مسنون و اذکار روزانه نبوی</h3>
-                        <p class="section-subtitle">دعای سحر، افطار، شب قدر، قنوت وتر، سیدالاستغفار و دعاهای قرآنی همراه با ترجمه فارسی</p>
+                        <h3 class="section-title">🎙️ معلومات عمومی اسلامی با گزینه پخش صدا</h3>
+                        <p class="section-subtitle">روی دکمه «🔊 پخش صدای معلومات» هر موضوع کلیک کنید تا متن معلومات با صدای گوینده/سخنران خوانده شود</p>
+                    </div>
+                    <div class="controls-row">
+                        <select id="voice-rate-select" class="select-control" aria-label="سرعت گفتار">
+                            <option value="0.9">سرعت آرام و شمرده (۰.۹x)</option>
+                            <option value="1" selected>سرعت عادی گوینده (۱.۰x)</option>
+                            <option value="1.15">سرعت روان (۱.۱۵x)</option>
+                        </select>
                     </div>
                 </div>
-                <div class="grid-2" id="duas-container">
-                    <!-- دعاهای مسنون با جاوااسکریپت ساخته می‌شود -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- تب ۷: دانشنامه اسلامی و پرسش‌های متداول شرعی -->
-        <!-- ========================================================= -->
-        <section id="tab-encyclopedia" class="tab-panel">
-            <div class="card">
-                <div class="section-header">
-                    <div>
-                        <h3 class="section-title">📚 دانشنامه عمومی اسلام و احکام رمضان (فقه اهل سنت)</h3>
-                        <p class="section-subtitle">ارکان اسلام و ایمان، احکام روزه، زکات مال، صدقه فطر، فدیه، کفاره و اعتکاف</p>
-                    </div>
-                </div>
-                <div class="grid-3" id="articles-container">
-                    <!-- مقالات اسلامی با جاوااسکریپت ساخته می‌شود -->
-                </div>
+                <div class="grid-3" id="general-topics-container"></div>
             </div>
 
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <h3 class="section-title">❓ پرسش‌های متداول شرعی (فقه حنفی)</h3>
-                        <p class="section-subtitle">پاسخ به سوالات رایج درباره روزه، مسواک، فراموشی در روزه، وقت عصر و نماز تراویح</p>
+                        <h3 class="section-title">🤲 دعاهای مفید و مسنون روزانه و رمضانی</h3>
+                        <p class="section-subtitle">دعای سحر، افطار، شب قدر، قنوت وتر، سیدالاستغفار و دعاهای قرآنی همراه با ترجمه و پخش صدا</p>
                     </div>
                 </div>
-                <div id="faq-container">
-                    <!-- سوالات شرعی با جاوااسکریپت ساخته می‌شود -->
-                </div>
+                <div class="grid-2" id="duas-container"></div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- تب ۸: تسبیح‌شمار دیجیتال هوشمند -->
+        <!-- تب ۷: تسبیح‌شمار دیجیتال -->
         <!-- ========================================================= -->
         <section id="tab-tasbih" class="tab-panel">
             <div class="tasbih-box">
@@ -1070,34 +1121,44 @@
 
     </main>
 
-    <!-- مودال نمایش متن و صوت ۳۰ پاره قرآن کریم -->
+    <!-- مودال نمایش ۳۰ پاره قرآن کریم با ترجمه فارسی و پخش صدا -->
     <div class="modal-overlay" id="quran-modal">
         <div class="modal-box">
             <div class="modal-header">
                 <strong id="modal-juz-title" style="font-size:1.05rem;">پاره اول قرآن کریم</strong>
                 <button type="button" class="btn-icon" data-action="close-modal">✕ بستن</button>
             </div>
-            <div style="padding:12px 20px; background:var(--bg-soft); border-bottom:1px solid var(--border-color); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div class="modal-controls">
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                    <select id="modal-qari-select" class="select-control">
+                        <option value="barkatullah">🎙️ قاری برکت الله سلیم</option>
+                        <option value="afasy">🎙️ مشاری راشد العفاسی</option>
+                        <option value="minshawi">🎙️ محمد صدیق المنشاوی</option>
+                        <option value="sudais">🎙️ عبدالرحمن السدیس</option>
+                    </select>
+                    <button type="button" class="btn-voice" id="modal-play-translation-voice" data-action="play-juz-translation">🔊 پخش صدای ترجمه پاره</button>
+                </div>
                 <audio id="juz-audio-player" controls style="height:36px; max-width:100%;"></audio>
-                <button type="button" class="btn-gold" id="modal-toggle-complete" data-action="toggle-juz-complete">✓ علامت‌گذاری به عنوان خوانده‌شده</button>
+                <button type="button" class="btn-gold" id="modal-toggle-complete" data-action="toggle-juz-complete">✓ ختم شد</button>
             </div>
-            <div class="modal-body" id="modal-juz-body">
-                <!-- آیات عربی و ترجمه فارسی در اینجا بارگذاری می‌شود -->
+            <div style="padding:8px 20px; background:var(--gold-soft); font-size:0.78rem; font-weight:700;" id="modal-qari-banner">
+                قاری انتخاب‌شده: قاری برکت الله سلیم — نمایش متن عربی و ترجمه فارسی همراه با امکان پخش صوتی تلاوت و ترجمه
             </div>
+            <div class="modal-body" id="modal-juz-body"></div>
         </div>
     </div>
 
     <!-- فوتر سایت با نام سازنده KING ASAD -->
     <footer class="site-footer">
         <div class="container">
-            <p style="font-size:1rem; font-weight:900; color:#fbbf24; margin-bottom:6px;">
-                موضوعات عمومی و ماه رمضان — پایگاه جامع اهل سنت و جماعت
+            <p style="font-size:1.02rem; font-weight:900; color:#fbbf24; margin-bottom:6px;">
+                موضوعات عمومی و ماه رمضان — سایت عمومی و جامع اسلامی
             </p>
             <p style="margin-bottom:6px;">
-                طراحی، برنامه‌نویسی و توسعه کامل توسط: <strong style="color:#fde68a; font-size:0.95rem;">KING ASAD</strong>
+                طراحی و برنامه‌نویسی توسط: <strong style="color:#fde68a; font-size:0.96rem;">KING ASAD</strong>
             </p>
-            <p style="font-size:0.75rem; color:#a7f3d0;">
-                شامل اوقات شرعی افغانستان و تمام شهرهای آلمان • جدول ۳۰ روزه رمضان • شش کلمه طیبه • آموزش نماز • ۳۰ پاره قرآن کریم
+            <p style="font-size:0.76rem; color:#a7f3d0;">
+                ساعت افغانستان و آلمان • ختم سحری و افطاری • فهرست ۳۰ روزه رمضان • شش کلمه طیبه • نمازها • ۳۰ پاره قرآن با قاری برکت الله سلیم • معلومات صوتی و ادعیه
             </p>
         </div>
     </footer>
@@ -1107,126 +1168,82 @@
         'use strict';
 
         /* =========================================================
-           ۱. پایگاه داده شهرهای افغانستان (۲۰) و آلمان (۵۰ شهر در ۱۶ ایالت)
+           ۱. پایگاه داده شهرهای افغانستان و آلمان / اروپا
         ========================================================= */
         const citiesDB = [
-            // ۲۰ شهر افغانستان
-            { id: 'kabul', name: 'کابل (پایتخت)', en: 'Kabul', state: 'ولایت کابل', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:48', sunrise: '06:12', dhuhr: '12:08', asr: '16:04', maghrib: '18:04', isha: '19:24' } },
-            { id: 'herat', name: 'هرات', en: 'Herat', state: 'ولایت هرات', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '05:14', sunrise: '06:38', dhuhr: '12:34', asr: '16:30', maghrib: '18:30', isha: '19:50' } },
-            { id: 'mazar', name: 'مزار شریف', en: 'Mazar-i-Sharif', state: 'ولایت بلخ', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:56', sunrise: '06:22', dhuhr: '12:16', asr: '16:10', maghrib: '18:10', isha: '19:32' } },
-            { id: 'kandahar', name: 'قندهار', en: 'Kandahar', state: 'ولایت قندهار', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '05:02', sunrise: '06:24', dhuhr: '12:22', asr: '16:20', maghrib: '18:20', isha: '19:38' } },
-            { id: 'jalalabad', name: 'جلال‌آباد', en: 'Jalalabad', state: 'ولایت ننگرهار', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:43', sunrise: '06:07', dhuhr: '12:03', asr: '15:59', maghrib: '17:59', isha: '19:19' } },
-            { id: 'bamyan', name: 'بامیان', en: 'Bamyan', state: 'ولایت بامیان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:54', sunrise: '06:18', dhuhr: '12:14', asr: '16:10', maghrib: '18:10', isha: '19:30' } },
-            { id: 'ghazni', name: 'غزنی', en: 'Ghazni', state: 'ولایت غزنی', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:52', sunrise: '06:16', dhuhr: '12:12', asr: '16:08', maghrib: '18:08', isha: '19:28' } },
-            { id: 'kunduz', name: 'قندوز', en: 'Kunduz', state: 'ولایت قندوز', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:49', sunrise: '06:14', dhuhr: '12:09', asr: '16:03', maghrib: '18:03', isha: '19:25' } },
-            { id: 'badakhshan', name: 'فیض‌آباد', en: 'Fayzabad', state: 'ولایت بدخشان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:41', sunrise: '06:06', dhuhr: '12:01', asr: '15:55', maghrib: '17:55', isha: '19:17' } },
-            { id: 'helmand', name: 'لشکرگاه', en: 'Lashkargah', state: 'ولایت هلمند', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '05:07', sunrise: '06:29', dhuhr: '12:27', asr: '16:25', maghrib: '18:25', isha: '19:43' } },
-            { id: 'paktia', name: 'گردیز', en: 'Gardez', state: 'ولایت پکتیا', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:49', sunrise: '06:13', dhuhr: '12:09', asr: '16:05', maghrib: '18:05', isha: '19:25' } },
-            { id: 'takhar', name: 'تالقان', en: 'Taloqan', state: 'ولایت تخار', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:46', sunrise: '06:11', dhuhr: '12:06', asr: '16:00', maghrib: '18:00', isha: '19:22' } },
-            { id: 'baghlan', name: 'پلخمری', en: 'Puli Khumri', state: 'ولایت بغلان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:50', sunrise: '06:15', dhuhr: '12:10', asr: '16:05', maghrib: '18:05', isha: '19:26' } },
-            { id: 'farah', name: 'فراه', en: 'Farah', state: 'ولایت فراه', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '05:14', sunrise: '06:37', dhuhr: '12:34', asr: '16:31', maghrib: '18:31', isha: '19:50' } },
-            { id: 'parwan', name: 'چاریکار', en: 'Charikar', state: 'ولایت پروان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:49', sunrise: '06:13', dhuhr: '12:09', asr: '16:05', maghrib: '18:05', isha: '19:25' } },
-            { id: 'laghman', name: 'مهترلام', en: 'Mihtarlam', state: 'ولایت لغمان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:45', sunrise: '06:09', dhuhr: '12:05', asr: '16:01', maghrib: '18:01', isha: '19:21' } },
-            { id: 'kunar', name: 'اسعدآباد', en: 'Asadabad', state: 'ولایت کنر', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:41', sunrise: '06:05', dhuhr: '12:01', asr: '15:57', maghrib: '17:57', isha: '19:17' } },
-            { id: 'nimroz', name: 'زرنج', en: 'Zaranj', state: 'ولایت نیمروز', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '05:17', sunrise: '06:39', dhuhr: '12:37', asr: '16:35', maghrib: '18:35', isha: '19:53' } },
-            { id: 'faryab', name: 'میمنه', en: 'Maymana', state: 'ولایت فاریاب', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '05:05', sunrise: '06:30', dhuhr: '12:25', asr: '16:19', maghrib: '18:19', isha: '19:40' } },
-            { id: 'jawzjan', name: 'شبرغان', en: 'Sheberghan', state: 'ولایت جوزجان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '05:00', sunrise: '06:25', dhuhr: '12:20', asr: '16:14', maghrib: '18:14', isha: '19:35' } },
+            // افغانستان
+            { id: 'kabul', name: 'کابل', en: 'Kabul', state: 'افغانستان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:48', sunrise: '06:12', dhuhr: '12:08', asr: '16:04', maghrib: '18:04', isha: '19:24' } },
+            { id: 'herat', name: 'هرات', en: 'Herat', state: 'افغانستان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '05:14', sunrise: '06:38', dhuhr: '12:34', asr: '16:30', maghrib: '18:30', isha: '19:50' } },
+            { id: 'mazar', name: 'مزار شریف', en: 'Mazar-i-Sharif', state: 'افغانستان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:56', sunrise: '06:22', dhuhr: '12:16', asr: '16:10', maghrib: '18:10', isha: '19:32' } },
+            { id: 'kandahar', name: 'قندهار', en: 'Kandahar', state: 'افغانستان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '05:02', sunrise: '06:24', dhuhr: '12:22', asr: '16:20', maghrib: '18:20', isha: '19:38' } },
+            { id: 'jalalabad', name: 'جلال‌آباد', en: 'Jalalabad', state: 'افغانستان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:43', sunrise: '06:07', dhuhr: '12:03', asr: '15:59', maghrib: '17:59', isha: '19:19' } },
+            { id: 'bamyan', name: 'بامیان', en: 'Bamyan', state: 'افغانستان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:54', sunrise: '06:18', dhuhr: '12:14', asr: '16:10', maghrib: '18:10', isha: '19:30' } },
+            { id: 'ghazni', name: 'غزنی', en: 'Ghazni', state: 'افغانستان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:52', sunrise: '06:16', dhuhr: '12:12', asr: '16:08', maghrib: '18:08', isha: '19:28' } },
+            { id: 'kunduz', name: 'قندوز', en: 'Kunduz', state: 'افغانستان', country: 'Afghanistan', region: 'AF', tz: 'Asia/Kabul', method: 1, times: { fajr: '04:49', sunrise: '06:14', dhuhr: '12:09', asr: '16:03', maghrib: '18:03', isha: '19:25' } },
 
-            // ۵۰ شهر آلمان در تمام ۱۶ ایالت فدرال
-            { id: 'berlin', name: 'برلین (Berlin)', en: 'Berlin', state: 'Berlin', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:12', sunrise: '06:58', dhuhr: '12:18', asr: '15:38', maghrib: '17:38', isha: '19:16' } },
-            { id: 'hamburg', name: 'هامبورگ (Hamburg)', en: 'Hamburg', state: 'Hamburg', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:22', sunrise: '07:10', dhuhr: '12:32', asr: '15:48', maghrib: '17:50', isha: '19:30' } },
-            { id: 'munich', name: 'مونیخ (München)', en: 'Munich', state: 'Bayern', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:24', sunrise: '07:02', dhuhr: '12:26', asr: '15:52', maghrib: '17:50', isha: '19:22' } },
-            { id: 'cologne', name: 'کلن (Köln)', en: 'Cologne', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:38', sunrise: '07:22', dhuhr: '12:44', asr: '16:05', maghrib: '18:06', isha: '19:42' } },
-            { id: 'frankfurt', name: 'فرانکفورت (Frankfurt)', en: 'Frankfurt', state: 'Hessen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:33', sunrise: '07:15', dhuhr: '12:38', asr: '16:00', maghrib: '18:01', isha: '19:36' } },
-            { id: 'stuttgart', name: 'اشتوتگارت (Stuttgart)', en: 'Stuttgart', state: 'Baden-Württemberg', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:32', sunrise: '07:12', dhuhr: '12:36', asr: '16:00', maghrib: '18:00', isha: '19:33' } },
-            { id: 'dusseldorf', name: 'دوسلدورف (Düsseldorf)', en: 'Dusseldorf', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:39', sunrise: '07:23', dhuhr: '12:45', asr: '16:06', maghrib: '18:07', isha: '19:43' } },
-            { id: 'dortmund', name: 'دورتموند (Dortmund)', en: 'Dortmund', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:36', sunrise: '07:20', dhuhr: '12:42', asr: '16:03', maghrib: '18:04', isha: '19:40' } },
-            { id: 'essen', name: 'اسن (Essen)', en: 'Essen', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:38', sunrise: '07:22', dhuhr: '12:44', asr: '16:05', maghrib: '18:06', isha: '19:42' } },
-            { id: 'leipzig', name: 'لایپزیگ (Leipzig)', en: 'Leipzig', state: 'Sachsen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:17', sunrise: '07:01', dhuhr: '12:23', asr: '15:43', maghrib: '17:44', isha: '19:20' } },
-            { id: 'bremen', name: 'برمن (Bremen)', en: 'Bremen', state: 'Bremen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:27', sunrise: '07:15', dhuhr: '12:37', asr: '15:54', maghrib: '17:56', isha: '19:35' } },
-            { id: 'dresden', name: 'درسدن (Dresden)', en: 'Dresden', state: 'Sachsen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:12', sunrise: '06:55', dhuhr: '12:18', asr: '15:39', maghrib: '17:39', isha: '19:15' } },
-            { id: 'hannover', name: 'هانوفر (Hannover)', en: 'Hanover', state: 'Niedersachsen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:26', sunrise: '07:12', dhuhr: '12:34', asr: '15:52', maghrib: '17:54', isha: '19:32' } },
-            { id: 'nuremberg', name: 'نورنبرگ (Nürnberg)', en: 'Nuremberg', state: 'Bayern', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:24', sunrise: '07:05', dhuhr: '12:28', asr: '15:52', maghrib: '17:51', isha: '19:25' } },
-            { id: 'duisburg', name: 'دویسبورگ (Duisburg)', en: 'Duisburg', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:39', sunrise: '07:23', dhuhr: '12:45', asr: '16:06', maghrib: '18:07', isha: '19:43' } },
-            { id: 'bochum', name: 'بوخوم (Bochum)', en: 'Bochum', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:37', sunrise: '07:21', dhuhr: '12:43', asr: '16:04', maghrib: '18:05', isha: '19:41' } },
-            { id: 'wuppertal', name: 'ووپرتال (Wuppertal)', en: 'Wuppertal', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:38', sunrise: '07:22', dhuhr: '12:44', asr: '16:05', maghrib: '18:06', isha: '19:42' } },
-            { id: 'bielefeld', name: 'بیله‌فلد (Bielefeld)', en: 'Bielefeld', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:31', sunrise: '07:16', dhuhr: '12:38', asr: '15:57', maghrib: '17:59', isha: '19:36' } },
-            { id: 'bonn', name: 'بن (Bonn)', en: 'Bonn', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:37', sunrise: '07:21', dhuhr: '12:43', asr: '16:04', maghrib: '18:05', isha: '19:41' } },
-            { id: 'munster', name: 'مونستر (Münster)', en: 'Muenster', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:35', sunrise: '07:20', dhuhr: '12:42', asr: '16:02', maghrib: '18:03', isha: '19:40' } },
-            { id: 'karlsruhe', name: 'کارلسروهه (Karlsruhe)', en: 'Karlsruhe', state: 'Baden-Württemberg', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:35', sunrise: '07:15', dhuhr: '12:39', asr: '16:03', maghrib: '18:03', isha: '19:36' } },
-            { id: 'mannheim', name: 'مانهایم (Mannheim)', en: 'Mannheim', state: 'Baden-Württemberg', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:34', sunrise: '07:15', dhuhr: '12:38', asr: '16:02', maghrib: '18:02', isha: '19:36' } },
-            { id: 'augsburg', name: 'آوگسبورگ (Augsburg)', en: 'Augsburg', state: 'Bayern', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:27', sunrise: '07:05', dhuhr: '12:29', asr: '15:54', maghrib: '17:53', isha: '19:25' } },
-            { id: 'wiesbaden', name: 'ویسبادن (Wiesbaden)', en: 'Wiesbaden', state: 'Hessen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:35', sunrise: '07:17', dhuhr: '12:40', asr: '16:02', maghrib: '18:03', isha: '19:38' } },
-            { id: 'monchengladbach', name: 'مونشن‌گلادباخ (Mönchengladbach)', en: 'Moenchengladbach', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:40', sunrise: '07:24', dhuhr: '12:46', asr: '16:07', maghrib: '18:08', isha: '19:44' } },
-            { id: 'gelsenkirchen', name: 'گلزنکیرشن (Gelsenkirchen)', en: 'Gelsenkirchen', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:38', sunrise: '07:22', dhuhr: '12:44', asr: '16:05', maghrib: '18:06', isha: '19:42' } },
-            { id: 'braunschweig', name: 'براونشوایگ (Braunschweig)', en: 'Braunschweig', state: 'Niedersachsen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:23', sunrise: '07:09', dhuhr: '12:31', asr: '15:50', maghrib: '17:51', isha: '19:29' } },
-            { id: 'kiel', name: 'کیل (Kiel)', en: 'Kiel', state: 'Schleswig-Holstein', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:21', sunrise: '07:11', dhuhr: '12:33', asr: '15:47', maghrib: '17:49', isha: '19:31' } },
-            { id: 'aachen', name: 'آخن (Aachen)', en: 'Aachen', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:41', sunrise: '07:25', dhuhr: '12:47', asr: '16:08', maghrib: '18:09', isha: '19:45' } },
-            { id: 'chemnitz', name: 'کمنیتس (Chemnitz)', en: 'Chemnitz', state: 'Sachsen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:15', sunrise: '06:58', dhuhr: '12:21', asr: '15:42', maghrib: '17:42', isha: '19:18' } },
-            { id: 'halle', name: 'هاله (Halle)', en: 'Halle', state: 'Sachsen-Anhalt', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:18', sunrise: '07:03', dhuhr: '12:25', asr: '15:45', maghrib: '17:46', isha: '19:22' } },
-            { id: 'magdeburg', name: 'ماگدبورگ (Magdeburg)', en: 'Magdeburg', state: 'Sachsen-Anhalt', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:19', sunrise: '07:05', dhuhr: '12:27', asr: '15:46', maghrib: '17:47', isha: '19:25' } },
-            { id: 'freiburg', name: 'فرایبورگ (Freiburg)', en: 'Freiburg', state: 'Baden-Württemberg', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:37', sunrise: '07:16', dhuhr: '12:40', asr: '16:05', maghrib: '18:05', isha: '19:37' } },
-            { id: 'krefeld', name: 'کرفلد (Krefeld)', en: 'Krefeld', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:40', sunrise: '07:24', dhuhr: '12:46', asr: '16:07', maghrib: '18:08', isha: '19:44' } },
-            { id: 'mainz', name: 'ماینتس (Mainz)', en: 'Mainz', state: 'Rheinland-Pfalz', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:35', sunrise: '07:17', dhuhr: '12:40', asr: '16:02', maghrib: '18:03', isha: '19:38' } },
-            { id: 'lubeck', name: 'لوبک (Lübeck)', en: 'Luebeck', state: 'Schleswig-Holstein', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:19', sunrise: '07:08', dhuhr: '12:30', asr: '15:45', maghrib: '17:47', isha: '19:28' } },
-            { id: 'erfurt', name: 'ارفورت (Erfurt)', en: 'Erfurt', state: 'Thüringen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:23', sunrise: '07:07', dhuhr: '12:29', asr: '15:50', maghrib: '17:51', isha: '19:27' } },
-            { id: 'oberhausen', name: 'اوبرهاوزن (Oberhausen)', en: 'Oberhausen', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:39', sunrise: '07:23', dhuhr: '12:45', asr: '16:06', maghrib: '18:07', isha: '19:43' } },
-            { id: 'rostock', name: 'روستوک (Rostock)', en: 'Rostock', state: 'Mecklenburg-Vorpommern', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:14', sunrise: '07:03', dhuhr: '12:25', asr: '15:40', maghrib: '17:42', isha: '19:23' } },
-            { id: 'kassel', name: 'کاسل (Kassel)', en: 'Kassel', state: 'Hessen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:29', sunrise: '07:13', dhuhr: '12:35', asr: '15:56', maghrib: '17:57', isha: '19:33' } },
-            { id: 'hagen', name: 'هاگن (Hagen)', en: 'Hagen', state: 'Nordrhein-Westfalen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:36', sunrise: '07:20', dhuhr: '12:42', asr: '16:03', maghrib: '18:04', isha: '19:40' } },
-            { id: 'potsdam', name: 'پوتسدام (Potsdam)', en: 'Potsdam', state: 'Brandenburg', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:13', sunrise: '06:59', dhuhr: '12:19', asr: '15:39', maghrib: '17:39', isha: '19:17' } },
-            { id: 'saarbrucken', name: 'زاربروکن (Saarbrücken)', en: 'Saarbruecken', state: 'Saarland', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:40', sunrise: '07:21', dhuhr: '12:44', asr: '16:08', maghrib: '18:08', isha: '19:42' } },
-            { id: 'oldenburg', name: 'اولدنبورگ (Oldenburg)', en: 'Oldenburg', state: 'Niedersachsen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:30', sunrise: '07:18', dhuhr: '12:40', asr: '15:57', maghrib: '17:59', isha: '19:38' } },
-            { id: 'osnabruck', name: 'اسنابروک (Osnabrück)', en: 'Osnabrueck', state: 'Niedersachsen', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:33', sunrise: '07:19', dhuhr: '12:41', asr: '16:00', maghrib: '18:01', isha: '19:39' } },
-            { id: 'ludwigshafen', name: 'لودویگسهافن (Ludwigshafen)', en: 'Ludwigshafen', state: 'Rheinland-Pfalz', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:34', sunrise: '07:15', dhuhr: '12:38', asr: '16:02', maghrib: '18:02', isha: '19:36' } },
-            { id: 'regensburg', name: 'رگنسبورگ (Regensburg)', en: 'Regensburg', state: 'Bayern', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:20', sunrise: '07:00', dhuhr: '12:23', asr: '15:48', maghrib: '17:47', isha: '19:20' } },
-            { id: 'ingolstadt', name: 'اینگولشتات (Ingolstadt)', en: 'Ingolstadt', state: 'Bayern', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:24', sunrise: '07:03', dhuhr: '12:26', asr: '15:51', maghrib: '17:50', isha: '19:23' } },
-            { id: 'wurzburg', name: 'وورتسبورگ (Würzburg)', en: 'Wuerzburg', state: 'Bayern', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:28', sunrise: '07:09', dhuhr: '12:32', asr: '15:56', maghrib: '17:55', isha: '19:29' } },
-            { id: 'ulm', name: 'اولم (Ulm)', en: 'Ulm', state: 'Baden-Württemberg', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:29', sunrise: '07:08', dhuhr: '12:32', asr: '15:57', maghrib: '17:56', isha: '19:29' } }
+            // آلمان و اروپا
+            { id: 'berlin', name: 'برلین', en: 'Berlin', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:12', sunrise: '06:58', dhuhr: '12:18', asr: '15:38', maghrib: '17:38', isha: '19:16' } },
+            { id: 'cologne', name: 'کلن', en: 'Cologne', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:38', sunrise: '07:22', dhuhr: '12:44', asr: '16:05', maghrib: '18:06', isha: '19:42' } },
+            { id: 'hamburg', name: 'هامبورگ', en: 'Hamburg', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:22', sunrise: '07:10', dhuhr: '12:32', asr: '15:48', maghrib: '17:50', isha: '19:30' } },
+            { id: 'munich', name: 'مونیخ', en: 'Munich', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:24', sunrise: '07:02', dhuhr: '12:26', asr: '15:52', maghrib: '17:50', isha: '19:22' } },
+            { id: 'frankfurt', name: 'فرانکفورت', en: 'Frankfurt', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:33', sunrise: '07:15', dhuhr: '12:38', asr: '16:00', maghrib: '18:01', isha: '19:36' } },
+            { id: 'stuttgart', name: 'اشتوتگارت', en: 'Stuttgart', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:32', sunrise: '07:12', dhuhr: '12:36', asr: '16:00', maghrib: '18:00', isha: '19:33' } },
+            { id: 'dusseldorf', name: 'دوسلدورف', en: 'Dusseldorf', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:39', sunrise: '07:23', dhuhr: '12:45', asr: '16:06', maghrib: '18:07', isha: '19:43' } },
+            { id: 'dortmund', name: 'دورتموند', en: 'Dortmund', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:36', sunrise: '07:20', dhuhr: '12:42', asr: '16:03', maghrib: '18:04', isha: '19:40' } },
+            { id: 'essen', name: 'اسن', en: 'Essen', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:38', sunrise: '07:22', dhuhr: '12:44', asr: '16:05', maghrib: '18:06', isha: '19:42' } },
+            { id: 'bremen', name: 'برمن', en: 'Bremen', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:27', sunrise: '07:15', dhuhr: '12:37', asr: '15:54', maghrib: '17:56', isha: '19:35' } },
+            { id: 'hannover', name: 'هانوفر', en: 'Hanover', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:26', sunrise: '07:12', dhuhr: '12:34', asr: '15:52', maghrib: '17:54', isha: '19:32' } },
+            { id: 'leipzig', name: 'لایپزیگ', en: 'Leipzig', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:17', sunrise: '07:01', dhuhr: '12:23', asr: '15:43', maghrib: '17:44', isha: '19:20' } },
+            { id: 'nuremberg', name: 'نورنبرگ', en: 'Nuremberg', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:24', sunrise: '07:05', dhuhr: '12:28', asr: '15:52', maghrib: '17:51', isha: '19:25' } },
+            { id: 'bonn', name: 'بن', en: 'Bonn', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:37', sunrise: '07:21', dhuhr: '12:43', asr: '16:04', maghrib: '18:05', isha: '19:41' } },
+            { id: 'aachen', name: 'آخن', en: 'Aachen', state: 'آلمان', country: 'Germany', region: 'DE', tz: 'Europe/Berlin', method: 3, times: { fajr: '05:41', sunrise: '07:25', dhuhr: '12:47', asr: '16:08', maghrib: '18:09', isha: '19:45' } }
         ];
 
         /* =========================================================
-           ۲. داده‌های شش کلمه طیبه، نمازها، قرآن و ادعیه
+           ۲. شش کلمه طیبه
         ========================================================= */
         const sixKalimas = [
             {
-                title: '۱. کلمه طیبه (کلمه پاکی)',
+                title: '۱. کلمه طیبه',
                 arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ',
-                translit: 'لا اِلهَ اِلَّا اللّهُ مُحَمَّدٌ رَسُولُ اللّهِ',
-                persian: 'هیچ معبودی به حق جز الله (خداوند یکتا) نیست و حضرت محمد (صلی‌الله‌علیه‌وسلم) فرستاده خداست.'
+                translit: 'لا اِلهَ اِلَّا اللّهُ مُحَمَّدٌ رَّسُولُ اللّهِ',
+                persian: 'هیچ معبودی به حق جز الله نیست و حضرت محمد (صلی‌الله‌علیه‌وسلم) فرستاده خداست.'
             },
             {
-                title: '۲. کلمه شهادت (کلمه گواهی)',
+                title: '۲. کلمه شهادت',
                 arabic: 'أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
                 translit: 'اَشْهَدُ اَنْ لا اِلهَ اِلَّا اللّهُ وَحْدَهُ لا شَریکَ لَهُ وَ اَشْهَدُ اَنَّ مُحَمَّداً عَبْدُهُ وَ رَسُولُهُ',
-                persian: 'گواهی می‌دهم که هیچ معبودی به حق جز الله نیست، یکتاست و شریکی ندارد؛ و گواهی می‌دهم که حضرت محمد (صلی‌الله‌علیه‌وسلم) بنده و فرستاده اوست.'
+                persian: 'گواهی می‌دهم که هیچ معبودی به حق جز الله نیست، یکتا و بی‌شریک است؛ و گواهی می‌دهم که محمد (صلی‌الله‌علیه‌وسلم) بنده و فرستاده اوست.'
             },
             {
-                title: '۳. کلمه تمجید (کلمه بزرگی و ستایش)',
+                title: '۳. کلمه تمجید',
                 arabic: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيمِ',
                 translit: 'سُبْحانَ اللّهِ وَ الْحَمْدُ لِلّهِ وَ لا اِلهَ اِلَّا اللّهُ وَ اللّهُ اَکْبَرُ وَ لا حَوْلَ وَ لا قُوَّةَ اِلّا بِاللّهِ الْعَلِیِّ الْعَظیمِ',
-                persian: 'پاک و منزه است الله، و همه ستایش‌ها از آنِ الله است، و معبودی به حق جز الله نیست، و الله بزرگ‌تر از هر چیزی است؛ و هیچ توان و قدرتی جز به یاری خداوند بلندمرتبه و باعظمت وجود ندارد.'
+                persian: 'پاک و منزه است الله، همه ستایش‌ها از آنِ الله است، معبودی به حق جز الله نیست و الله بزرگ‌تر از هر چیزی است؛ و هیچ توان و نیرویی جز به یاری خداوند بلندمرتبه و باعظمت نیست.'
             },
             {
-                title: '۴. کلمه توحید (کلمه یکتاپرستی)',
+                title: '۴. کلمه توحید',
                 arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَّا يَمُوتُ أَبَدًا أَبَدًا، ذُو الْجَلَالِ وَالْإِكْرَامِ، بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
-                translit: 'لا اِلهَ اِلَّا اللّهُ وَحْدَهُ لا شَریکَ لَهُ، لَهُ الْمُلْکُ وَ لَهُ الْحَمْدُ یُحْیی وَ یُمیتُ وَ هُوَ حَیٌّ لا یَمُوتُ اَبَداً اَبَداً، ذُوالْجَلالِ وَ الْاِکْرامِ، بِیَدِهِ الْخَیْرُ وَ هُوَ عَلی کُلِّ شَیْءٍ قَدیرٌ',
-                persian: 'هیچ معبودی به حق جز الله نیست، یکتا و بی‌شریک است؛ فرمانروایی و ستایش از آنِ اوست؛ زنده می‌کند و می‌میراند و او زنده‌ای است که هرگز نمی‌میرد؛ صاحب شکوه و بزرگواری است؛ همه نیکی‌ها به دست اوست و او بر هر کاری تواناست.'
+                translit: 'لا اِلهَ اِلَّا اللّهُ وَحْدَهُ لا شَریکَ لَهُ، لَهُ الْمُلْکُ وَ لَهُ الْحَمْدُ یُحْیی وَ یُمیتُ وَ هُوَ حَیٌّ لا یَمُوتُ اَبَداً اَبَداً...',
+                persian: 'هیچ معبودی به حق جز الله نیست، یکتا و بی‌شریک است؛ فرمانروایی و ستایش از آنِ اوست؛ زنده می‌کند و می‌میراند و او زنده‌ای است که هرگز نمی‌میرد؛ صاحب عظمت و بخشش است و همه نیکی‌ها به دست اوست و بر هر چیز تواناست.'
             },
             {
-                title: '۵. کلمه استغفار (کلمه آمرزش‌خواهی)',
-                arabic: 'أَسْتَغْفِرُ اللّٰهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمْدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ، إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ وَسَتَّارُ الْعُيُوبِ وَغَفَّارُ الذُّنُوبِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيمِ',
-                translit: 'اَسْتَغْفِرُ اللّهَ رَبّی مِنْ کُلِّ ذَنْبٍ اَذْنَبْتُهُ عَمَداً اَوْ خَطَاً سِرّاً اَوْ عَلانِیَةً وَ اَتُوبُ اِلَیْهِ مِنَ الذَّنْبِ الَّذی اَعْلَمُ وَ مِنَ الذَّنْبِ الَّذی لا اَعْلَمُ...',
-                persian: 'از الله که پروردگار من است آمرزش می‌طلبم از هر گناهی که عمداً یا سهواً، پنهانی یا آشکارا مرتکب شده‌ام و به سوی او توبه می‌کنم از گناهی که می‌دانم و گناهی که نمی‌دانم؛ همانا تو دانای نهان‌ها، پوشاننده عیب‌ها و آمرزنده گناهانی.'
+                title: '۵. کلمه استغفار',
+                arabic: 'أَسْتَغْفِرُ اللّٰهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمْدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ، إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ وَسَتَّارُ الْعُيُوبِ وَغَفَّارُ الذُّنُوبِ',
+                translit: 'اَسْتَغْفِرُ اللّهَ رَبّی مِنْ کُلِّ ذَنْبٍ اَذْنَبْتُهُ عَمَداً اَوْ خَطَاً سِرّاً اَوْ عَلانِیَةً...',
+                persian: 'از الله که پروردگار من است آمرزش می‌طلبم از هر گناهی که عمداً یا سهواً، پنهانی یا آشکارا انجام داده‌ام و به سوی او توبه می‌کنم از گناهی که می‌دانم و گناهی که نمی‌دانم؛ همانا تو دانای نهان‌ها، پوشاننده عیب‌ها و آمرزنده گناهانی.'
             },
             {
-                title: '۶. کلمه ردّ کفر (بیزاری از کفر و شرک)',
+                title: '۶. کلمه ردّ کفر',
                 arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ، تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ',
-                translit: 'اَللّهُمَّ اِنّی اَعُوذُ بِکَ مِنْ اَنْ اُشْرِکَ بِکَ شَیْئاً وَ اَنَا اَعْلَمُ بِهِ وَ اَسْتَغْفِرُکَ لِما لا اَعْلَمُ بِهِ، تُبْتُ عَنْهُ وَ تَبَرَّأْتُ مِنَ الْکُفْرِ وَ الشِّرْکِ...',
-                persian: 'خداوندا! به تو پناه می‌برم از اینکه آگاهانه چیزی را شریک تو قرار دهم و از آنچه ناآگاهانه انجام داده‌ام آمرزش می‌طلبم؛ از آن توبه کردم و از کفر، شرک، دروغ، غیبت، بدعت، سخن‌چینی، زشتی‌ها، تهمت و همه گناهان بیزاری جستم و اسلام آوردم و می‌گویم: معبودی جز الله نیست و محمد فرستاده خداست.'
+                translit: 'اَللّهُمَّ اِنّی اَعُوذُ بِکَ مِنْ اَنْ اُشْرِکَ بِکَ شَیْئاً وَ اَنَا اَعْلَمُ بِهِ...',
+                persian: 'خداوندا! به تو پناه می‌برم از اینکه آگاهانه چیزی را شریک تو قرار دهم و از آنچه ناآگاهانه مرتکب شده‌ام آمرزش می‌طلبم؛ از آن توبه کردم و از کفر، شرک، دروغ، غیبت، بدعت، سخن‌چینی، زشتی‌ها، تهمت و همه گناهان بیزاری جستم و اسلام آوردم.'
             }
         ];
 
+        /* =========================================================
+           ۳. ۳۰ پاره قرآن کریم + قاریان (قاری برکت الله سلیم)
+        ========================================================= */
         const juzNames = [
             'پاره ۱: الم (فاتحه ۱ تا بقره ۱۴۱)', 'پاره ۲: سَيَقُولُ (بقره ۱۴۲ تا ۲۵۲)', 'پاره ۳: تِلْكَ الرُّسُلُ (بقره ۲۵۳ تا آل‌عمران ۹۲)',
             'پاره ۴: لَنْ تَنَالُوا (آل‌عمران ۹۳ تا نساء ۲۳)', 'پاره ۵: وَالْمُحْصَنَاتُ (نساء ۲۴ تا ۱۴۷)', 'پاره ۶: لَا يُحِبُّ اللّٰهُ (نساء ۱۴۸ تا مائده ۸۱)',
@@ -1237,39 +1254,166 @@
             'پاره ۱۹: وَقَالَ الَّذِينَ (فرقان ۲۱ تا نمل ۵۵)', 'پاره ۲۰: أَمَّنْ خَلَقَ (نمل ۵۶ تا عنکبوت ۴۵)', 'پاره ۲۱: اتْلُ مَا أُوحِيَ (عنکبوت ۴۶ تا احزاب ۳۰)',
             'پاره ۲۲: وَمَنْ يَقْنُتْ (احزاب ۳۱ تا یس ۲۷)', 'پاره ۲۳: وَمَا لِيَ (یس ۲۸ تا زمر ۳۱)', 'پاره ۲۴: فَمَنْ أَظْلَمُ (زمر ۳۲ تا فصلت ۴۶)',
             'پاره ۲۵: إِلَيْهِ يُرَدُّ (فصلت ۴۷ تا جاثیه ۳۷)', 'پاره ۲۶: حم (احقاف ۱ تا ذاریات ۳۰)', 'پاره ۲۷: قَالَ فَمَا خَطْبُكُمْ (ذاریات ۳۱ تا حدید ۲۹)',
-            'پاره ۲۸: قَدْ سَمِعَ اللّٰهُ (مجادله ۱ تا تحریم ۱۲)', 'پاره ۲۹: تَبَارَكَ الَّذِي (ملک ۱ تا مرسلات ۵۰)', 'پاره ۳۰: عَمَّ يَتَسَاءَلُونَ (نبأ ۱ تا ناس ۶)'
+            'پاره ۲۸: قَدْ سَمِعَ اللّٰهُ (مجادله ۱ تا تحریم ۱۲)', 'پاره ۲۹: تَبَارَكَ الَِّي (ملک ۱ تا مرسلات ۵۰)', 'پاره ۳۰: عَمَّ يَتَسَاءَلُونَ (نبأ ۱ تا ناس ۶)'
+        ];
+
+        const qariProfiles = {
+            barkatullah: {
+                label: 'قاری برکت الله سلیم',
+                getAudioUrl: (juzNum) => {
+                    const p = String(juzNum).padStart(3, '0');
+                    // استفاده از مخزن تلاوت قاریان و پشتیبانی خودکار از جایگزین در صورت خطا
+                    return `https://download.quranicaudio.com/quran/barakatullah_saleem/${p}.mp3`;
+                },
+                fallbackUrl: (juzNum) => {
+                    const p = String(juzNum).padStart(3, '0');
+                    return `https://server8.mp3quran.net/afs/${p}.mp3`;
+                }
+            },
+            afasy: {
+                label: 'مشاری راشد العفاسی',
+                getAudioUrl: (juzNum) => `https://server8.mp3quran.net/afs/${String(juzNum).padStart(3, '0')}.mp3`,
+                fallbackUrl: (juzNum) => `https://server8.mp3quran.net/afs/${String(juzNum).padStart(3, '0')}.mp3`
+            },
+            minshawi: {
+                label: 'محمد صدیق المنشاوی',
+                getAudioUrl: (juzNum) => `https://server10.mp3quran.net/minsh/${String(juzNum).padStart(3, '0')}.mp3`,
+                fallbackUrl: (juzNum) => `https://server8.mp3quran.net/afs/${String(juzNum).padStart(3, '0')}.mp3`
+            },
+            sudais: {
+                label: 'عبدالرحمن السدیس',
+                getAudioUrl: (juzNum) => `https://server11.mp3quran.net/sds/${String(juzNum).padStart(3, '0')}.mp3`,
+                fallbackUrl: (juzNum) => `https://server8.mp3quran.net/afs/${String(juzNum).padStart(3, '0')}.mp3`
+            }
+        };
+
+        /* =========================================================
+           ۴. معلومات عمومی اسلامی با پخش صدا و دعاهای مفید
+        ========================================================= */
+        const generalIslamicTopics = [
+            {
+                id: 'topic-ramadan-virtue',
+                category: 'فضیلت رمضان',
+                title: 'حکمت و فضیلت روزه ماه مبارک رمضان',
+                speakerNote: 'گوینده آموزشی معارف اسلامی',
+                text: 'ماه مبارک رمضان ماه نزول قرآن کریم، رحمت، مغفرت و رهایی از آتش است. روزه گرفتن علاوه بر اطاعت از فرمان پروردگار، نفس را تربیت می‌کند، صبر و تقوا را در دل زنده می‌سازد و حس همدردی با نیازمندان را تقویت می‌نماید.'
+            },
+            {
+                id: 'topic-sahr-importance',
+                category: 'سحری و افطاری',
+                title: 'برکت سحری و تعجیل در افطاری',
+                speakerNote: 'گوینده آموزشی معارف اسلامی',
+                text: 'سحری خوردن سنت نبوی است و در آن برکت فراوانی قرار داده شده است؛ حتی اگر با یک جرعه آب یا چند دانه خرما باشد. همچنین پس از یقین به غروب آفتاب و رسیدن وقت افطار، شتاب در افطار کردن از سنت‌های تاکیدشده رسول الله صلی‌الله‌علیه‌وسلم است.'
+            },
+            {
+                id: 'topic-five-pillars',
+                category: 'اصول دین و اسلام',
+                title: 'ارکان پنج‌گانه اسلام و جایگاه نماز',
+                speakerNote: 'گوینده آموزشی معارف اسلامی',
+                text: 'بنای اسلام بر پنج پایه استوار است: شهادتین، برپاداشتن نمازهای پنج‌گانه، پرداخت زکات، روزه ماه رمضان و حج خانه خدا برای کسی که توان مالی و جسمی داشته باشد. نماز ستون دین است و انسان را از کارهای زشت و ناپسند بازمی‌دارد.'
+            },
+            {
+                id: 'topic-quran-reflection',
+                category: 'قرآن و تدبر',
+                title: 'تلاوت قرآن همراه با فهم معنی و عمل',
+                speakerNote: 'گوینده آموزشی معارف اسلامی',
+                text: 'قرآن کریم کتاب هدایت و نور برای همه بشریت است. تلاوت قرآن با صدای خوش و خشوع، همراه با فهم ترجمه و تدبر در معانی آیات، دل را آرامش می‌دهد و مسیر زندگی فردی و اجتماعی مسلمان را روشن می‌سازد.'
+            },
+            {
+                id: 'topic-zakat-sadaqah',
+                category: 'انفاق و مواسات',
+                title: 'زکات، صدقه فطر و انفاق در راه خدا',
+                speakerNote: 'گوینده آموزشی معارف اسلامی',
+                text: 'زکات و صدقه مال را پاک و با برکت می‌کند و گره‌های زندگی فقرا و مستمندان را می‌گشاید. صدقه فطر نیز پیش از نماز عید فطر پرداخت می‌شود تا فقرا نیز در شادی روز عید سهیم باشند.'
+            },
+            {
+                id: 'topic-laylatul-qadr',
+                category: 'دهه آخر رمضان',
+                title: 'شب قدر؛ شبی بهتر از هزار ماه',
+                speakerNote: 'گوینده آموزشی معارف اسلامی',
+                text: 'شب قدر در دهه آخر ماه مبارک رمضان نهفته است و عبادت در آن از عبادت هزار ماه برتر است. در این شب‌ها با تلاوت قرآن، نماز، استغفار و دعای فراوان از درگاه پروردگار طلب مغفرت و عافیت می‌کنیم.'
+            }
         ];
 
         const usefulDuas = [
-            { title: '۱. دعای نیت روزه (هنگام سحر)', arabic: 'وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ', persian: 'و نیت کردم فردا را از ماه مبارک رمضان روزه بگیرم.' },
-            { title: '۲. دعای مسنون هنگام افطار (سنن ابوداوود)', arabic: 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ • اللّٰهُمَّ لَكَ صُمْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ', persian: 'تشنگی برطرف شد، رگ‌ها تر گردید و پاداش ان‌شاءالله ثابت شد • خدایا برای تو روزه گرفتم و با روزی تو افطار نمودم.' },
-            { title: '۳. دعای شب قدر (روایت ترمذی)', arabic: 'اللّٰهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي', persian: 'خدایا همانا تو بسیار بخشنده و عفوکننده‌ای و بخشش را دوست داری، پس از من درگذر.' },
-            { title: '۴. دعای قنوت نماز وتر (مذهب حنفی)', arabic: 'اللّٰهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ، وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ، اللّٰهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَىٰ وَنَحْفِدُ وَنَرْجُو رَحْمَتَكَ وَنَخْشَىٰ عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ', persian: 'خدایا از تو یاری و آمرزش می‌طلبیم، به تو ایمان داریم و بر تو توکل می‌کنیم... خدایا تنها تو را می‌پرستیم و برای تو نماز می‌خوانیم و سجده می‌کنیم.' },
-            { title: '۵. سیدالاستغفار (صبح و شام)', arabic: 'اللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', persian: 'خدایا تو پروردگار منی، معبودی جز تو نیست، مرا آفریدی و من بنده توام... پس مرا بیامرز که جز تو کسی گناهان را نمی‌آمرزد.' },
-            { title: '۶. دعای جامع خیر دنیا و آخرت', arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', persian: 'پروردگارا! به ما در دنیا نیکی عطا فرما و در آخرت نیز نیکی عطا کن و ما را از عذاب آتش نگاه دار.' }
-        ];
-
-        const articlesDB = [
-            { title: 'ارکان پنج‌گانه اسلام', cat: 'عقیده', text: '۱) گواهی دادن به یگانگی الله و رسالت حضرت محمد ﷺ (شهادتین)، ۲) برپاداشتن نمازهای پنج‌گانه، ۳) پرداخت زکات مال، ۴) روزه ماه مبارک رمضان، ۵) حج خانه خدا در صورت استطاعت.' },
-            { title: 'ارکان شش‌گانه ایمان', cat: 'عقیده', text: 'ایمان به الله متعال، ایمان به فرشتگان، ایمان به کتاب‌های آسمانی، ایمان به پیامبران الهی، ایمان به روز قیامت و ایمان به تقدیر نیک و بد از جانب خداوند و زنده شدن پس از مرگ.' },
-            { title: 'احکام روزه و خوردن سهوی (فقه حنفی)', cat: 'احکام رمضان', text: 'خوردن و آشامیدن عمدی روزه را باطل می‌کند و قضا و کفاره دارد؛ اما اگر روزه‌دار کاملاً از روی فراموشی چیزی بخورد یا بنوشد، طبق حدیث صحیح روزه‌اش صحیح است و نباید روزه را بشکند.' },
-            { title: 'فدیه و کفاره روزه در مذهب حنفی', cat: 'احکام رمضان', text: 'سالمندان ناتوان و بیماران صعب‌العلاج به جای هر روز روزه فدیه (اطعام یک مسکین به اندازه صدقه فطر) می‌پردازند. کفاره شکستن عمدی روزه رمضان ۶۰ روز روزه پی‌درپی یا اطعام ۶۰ مسکین است.' },
-            { title: 'زکات مال و صدقه فطر (فطریه)', cat: 'زکات و صدقات', text: 'زکات ۲.۵ درصد دارایی مازاد بر نصاب (معادل ۸۷.۴۸ گرم طلا یا ۶۱۲.۳۶ گرم نقره) پس از گذشت یک سال قمری است. صدقه فطر نیز پیش از نماز عید فطر بر هر مسلمان صاحب نصاب واجب می‌باشد.' },
-            { title: 'اعتکاف دهه آخر رمضان', cat: 'احکام رمضان', text: 'اقامت در مسجد از غروب روز بیستم رمضان تا رؤیت هلال عید فطر با نیت اعتکاف؛ اعتکاف دهه آخر رمضان برای مردان در مسجد و برای زنان در مکان نماز منزل سنت مؤکده کفایه است.' }
-        ];
-
-        const faqsDB = [
-            { q: '۱. اگر کسی در رمضان از روی فراموشی چیزی بخورد یا بنوشد چه حکمی دارد؟', a: 'روزه‌اش کاملاً صحیح است و باطل نمی‌شود؛ به محض یادآوری باید فوراً لقمه یا آب را از دهان خارج کند و به روزه خود ادامه دهد.' },
-            { q: '۲. حکم مسواک زدن و عطر زدن در حالت روزه چیست؟', a: 'استفاده از چوب مسواک (بدون خمیردندان) و بوییدن عطر در حالت روزه کاملاً جایز است و روزه را باطل نمی‌کند.' },
-            { q: '۳. تفاوت وقت نماز عصر در مذهب حنفی با سایر مذاهب چیست؟', a: 'در مذهب امام ابوحنیفه (رحمه‌الله)، وقت نماز عصر زمانی آغاز می‌شود که سایه هر جسم علاوه بر سایه اصلی هنگام زوال، دو برابر طول آن جسم شود (مثل ثانی). در این سایت تمام اوقات عصر بر همین اساس تنظیم شده است.' },
-            { q: '۴. تعداد رکعت‌های نماز تراویح در اهل سنت چند رکعت است؟', a: 'نماز تراویح ۲۰ رکعت (به صورت ۱۰ سلام دو رکعتی) سنت مؤکده برای مردان و زنان است و خواندن آن با جماعت در مسجد سنت مؤکده کفایه می‌باشد.' }
+            { title: '۱. دعای نیت روزه (سحری)', arabic: 'وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ', persian: 'و نیت کردم فردا را از ماه مبارک رمضان روزه بگیرم.' },
+            { title: '۲. دعای افطار', arabic: 'اللّٰهُمَّ لَكَ صُمْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ • ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ', persian: 'خدایا برای تو روزه گرفتم و با روزی تو افطار کردم؛ تشنگی برطرف شد، رگ‌ها تر گردید و پاداش ان‌شاءالله ثابت شد.' },
+            { title: '۳. دعای شب قدر', arabic: 'اللّٰهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي', persian: 'خدایا همانا تو بسیار بخشنده و عفوکننده‌ای و بخشش را دوست داری، پس از من درگذر.' },
+            { title: '۴. دعای خیر دنیا و آخرت', arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', persian: 'پروردگارا! به ما در دنیا نیکی عطا فرما و در آخرت نیز نیکی عطا کن و ما را از عذاب آتش نگاه دار.' }
         ];
 
         /* =========================================================
-           ۳. ساعت زنده افغانستان و آلمان + تایمر سحر و افطار
+           ۵. سیستم پخش صوتی معلومات اسلامی و ترجمه (Web Speech API)
+        ========================================================= */
+        let activeVoiceBtn = null;
+        let currentModalTranslationsText = '';
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {}
+            }
+            if (activeVoiceBtn) {
+                activeVoiceBtn.classList.remove('speaking');
+                const orig = activeVoiceBtn.getAttribute('data-orig-label');
+                if (orig) activeVoiceBtn.textContent = orig;
+                activeVoiceBtn = null;
+            }
+        }
+
+        function speakText(text, btnEl) {
+            if (!('speechSynthesis' in window)) {
+                return;
+            }
+            const wasSameBtn = activeVoiceBtn === btnEl && window.speechSynthesis.speaking;
+            stopSpeech();
+            if (wasSameBtn) return;
+
+            const rateSel = document.getElementById('voice-rate-select');
+            const rate = rateSel ? parseFloat(rateSel.value || '1') : 1;
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fa-IR';
+            utterance.rate = rate;
+            utterance.pitch = 1;
+
+            const voices = window.speechSynthesis.getVoices();
+            const faVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('fa')) || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+            if (faVoice) {
+                utterance.voice = faVoice;
+                utterance.lang = faVoice.lang;
+            }
+
+            if (btnEl) {
+                if (!btnEl.getAttribute('data-orig-label')) {
+                    btnEl.setAttribute('data-orig-label', btnEl.textContent);
+                }
+                btnEl.classList.add('speaking');
+                btnEl.textContent = '⏹ توقف صدا';
+                activeVoiceBtn = btnEl;
+            }
+
+            utterance.onend = () => stopSpeech();
+            utterance.onerror = () => stopSpeech();
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        /* =========================================================
+           ۶. ساعت زنده افغانستان و آلمان + تایمر ختم سحری و افطاری
         ========================================================= */
         let currentCity = citiesDB[0];
         let currentRegionFilter = 'all';
+
+        function parseHHMMToSeconds(hhmm) {
+            const parts = (hhmm || '05:00').split(':');
+            return (parseInt(parts[0], 10) * 3600) + (parseInt(parts[1], 10) * 60);
+        }
 
         function updateClocks() {
             const now = new Date();
@@ -1283,15 +1427,7 @@
                 document.getElementById('clock-af').textContent = now.toTimeString().slice(0, 8);
                 document.getElementById('clock-de').textContent = now.toTimeString().slice(0, 8);
             }
-            updateCountdown(now);
-        }
 
-        function parseHHMMToSeconds(hhmm) {
-            const parts = (hhmm || '05:00').split(':');
-            return (parseInt(parts[0], 10) * 3600) + (parseInt(parts[1], 10) * 60);
-        }
-
-        function updateCountdown(now) {
             let localTimeStr = '12:00:00';
             try {
                 localTimeStr = now.toLocaleTimeString('en-GB', { timeZone: currentCity.tz });
@@ -1308,13 +1444,13 @@
             let titleText = '';
             if (nowSec < fajrSec) {
                 diff = fajrSec - nowSec;
-                titleText = `زمان باقی‌مانده تا ختم سحری (اذان صبح) در ${currentCity.name}`;
+                titleText = `زمان باقی‌مانده تا ختم سحری (${currentCity.times.fajr}) در ${currentCity.name}`;
             } else if (nowSec < maghribSec) {
                 diff = maghribSec - nowSec;
-                titleText = `زمان باقی‌مانده تا وقت افطاری (اذان مغرب) در ${currentCity.name}`;
+                titleText = `زمان باقی‌مانده تا وقت افطاری (${currentCity.times.maghrib}) در ${currentCity.name}`;
             } else {
                 diff = (86400 - nowSec) + fajrSec;
-                titleText = `زمان باقی‌مانده تا سحری فردا در ${currentCity.name}`;
+                titleText = `زمان باقی‌مانده تا ختم سحری فردا (${currentCity.times.fajr}) در ${currentCity.name}`;
             }
 
             const hrs = String(Math.floor(diff / 3600)).padStart(2, '0');
@@ -1325,9 +1461,6 @@
             document.getElementById('countdown-display').textContent = `${hrs}:${mins}:${secs}`;
         }
 
-        /* =========================================================
-           ۴. پر کردن لیست شهرها (۷۰ شهر) و بارگذاری اوقات شرعی
-        ========================================================= */
         function renderCityOptions() {
             const select = document.getElementById('city-select');
             const query = document.getElementById('city-search-input').value.trim().toLowerCase();
@@ -1339,39 +1472,15 @@
                 return matchReg && matchQ;
             });
 
-            if (currentRegionFilter === 'all' || currentRegionFilter === 'AF') {
-                const afList = filtered.filter(c => c.region === 'AF');
-                if (afList.length) {
-                    const grp = document.createElement('optgroup');
-                    grp.label = `🇦🇫 افغانستان (${afList.length} شهر)`;
-                    afList.forEach(c => {
-                        const opt = document.createElement('option');
-                        opt.value = c.id;
-                        opt.textContent = `${c.name} - ${c.state}`;
-                        grp.appendChild(opt);
-                    });
-                    select.appendChild(grp);
-                }
-            }
-
-            if (currentRegionFilter === 'all' || currentRegionFilter === 'DE') {
-                const deList = filtered.filter(c => c.region === 'DE');
-                if (deList.length) {
-                    const grp = document.createElement('optgroup');
-                    grp.label = `🇩🇪 آلمان (${deList.length} شهر در تمام ۱۶ ایالت)`;
-                    deList.forEach(c => {
-                        const opt = document.createElement('option');
-                        opt.value = c.id;
-                        opt.textContent = `${c.name} [${c.state}]`;
-                        grp.appendChild(opt);
-                    });
-                    select.appendChild(grp);
-                }
-            }
+            filtered.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = `${c.region === 'AF' ? '🇦🇫' : '🇩🇪'} ${c.name} (${c.state})`;
+                select.appendChild(opt);
+            });
 
             if (filtered.length > 0) {
-                const stillExists = filtered.some(c => c.id === currentCity.id);
-                if (!stillExists) {
+                if (!filtered.some(c => c.id === currentCity.id)) {
                     currentCity = filtered[0];
                 }
                 select.value = currentCity.id;
@@ -1380,7 +1489,7 @@
 
         function applyCityPrayerTimes(city) {
             currentCity = city;
-            document.getElementById('selected-city-info').textContent = `اوقات شرعی ۵ وقت نماز برای: ${city.name} (${city.state}) — مطابق فقه حنفی`;
+            document.getElementById('selected-city-info').textContent = `شهر انتخاب‌شده: ${city.name} (${city.state}) — ختم سحری: ${city.times.fajr} | افطاری: ${city.times.maghrib}`;
             document.getElementById('p-fajr').textContent = city.times.fajr;
             document.getElementById('p-sunrise').textContent = city.times.sunrise;
             document.getElementById('p-dhuhr').textContent = city.times.dhuhr;
@@ -1388,7 +1497,6 @@
             document.getElementById('p-maghrib').textContent = city.times.maghrib;
             document.getElementById('p-isha').textContent = city.times.isha;
 
-            // دریافت آنلاین دقیق‌تر از API در صورت دسترسی به اینترنت (school=1 حنفی)
             fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city.en)}&country=${encodeURIComponent(city.country)}&method=${city.method}&school=1`)
                 .then(r => r.json())
                 .then(res => {
@@ -1403,6 +1511,7 @@
                             maghrib: clean(t.Maghrib),
                             isha: clean(t.Isha)
                         };
+                        document.getElementById('selected-city-info').textContent = `شهر انتخاب‌شده: ${city.name} (${city.state}) — ختم سحری: ${city.times.fajr} | افطاری: ${city.times.maghrib}`;
                         document.getElementById('p-fajr').textContent = city.times.fajr;
                         document.getElementById('p-sunrise').textContent = city.times.sunrise;
                         document.getElementById('p-dhuhr').textContent = city.times.dhuhr;
@@ -1411,21 +1520,21 @@
                         document.getElementById('p-isha').textContent = city.times.isha;
                     }
                 })
-                .catch(() => { /* استفاده از مقادیر آفلاین دقیق */ });
+                .catch(() => {});
         }
 
         /* =========================================================
-           ۵. جدول ۳۰ روزه رمضان (از ۱ تا ۳۰ رمضان)
+           ۷. فهرست عمومی ۳۰ روزه رمضان
         ========================================================= */
         function addMinutesToTime(hhmm, deltaMins) {
             const parts = hhmm.split(':');
             let total = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) + deltaMins;
             if (total < 0) total += 1440;
             total = total % 1440;
-            const h = String(Math.floor(total / 60)).padStart(2, '0');
-            const m = String(total % 60).padStart(2, '0');
-            return `${h}:${m}`;
+            return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
         }
+
+        let currentScheduleCity = citiesDB[0];
 
         function initScheduleSelector() {
             const sel = document.getElementById('schedule-city-select');
@@ -1435,54 +1544,51 @@
                 opt.textContent = `${c.region === 'AF' ? '🇦🇫' : '🇩🇪'} ${c.name} (${c.state})`;
                 sel.appendChild(opt);
             });
-            renderRamadanTable(citiesDB[0]);
+            renderRamadanTable(currentScheduleCity);
         }
 
         function renderRamadanTable(city) {
+            currentScheduleCity = city;
             const tbody = document.getElementById('ramadan-tbody');
+            const filterText = (document.getElementById('ramadan-day-filter').value || '').trim().toLowerCase();
             tbody.innerHTML = '';
             const qadrDays = [21, 23, 25, 27, 29];
 
             for (let day = 1; day <= 30; day++) {
                 const isQadr = qadrDays.includes(day);
-                // تغییر تدریجی طبیعی سحر و افطار در طول ۳۰ روز رمضان
-                const fajrShift = -Math.round((day - 1) * 1.1);
-                const maghribShift = Math.round((day - 1) * 1.0);
-
-                const fajr = addMinutesToTime(city.times.fajr, fajrShift);
-                const sunrise = addMinutesToTime(city.times.sunrise, fajrShift);
-                const dhuhr = city.times.dhuhr;
-                const asr = addMinutesToTime(city.times.asr, Math.round(maghribShift * 0.6));
-                const maghrib = addMinutesToTime(city.times.maghrib, maghribShift);
-                const isha = addMinutesToTime(city.times.isha, maghribShift);
-
-                // تاریخ تقریبی شمسی افغانستان (حوت / حمل) و میلادی آلمان (فوریه / مارس)
+                const labelText = `${day} رمضان ${day === 27 ? 'شب ۲۷ قدر' : (isQadr ? 'شب قدر' : '')}`;
                 const afDate = day <= 12 ? `${day + 18} حوت` : `${day - 12} حمل`;
                 const deDate = day <= 11 ? `${day + 17} Feb` : `${day - 11} Mar`;
+
+                if (filterText && !labelText.toLowerCase().includes(filterText) && !afDate.toLowerCase().includes(filterText) && !deDate.toLowerCase().includes(filterText) && String(day) !== filterText) {
+                    continue;
+                }
+
+                const fajrShift = -Math.round((day - 1) * 1.1);
+                const maghribShift = Math.round((day - 1) * 1.0);
 
                 const tr = document.createElement('tr');
                 if (isQadr) tr.className = 'qadr-row';
                 tr.innerHTML = `
-                    <td><strong>${day} رمضان</strong> ${day === 27 ? '⭐ (شب ۲۷ قدر)' : (isQadr ? '✨' : '')}</td>
+                    <td><strong>${day} رمضان</strong> ${day === 27 ? '⭐ شب ۲۷ قدر' : (isQadr ? '✨ قدر' : '')}</td>
                     <td>${afDate}</td>
                     <td class="mono">${deDate}</td>
-                    <td class="mono" style="color:#059669; font-weight:900;">${fajr}</td>
-                    <td class="mono">${sunrise}</td>
-                    <td class="mono">${dhuhr}</td>
-                    <td class="mono">${asr}</td>
-                    <td class="mono" style="color:#d97706; font-weight:900;">${maghrib}</td>
-                    <td class="mono">${isha}</td>
+                    <td class="mono" style="color:#059669; font-weight:900;">${addMinutesToTime(city.times.fajr, fajrShift)}</td>
+                    <td class="mono">${addMinutesToTime(city.times.sunrise, fajrShift)}</td>
+                    <td class="mono">${city.times.dhuhr}</td>
+                    <td class="mono">${addMinutesToTime(city.times.asr, Math.round(maghribShift * 0.6))}</td>
+                    <td class="mono" style="color:#d97706; font-weight:900;">${addMinutesToTime(city.times.maghrib, maghribShift)}</td>
+                    <td class="mono">${addMinutesToTime(city.times.isha, maghribShift)}</td>
                 `;
                 tbody.appendChild(tr);
             }
         }
 
         /* =========================================================
-           ۶. رندر شش کلمه طیبه، آموزش نمازها، قرآن و ادعیه
+           ۸. رندر شش کلمه طیبه، نمازها، قرآن و معلومات صوتی
         ========================================================= */
         function renderKalimas() {
-            const container = document.getElementById('kalimas-container');
-            container.innerHTML = sixKalimas.map((k, idx) => `
+            document.getElementById('kalimas-container').innerHTML = sixKalimas.map((k, idx) => `
                 <div class="sub-card">
                     <div>
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
@@ -1492,7 +1598,7 @@
                         <div class="arabic-box font-arabic">${k.arabic}</div>
                         <p style="font-size:0.8rem; color:var(--gold-main); font-weight:700; margin-top:8px;">تلفظ: ${k.translit}</p>
                     </div>
-                    <p style="font-size:0.86rem;"><strong>ترجمه فارسی:</strong> ${k.persian}</p>
+                    <p style="font-size:0.86rem;"><strong>ترجمه:</strong> ${k.persian}</p>
                 </div>
             `).join('');
         }
@@ -1501,24 +1607,24 @@
             steps: `
                 <div class="grid-2">
                     <div class="sub-card">
-                        <strong>گام ۱: طهارت، استقبال قبله و نیت نماز</strong>
-                        <p style="font-size:0.86rem;">با وضوی کامل، لباس و مکان پاک رو به قبله می‌ایستیم. نیت در قلب اصل است و به زبان آوردن آن مستحب می‌باشد (مثلاً: «نیت کردم بخوانم دو رکعت نماز فرض صبح، قربتاً الی الله، رو آوردم به قبله شریف، الله اکبر»).</p>
-                        <div class="arabic-box font-arabic">نَوَيْتُ أَنْ أُصَلِّيَ لِلّٰهِ تَعَالَىٰ رَكْعَتَيْ صَلَاةِ الْفَجْرِ فَرْضًا مُتَوَجِّهًا إِلَىٰ جِهَةِ الْكَعْبَةِ الشَّرِيفَةِ اللّٰهُ أَكْبَرُ</div>
+                        <strong>۱. طهارت، استقبال قبله و نیت نماز</strong>
+                        <p style="font-size:0.86rem;">با وضوی کامل، لباس و مکان پاک رو به قبله می‌ایستیم. نیت در قلب اصل است و به زبان آوردن آن مستحب می‌باشد.</p>
+                        <div class="arabic-box font-arabic">نَوَيْتُ أَنْ أُصَلِّيَ لِلّٰهِ تَعَالَىٰ مُتَوَجِّهًا إِلَىٰ جِهَةِ الْكَعْبَةِ الشَّرِيفَةِ اللّٰهُ أَكْبَرُ</div>
                     </div>
                     <div class="sub-card">
-                        <strong>گام ۲: تکبیر تحریمه و بستن دست‌ها (فقه حنفی)</strong>
-                        <p style="font-size:0.86rem;">مردان دست‌ها را تا نرمه گوش‌ها بالا برده و «اللّٰهُ أَكْبَرُ» می‌گویند و دست راست را روی دست چپ در زیر ناف می‌بندند. زنان دست‌ها را تا برابر شانه‌ها بالا برده و دست راست را روی دست چپ بر روی سینه می‌گذارند.</p>
+                        <strong>۲. تکبیر تحریمه و بستن دست‌ها</strong>
+                        <p style="font-size:0.86rem;">با گفتن «اللّٰهُ أَكْبَرُ» دست‌ها بلند شده و در مذهب حنفی مردان دست راست را روی دست چپ زیر ناف و زنان روی سینه می‌بندند.</p>
                         <div class="arabic-box font-arabic">اللّٰهُ أَكْبَرُ</div>
                     </div>
                     <div class="sub-card">
-                        <strong>گام ۳: دعای ثنا، تعوذ، تسمیه، سوره فاتحه و سوره کوتاه</strong>
-                        <p style="font-size:0.86rem;">پس از بستن دست‌ها، دعای ثنا، سپس «أَعُوذُ بِاللّٰهِ...» و «بِسْمِ اللّٰهِ...» آهسته خوانده می‌شود؛ سپس سوره فاتحه و پس از «آمین» آهسته، یک سوره کوتاه یا سه آیه قرائت می‌گردد.</p>
+                        <strong>۳. ثنا، تعوذ، تسمیه، فاتحه و سوره</strong>
+                        <p style="font-size:0.86rem;">پس از بستن دست‌ها، دعای ثنا، تعوذ و بسم‌الله خوانده می‌شود و سپس سوره فاتحه و یک سوره یا چند آیه تلاوت می‌گردد.</p>
                         <div class="arabic-box font-arabic">سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ</div>
                     </div>
                     <div class="sub-card">
-                        <strong>گام ۴: رکوع، قومه، دو سجده، تشهد، درود ابراهیمی و سلام</strong>
-                        <p style="font-size:0.86rem;">در رکوع ۳ بار «سُبْحَانَ رَبِّيَ الْعَظِيمِ» و در هر سجده ۳ بار «سُبْحَانَ رَبِّيَ الْأَعْلَىٰ» می‌خوانیم. در قعده اخیر التحیات، درود ابراهیمی و دعای قرآنی خوانده و با چرخاندن سر به راست و چپ «السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ» می‌گوییم.</p>
-                        <div class="arabic-box font-arabic">التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ...</div>
+                        <strong>۴. رکوع، سجده، تشهد، درود و سلام</strong>
+                        <p style="font-size:0.86rem;">در رکوع و سجده تسبیح گفته می‌شود و در قعده اخیر التحیات، درود ابراهیمی و دعا خوانده و با سلام به راست و چپ نماز پایان می‌یابد.</p>
+                        <div class="arabic-box font-arabic">التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ</div>
                     </div>
                 </div>
             `,
@@ -1527,21 +1633,20 @@
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th>نام نماز</th>
+                                <th>نماز</th>
                                 <th>سنت قبل از فرض</th>
                                 <th>فرض</th>
                                 <th>سنت بعد از فرض</th>
                                 <th>نفل</th>
                                 <th>وتر واجب</th>
-                                <th>مجموع رکعت‌ها</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td><strong>۱. نماز فجر (صبح)</strong></td><td>۲ رکعت سنت مؤکده</td><td><strong>۲ رکعت فرض</strong></td><td>—</td><td>—</td><td>—</td><td><strong>۴ رکعت</strong></td></tr>
-                            <tr><td><strong>۲. نماز ظهر (پیشین)</strong></td><td>۴ رکعت سنت مؤکده</td><td><strong>۴ رکعت فرض</strong></td><td>۲ رکعت سنت مؤکده</td><td>۲ رکعت نفل</td><td>—</td><td><strong>۱۲ رکعت</strong></td></tr>
-                            <tr><td><strong>۳. نماز عصر (دیگر)</strong></td><td>۴ رکعت سنت غیرمؤکده</td><td><strong>۴ رکعت فرض</strong></td><td>—</td><td>—</td><td>—</td><td><strong>۸ رکعت</strong></td></tr>
-                            <tr><td><strong>۴. نماز مغرب (شام)</strong></td><td>—</td><td><strong>۳ رکعت فرض</strong></td><td>۲ رکعت سنت مؤکده</td><td>۲ رکعت نفل</td><td>—</td><td><strong>۷ رکعت</strong></td></tr>
-                            <tr><td><strong>۵. نماز عشاء (خفتن)</strong></td><td>۴ رکعت سنت غیرمؤکده</td><td><strong>۴ رکعت فرض</strong></td><td>۲ رکعت سنت مؤکده</td><td>۲ رکعت نفل</td><td><strong>۳ رکعت وتر واجب</strong></td><td><strong>۱۵ رکعت</strong></td></tr>
+                            <tr><td><strong>فجر (صبح)</strong></td><td>۲ رکعت مؤکده</td><td><strong>۲ رکعت</strong></td><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td><strong>ظهر (پیشین)</strong></td><td>۴ رکعت مؤکده</td><td><strong>۴ رکعت</strong></td><td>۲ رکعت مؤکده</td><td>۲ رکعت</td><td>—</td></tr>
+                            <tr><td><strong>عصر (دیگر)</strong></td><td>۴ رکعت غیرمؤکده</td><td><strong>۴ رکعت</strong></td><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td><strong>مغرب (شام)</strong></td><td>—</td><td><strong>۳ رکعت</strong></td><td>۲ رکعت مؤکده</td><td>۲ رکعت</td><td>—</td></tr>
+                            <tr><td><strong>عشاء (خفتن)</strong></td><td>۴ رکعت غیرمؤکده</td><td><strong>۴ رکعت</strong></td><td>۲ رکعت مؤکده</td><td>۲ رکعت</td><td><strong>۳ رکعت</strong></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1549,63 +1654,47 @@
             tahara: `
                 <div class="grid-3">
                     <div class="sub-card">
-                        <strong>۱. فرائض و سنن وضو (مذهب حنفی)</strong>
-                        <p style="font-size:0.86rem;"><strong>فرائض وضو ۴ چیز است:</strong> ۱) شستن تمام صورت، ۲) شستن هر دو دست همراه با آرنج‌ها، ۳) مسح یک‌چهارم سر، ۴) شستن هر دو پا همراه با قوزک‌ها.<br><strong>سنن وضو:</strong> نیت، بسم‌الله، شستن دست‌ها تا مچ ۳ بار، مسواک، مضمضه و استنشاق ۳ بار و مسح تمام سر و گوش‌ها.</p>
+                        <strong>وضو</strong>
+                        <p style="font-size:0.86rem;">فرائض وضو در مذهب حنفی: شستن صورت، شستن دست‌ها تا آرنج، مسح یک‌چهارم سر و شستن پاها تا کعبین.</p>
                     </div>
                     <div class="sub-card">
-                        <strong>۲. فرائض غسل (مذهب حنفی)</strong>
-                        <p style="font-size:0.86rem;"><strong>فرائض غسل ۳ چیز است:</strong> ۱) مضمضه (رساندن آب به تمام داخل دهان)، ۲) استنشاق (رساندن آب به داخل بینی)، ۳) شستن تمام ظاهر بدن به طوری که جایی خشک نماند.</p>
+                        <strong>غسل</strong>
+                        <p style="font-size:0.86rem;">فرائض غسل: مضمضه (شستن دهان)، استنشاق (شستن بینی) و رساندن آب به تمام ظاهر بدن.</p>
                     </div>
                     <div class="sub-card">
-                        <strong>۳. طریقه تیمم (۲ ضربه)</strong>
-                        <p style="font-size:0.86rem;">هنگام نبودن آب یا ضرر داشتن آب: نیت تیمم کرده، دو دست را بر خاک پاک می‌زنیم و بر تمام صورت می‌کشیم (ضربه اول)؛ بار دوم دست‌ها را بر خاک زده و دست راست و چپ را تا آرنج مسح می‌کنیم (ضربه دوم).</p>
+                        <strong>تیمم</strong>
+                        <p style="font-size:0.86rem;">هنگام نبود آب یا عذر شرعی: با دو ضربه بر خاک پاک، ضربه اول صورت و ضربه دوم دست‌ها تا آرنج مسح می‌شود.</p>
                     </div>
                 </div>
             `,
             taraweeh: `
                 <div class="sub-card">
-                    <strong>🌙 طریقه خواندن نماز تراویح (۲۰ رکعت سنت مؤکده)</strong>
-                    <p style="font-size:0.88rem;">وقت نماز تراویح پس از فرض و سنت عشاء آغاز شده و تا پیش از صبح صادق ادامه دارد. نماز تراویح <strong>۲۰ رکعت</strong> است که به صورت ۱۰ سلام دو رکعتی با جماعت یا به تنهایی خوانده می‌شود و پس از آن نماز وتر واجب با جماعت ادا می‌گردد. پس از هر ۴ رکعت نشستن کوتاه و خواندن تسبیح تراویح مستحب است:</p>
-                    <div class="arabic-box font-arabic">سُبْحَانَ ذِي الْمُلْكِ وَالْمَلَكُوتِ، سُبْحَانَ ذِي الْعِزَّةِ وَالْعَظَمَةِ وَالْهَيْبَةِ وَالْقُدْرَةِ وَالْكِبْرِيَاءِ وَالْجَبَرُوتِ، سُبْحَانَ الْمَلِكِ الْحَيِّ الَّذِي لَا يَنَامُ وَلَا يَمُوتُ، سُبُّوحٌ قُدُّوسٌ رَبُّنَا وَرَبُّ الْمَلَائِكَةِ وَالرُّوحِ</div>
+                    <strong>نماز تراویح</strong>
+                    <p style="font-size:0.86rem;">در ماه رمضان پس از نماز عشاء به صورت ۲۰ رکعت (۱۰ سلام دو رکعتی) خوانده می‌شود و پس از آن نماز وتر ادا می‌گردد.</p>
                 </div>
             `,
             jummah: `
                 <div class="sub-card">
-                    <strong>🕌 احکام و طریقه خواندن نماز جمعه</strong>
-                    <p style="font-size:0.88rem;">نماز جمعه بر مردان بالغ، عاقل، آزاد، مقیم و سالم فرض عین است. پیش از خطبه <strong>۴ رکعت سنت مؤکده</strong> خوانده می‌شود؛ سپس امام دو خطبه می‌خواند که گوش دادن ساکت به آن واجب است؛ آنگاه <strong>۲ رکعت نماز فرض جمعه</strong> با جماعت پشت سر امام خوانده می‌شود و پس از آن <strong>۴ رکعت سنت مؤکده</strong> و ۲ رکعت سنت دیگر ادا می‌گردد.</p>
+                    <strong>نماز جمعه</strong>
+                    <p style="font-size:0.86rem;">روز جمعه شامل ۴ رکعت سنت پیش از خطبه، دو خطبه امام و ۲ رکعت نماز فرض جمعه با جماعت و سنت‌های پس از آن است.</p>
                 </div>
             `,
             eid: `
                 <div class="sub-card">
-                    <strong>✨ طریقه خواندن نماز عید فطر و عید قربان (۲ رکعت واجب با ۶ تکبیر زاید)</strong>
-                    <p style="font-size:0.88rem;">
-                        ۱. نیت: «نیت کردم بخوانم دو رکعت نماز واجب عید فطر (یا عید قربان) با شش تکبیر زاید، اقتدا کردم به این امام، الله اکبر».<br>
-                        ۲. <strong>رکعت اول:</strong> پس از تکبیر تحریمه و خواندن ثنا، پیش از قرائت سوره فاتحه، امام و مقتدیان <strong>۳ بار «اللّٰهُ أَكْبَرُ»</strong> می‌گویند (در دو تکبیر اول دست‌ها تا گوش بلند شده و رها می‌شوند و در تکبیر سوم دست‌ها بسته می‌شوند).<br>
-                        ۳. <strong>رکعت دوم:</strong> پس از خواندن سوره فاتحه و سوره، پیش از رفتن به رکوع <strong>۳ بار «اللّٰهُ أَكْبَرُ»</strong> گفته و دست‌ها را رها می‌کنند و با تکبیر چهارم به رکوع می‌روند.
-                    </p>
+                    <strong>نماز عیدین (فطر و قربان)</strong>
+                    <p style="font-size:0.86rem;">دو رکعت نماز واجب با جماعت همراه با ۶ تکبیر زاید (۳ تکبیر پیش از قرائت در رکعت اول و ۳ تکبیر پیش از رکوع در رکعت دوم).</p>
                 </div>
             `,
             janazah: `
                 <div class="sub-card">
-                    <strong>🤲 طریقه خواندن نماز جنازه (فرض کفایه با ۴ تکبیر بدون رکوع و سجود)</strong>
-                    <p style="font-size:0.88rem;">
-                        <strong>• تکبیر اول:</strong> پس از گفتن «اللّٰهُ أَكْبَرُ» و بستن دست‌ها، دعای <strong>ثنا</strong> خوانده می‌شود.<br>
-                        <strong>• تکبیر دوم:</strong> بدون بلند کردن دست «اللّٰهُ أَكْبَرُ» گفته و <strong>درود ابراهیمی</strong> خوانده می‌شود.<br>
-                        <strong>• تکبیر سوم:</strong> «اللّٰهُ أَكْبَرُ» گفته و <strong>دعای میت</strong> خوانده می‌شود.<br>
-                        <strong>• تکبیر چهارم:</strong> «اللّٰهُ أَكْبَرُ» گفته و به سمت راست و چپ سلام داده می‌شود.
-                    </p>
-                    <div class="arabic-box font-arabic">اللّٰهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَائِبِنَا وَصَغِيرِنَا وَكَبِيرِنَا وَذَكَرِنَا وَأُنْثَانَا</div>
+                    <strong>نماز جنازه</strong>
+                    <p style="font-size:0.86rem;">نماز ایستاده بدون رکوع و سجود با ۴ تکبیر: پس از تکبیر اول ثنا، پس از دوم درود، پس از سوم دعای میت و پس از چهارم سلام داده می‌شود.</p>
                 </div>
             `,
             tahajjud: `
                 <div class="sub-card">
-                    <strong>🌌 نماز تهجد و نمازهای نفل مسنون</strong>
-                    <p style="font-size:0.88rem;">
-                        <strong>• نماز تهجد (نماز شب):</strong> برترین نماز نفل پس از نمازهای فرض است؛ وقت آن پس از خوابیدن در شب و بیدار شدن در ثلث آخر شب (پیش از اذان صبح) می‌باشد و از ۲ تا ۸ یا ۱۲ رکعت به صورت دو رکعتی خوانده می‌شود.<br>
-                        <strong>• نماز اشراق:</strong> ۱۵ تا ۲۰ دقیقه پس از طلوع کامل آفتاب (۲ تا ۴ رکعت).<br>
-                        <strong>• نماز چاشت (ضحی):</strong> از بالا آمدن آفتاب تا پیش از زوال (۲ تا ۸ رکعت).<br>
-                        <strong>• نماز اوابین:</strong> ۶ رکعت نفل پس از نماز مغرب و سنت آن.
-                    </p>
+                    <strong>نماز تهجد و نوافل</strong>
+                    <p style="font-size:0.86rem;">تهجد در بخش پایانی شب پیش از صبح صادق خوانده می‌شود و نوافل دیگر شامل اشراق، چاشت (ضحی) و اوابین است.</p>
                 </div>
             `
         };
@@ -1615,14 +1704,17 @@
         }
 
         /* =========================================================
-           ۷. رندر ۳۰ پاره قرآن کریم + مودال تلاوت و ترجمه فارسی
+           ۹. ۳۰ پاره قرآن کریم با قاری برکت الله سلیم و ترجمه فارسی
         ========================================================= */
         let completedJuzList = JSON.parse(localStorage.getItem('completedJuz_asad') || '[]');
         let activeModalJuz = 1;
 
         function renderJuzGrid() {
             const grid = document.getElementById('juz-grid-container');
-            document.getElementById('quran-progress-text').textContent = `پیشرفت ختم قرآن: ${completedJuzList.length} از ۳۰ پاره`;
+            const qariKey = document.getElementById('global-qari-select').value;
+            const qariName = (qariProfiles[qariKey] || qariProfiles.barkatullah).label;
+            document.getElementById('quran-progress-text').textContent = `ختم: ${completedJuzList.length} از ۳۰ پاره`;
+
             grid.innerHTML = juzNames.map((name, i) => {
                 const juzNum = i + 1;
                 const isDone = completedJuzList.includes(juzNum);
@@ -1630,9 +1722,10 @@
                     <div class="juz-card ${isDone ? 'completed' : ''}">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                             <span style="font-size:0.75rem; font-weight:900; color:var(--gold-main);">جزء ${juzNum}</span>
-                            <span>${isDone ? '✅ ختم شده' : '📖'}</span>
+                            <span>${isDone ? '✅' : '📖'}</span>
                         </div>
-                        <div style="font-size:0.82rem; font-weight:800; margin-bottom:10px;">${name}</div>
+                        <div style="font-size:0.82rem; font-weight:800; margin-bottom:6px;">${name}</div>
+                        <div style="font-size:0.72rem; color:var(--emerald-mid); font-weight:800; margin-bottom:10px;">🎙️ ${qariName}</div>
                         <button type="button" class="btn-gold" style="width:100%; padding:7px 10px; font-size:0.76rem;" data-open-juz="${juzNum}">
                             تلاوت و ترجمه فارسی
                         </button>
@@ -1641,23 +1734,36 @@
             }).join('');
         }
 
+        function setModalAudioForJuz(juzNum, qariKey) {
+            const prof = qariProfiles[qariKey] || qariProfiles.barkatullah;
+            const audio = document.getElementById('juz-audio-player');
+            const banner = document.getElementById('modal-qari-banner');
+            banner.textContent = `قاری انتخاب‌شده: ${prof.label} — تلاوت جزء ${juzNum} همراه با متن عربی و ترجمه فارسی`;
+
+            audio.onerror = function() {
+                const fb = prof.fallbackUrl(juzNum);
+                if (audio.src !== fb) {
+                    audio.src = fb;
+                }
+            };
+            audio.src = prof.getAudioUrl(juzNum);
+        }
+
         function openJuzModal(juzNum) {
             activeModalJuz = juzNum;
+            const globalQari = document.getElementById('global-qari-select').value;
+            const modalQariSel = document.getElementById('modal-qari-select');
+            modalQariSel.value = globalQari;
+
             const modal = document.getElementById('quran-modal');
-            const title = document.getElementById('modal-juz-title');
-            const body = document.getElementById('modal-juz-body');
-            const audio = document.getElementById('juz-audio-player');
-            const completeBtn = document.getElementById('modal-toggle-complete');
-
-            title.textContent = juzNames[juzNum - 1];
+            document.getElementById('modal-juz-title').textContent = juzNames[juzNum - 1];
             const isDone = completedJuzList.includes(juzNum);
-            completeBtn.textContent = isDone ? '✓ خوانده شده (لغو علامت)' : '✓ علامت‌گذاری به عنوان خوانده‌شده';
+            document.getElementById('modal-toggle-complete').textContent = isDone ? '✓ ختم شده (لغو)' : '✓ ختم شد';
 
-            // پخش صوتی تلاوت کامل پاره از سرور تلاوت قرآن
-            const padded = String(juzNum).padStart(3, '0');
-            audio.src = `https://server8.mp3quran.net/afs/${padded}.mp3`;
+            setModalAudioForJuz(juzNum, modalQariSel.value);
 
-            body.innerHTML = `<p style="text-align:center; padding:24px;">⏳ در حال دریافت متن عربی و ترجمه فارسی ${juzNames[juzNum - 1]}...</p>`;
+            const body = document.getElementById('modal-juz-body');
+            body.innerHTML = `<p style="text-align:center; padding:24px;">⏳ در حال بارگذاری متن عربی و ترجمه فارسی ${juzNames[juzNum - 1]}...</p>`;
             modal.classList.add('open');
 
             Promise.all([
@@ -1668,16 +1774,18 @@
                 if (arRes.code === 200 && faRes.code === 200) {
                     const arAyahs = arRes.data.ayahs;
                     const faAyahs = faRes.data.ayahs;
+                    currentModalTranslationsText = faAyahs.map(x => x.text).join(' ');
+
                     body.innerHTML = arAyahs.map((a, idx) => `
                         <div class="ayah-block">
                             <div style="font-size:0.74rem; color:var(--gold-main); font-weight:800; margin-bottom:6px;">
                                 سوره ${a.surah.name} — آیه ${a.numberInSurah}
                             </div>
-                            <div class="font-arabic" style="font-size:1.45rem; line-height:2.1; margin-bottom:8px;">
+                            <div class="font-arabic" style="font-size:1.42rem; line-height:2.05;">
                                 ${a.text} ﴿${a.numberInSurah}﴾
                             </div>
-                            <div style="font-size:0.86rem; color:var(--text-muted);">
-                                ${faAyahs[idx] ? faAyahs[idx].text : ''}
+                            <div class="ayah-translation">
+                                <strong>ترجمه فارسی:</strong> ${faAyahs[idx] ? faAyahs[idx].text : ''}
                             </div>
                         </div>
                     `).join('');
@@ -1686,47 +1794,48 @@
                 }
             })
             .catch(() => {
+                currentModalTranslationsText = '';
                 body.innerHTML = `
                     <div class="ayah-block">
                         <strong>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</strong>
-                        <p style="margin-top:8px;">برای دریافت متن کامل آیات ${juzNames[juzNum - 1]} اتصال اینترنت خود را بررسی نمایید. پخش‌کننده صوتی بالای پنجره آماده پخش تلاوت می‌باشد.</p>
+                        <p style="margin-top:8px;">برای دریافت متن کامل آیات و ترجمه فارسی این پاره، اتصال اینترنت خود را بررسی کنید. پخش‌کننده صوتی بالای پنجره آماده پخش تلاوت می‌باشد.</p>
                     </div>
                 `;
             });
         }
 
         /* =========================================================
-           ۸. رندر ادعیه، مقالات، سوالات شرعی و تسبیح‌شمار
+           ۱۰. معلومات عمومی اسلامی با پخش صدا، ادعیه و تسبیح‌شمار
         ========================================================= */
-        function renderDuasAndArticles() {
+        function renderGeneralTopicsAndDuas() {
+            document.getElementById('general-topics-container').innerHTML = generalIslamicTopics.map((item, idx) => `
+                <div class="sub-card">
+                    <div>
+                        <span style="display:inline-block; background:var(--gold-soft); color:var(--gold-main); padding:2px 10px; border-radius:999px; font-size:0.72rem; font-weight:800; margin-bottom:6px;">${item.category}</span>
+                        <h4 style="font-size:0.98rem; font-weight:900; margin-bottom:6px;">${item.title}</h4>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">${item.text}</p>
+                    </div>
+                    <div class="card-actions-bar">
+                        <button type="button" class="btn-voice" data-speak-topic="${idx}">🔊 پخش صدای معلومات</button>
+                        <button type="button" class="btn-copy" data-copy-topic="${idx}">📋 کپی متن</button>
+                    </div>
+                </div>
+            `).join('');
+
             document.getElementById('duas-container').innerHTML = usefulDuas.map((d, idx) => `
                 <div class="sub-card">
                     <div>
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
                             <strong style="color:var(--emerald-mid); font-size:0.92rem;">${d.title}</strong>
-                            <button type="button" class="btn-copy" data-copy-dua="${idx}">📋 کپی دعا</button>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" class="btn-voice" data-speak-dua="${idx}">🔊 پخش معنی</button>
+                                <button type="button" class="btn-copy" data-copy-dua="${idx}">📋 کپی</button>
+                            </div>
                         </div>
                         <div class="arabic-box font-arabic">${d.arabic}</div>
                     </div>
                     <p style="font-size:0.85rem;"><strong>ترجمه:</strong> ${d.persian}</p>
                 </div>
-            `).join('');
-
-            document.getElementById('articles-container').innerHTML = articlesDB.map(a => `
-                <div class="sub-card">
-                    <div>
-                        <span style="display:inline-block; background:var(--gold-soft); color:var(--gold-main); padding:2px 10px; border-radius:999px; font-size:0.72rem; font-weight:800; margin-bottom:6px;">${a.cat}</span>
-                        <h4 style="font-size:0.98rem; font-weight:900; margin-bottom:6px;">${a.title}</h4>
-                        <p style="font-size:0.84rem; color:var(--text-muted);">${a.text}</p>
-                    </div>
-                </div>
-            `).join('');
-
-            document.getElementById('faq-container').innerHTML = faqsDB.map(f => `
-                <details class="faq-item">
-                    <summary><span>${f.q}</span><span>+</span></summary>
-                    <p>${f.a}</p>
-                </details>
             `).join('');
         }
 
@@ -1750,12 +1859,13 @@
         }
 
         /* =========================================================
-           ۹. مدیریت مرکزی تمام کلیک‌ها (Event Delegation) برای اطمینان ۱۰۰٪
+           ۱۱. مدیریت مرکزی کلیک‌ها و رویدادها
         ========================================================= */
         document.addEventListener('click', function(e) {
-            // ۱. تغییر تب‌های اصلی سایت
+            // تغییر تب‌های اصلی
             const tabBtn = e.target.closest('[data-tab]');
             if (tabBtn) {
+                stopSpeech();
                 const targetId = tabBtn.getAttribute('data-tab');
                 document.querySelectorAll('.nav-tab-btn').forEach(b => {
                     b.classList.toggle('active', b.getAttribute('data-tab') === targetId);
@@ -1767,7 +1877,7 @@
                 return;
             }
 
-            // ۲. فیلتر منطقه شهرها (همه / افغانستان / آلمان)
+            // فیلتر منطقه شهرها
             const regBtn = e.target.closest('[data-region]');
             if (regBtn) {
                 currentRegionFilter = regBtn.getAttribute('data-region');
@@ -1778,7 +1888,7 @@
                 return;
             }
 
-            // ۳. تب‌های داخلی آموزش نماز
+            // تب‌های داخلی نماز
             const salahSubBtn = e.target.closest('[data-salah-sub]');
             if (salahSubBtn) {
                 document.querySelectorAll('[data-salah-sub]').forEach(b => b.classList.remove('active'));
@@ -1787,18 +1897,45 @@
                 return;
             }
 
-            // ۴. باز کردن پاره قرآن کریم
+            // باز کردن مودال پاره قرآن
             const juzBtn = e.target.closest('[data-open-juz]');
             if (juzBtn) {
                 openJuzModal(parseInt(juzBtn.getAttribute('data-open-juz'), 10));
                 return;
             }
 
-            // ۵. کپی کلمات طیبه و ادعیه
+            // پخش صدای معلومات عمومی اسلامی
+            const speakTopicBtn = e.target.closest('[data-speak-topic]');
+            if (speakTopicBtn) {
+                const topic = generalIslamicTopics[parseInt(speakTopicBtn.getAttribute('data-speak-topic'), 10)];
+                if (topic) {
+                    speakText(`${topic.title}. ${topic.text}`, speakTopicBtn);
+                }
+                return;
+            }
+
+            // پخش صدای ترجمه دعا
+            const speakDuaBtn = e.target.closest('[data-speak-dua]');
+            if (speakDuaBtn) {
+                const dua = usefulDuas[parseInt(speakDuaBtn.getAttribute('data-speak-dua'), 10)];
+                if (dua) {
+                    speakText(`${dua.title}. ترجمه: ${dua.persian}`, speakDuaBtn);
+                }
+                return;
+            }
+
+            // کپی متن‌ها
             const copyKalimaBtn = e.target.closest('[data-copy-kalima]');
             if (copyKalimaBtn) {
                 const k = sixKalimas[parseInt(copyKalimaBtn.getAttribute('data-copy-kalima'), 10)];
                 copyHelper(`${k.title}\n${k.arabic}\nترجمه: ${k.persian}`, copyKalimaBtn);
+                return;
+            }
+
+            const copyTopicBtn = e.target.closest('[data-copy-topic]');
+            if (copyTopicBtn) {
+                const t = generalIslamicTopics[parseInt(copyTopicBtn.getAttribute('data-copy-topic'), 10)];
+                copyHelper(`${t.title}\n${t.text}`, copyTopicBtn);
                 return;
             }
 
@@ -1809,11 +1946,14 @@
                 return;
             }
 
-            // ۶. اکشن‌های عمومی (تم، چاپ، تسبیح، مودال)
+            // اکشن‌های عمومی
             const actionBtn = e.target.closest('[data-action]');
             if (actionBtn) {
                 const act = actionBtn.getAttribute('data-action');
-                if (act === 'toggle-theme') {
+                if (act === 'stop-voice') {
+                    stopSpeech();
+                    document.getElementById('juz-audio-player').pause();
+                } else if (act === 'toggle-theme') {
                     const isDark = document.documentElement.classList.toggle('dark');
                     actionBtn.textContent = isDark ? '☀️ حالت روز' : '🌙 حالت شب';
                 } else if (act === 'print-table') {
@@ -1827,8 +1967,13 @@
                     localStorage.setItem('tasbih_asad', '0');
                     refreshTasbih();
                 } else if (act === 'close-modal') {
+                    stopSpeech();
                     document.getElementById('quran-modal').classList.remove('open');
                     document.getElementById('juz-audio-player').pause();
+                } else if (act === 'play-juz-translation') {
+                    if (currentModalTranslationsText) {
+                        speakText(`ترجمه فارسی ${juzNames[activeModalJuz - 1]}: ${currentModalTranslationsText}`, actionBtn);
+                    }
                 } else if (act === 'toggle-juz-complete') {
                     const idx = completedJuzList.indexOf(activeModalJuz);
                     if (idx === -1) completedJuzList.push(activeModalJuz);
@@ -1836,12 +1981,11 @@
                     localStorage.setItem('completedJuz_asad', JSON.stringify(completedJuzList));
                     renderJuzGrid();
                     const isDone = completedJuzList.includes(activeModalJuz);
-                    actionBtn.textContent = isDone ? '✓ خوانده شده (لغو علامت)' : '✓ علامت‌گذاری به عنوان خوانده‌شده';
+                    actionBtn.textContent = isDone ? '✓ ختم شده (لغو)' : '✓ ختم شد';
                 }
             }
         });
 
-        // رویدادهای تغییر و جستجو
         document.getElementById('city-search-input').addEventListener('input', () => {
             renderCityOptions();
             applyCityPrayerTimes(currentCity);
@@ -1857,10 +2001,20 @@
             if (found) renderRamadanTable(found);
         });
 
+        document.getElementById('ramadan-day-filter').addEventListener('input', () => {
+            renderRamadanTable(currentScheduleCity);
+        });
+
+        document.getElementById('global-qari-select').addEventListener('change', renderJuzGrid);
+
+        document.getElementById('modal-qari-select').addEventListener('change', (e) => {
+            setModalAudioForJuz(activeModalJuz, e.target.value);
+        });
+
         document.getElementById('tasbih-goal').addEventListener('change', refreshTasbih);
 
         /* =========================================================
-           ۱۰. راه‌اندازی اولیه تمام بخش‌ها هنگام بارگذاری صفحه
+           ۱۲. راه‌اندازی اولیه
         ========================================================= */
         renderCityOptions();
         applyCityPrayerTimes(citiesDB[0]);
@@ -1868,7 +2022,7 @@
         renderKalimas();
         renderSalahSub('steps');
         renderJuzGrid();
-        renderDuasAndArticles();
+        renderGeneralTopicsAndDuas();
         refreshTasbih();
         updateClocks();
         setInterval(updateClocks, 1000);
