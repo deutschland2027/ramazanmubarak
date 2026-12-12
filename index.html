@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b4f3a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="موضوعات عمومی و ماه رمضان">
+    <meta name="application-name" content="موضوعات عمومی و ماه رمضان">
+    <meta name="description" content="موضوعات عمومی اسلامی، اوقات شرعی حنفی و جدول ۳۰ روزه ماه رمضان | طراحی KING ASAD">
     <title>موضوعات عمومی و ماه رمضان | KING ASAD</title>
+    <link id="dynamic-apple-touch-icon" rel="apple-touch-icon">
+    <link id="dynamic-favicon" rel="icon" type="image/png">
+    <link id="dynamic-manifest" rel="manifest">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -514,7 +524,7 @@
         }
 
         @media print {
-            .no-print, .site-header, .quran-modal, #toast-banner {
+            .no-print, .site-header, .quran-modal, #toast-banner, #mobile-install-banner, #install-guide-modal {
                 display: none !important;
             }
             body {
@@ -531,6 +541,23 @@
 <body>
     <!-- پیام اطلاع‌رسانی غیرمسدودکننده -->
     <div id="toast-banner" class="no-print fixed bottom-5 left-5 z-50 hidden max-w-sm rounded-2xl border border-amber-400 bg-emerald-950 px-4 py-3 text-xs font-bold text-amber-100 shadow-2xl"></div>
+
+    <!-- بنر شناور نصب اپلیکیشن در گوشی -->
+    <div id="mobile-install-banner" class="no-print fixed bottom-3 inset-x-3 z-50 mx-auto max-w-xl rounded-2xl border-2 border-amber-400 bg-gradient-to-l from-[#06392d] to-[#0b5a47] p-3.5 text-[#fffdf7] shadow-2xl">
+        <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-300/60 bg-amber-400/20 text-xl text-amber-300">📲</div>
+                <div>
+                    <div class="text-xs font-black text-amber-300 sm:text-sm">نصب اپلیکیشن در گوشی (Android و iPhone)</div>
+                    <div class="text-[11px] text-emerald-100">دسترسی سریع و تمام‌صفحه به اوقات شرعی و قرآن کریم • KING ASAD</div>
+                </div>
+            </div>
+            <div class="flex shrink-0 items-center gap-1.5">
+                <button type="button" id="banner-install-btn" class="btn-gold px-3 py-2 text-xs">نصب در گوشی</button>
+                <button type="button" id="dismiss-install-banner-btn" class="rounded-xl bg-white/10 px-2.5 py-2 text-xs font-bold text-white hover:bg-white/20" aria-label="بستن بنر نصب">✕</button>
+            </div>
+        </div>
+    </div>
 
     <!-- هدر سایت با نام سازنده KING ASAD -->
     <header class="site-header">
@@ -555,9 +582,9 @@
                 <a href="#surahs-114-section" class="nav-pill">۱۱۴ سوره</a>
                 <a href="#knowledge-section" class="nav-pill">معلومات و دعا</a>
                 <a href="#tasbih-section" class="nav-pill">تسبیح‌شمار</a>
-            </nav>
-
-            <div class="no-print flex items-center gap-2">
+            <div class="no-print flex flex-wrap items-center gap-2">
+                <button type="button" id="header-install-btn" class="btn-gold text-xs" aria-label="نصب برنامه در گوشی">📲 نصب برنامه در گوشی</button>
+                <span id="installed-status-badge" class="hidden rounded-xl border border-emerald-300/50 bg-emerald-500/20 px-2.5 py-1.5 text-[11px] font-extrabold text-emerald-100">نصب‌شده روی گوشی ✓</span>
                 <button type="button" id="theme-toggle-btn" class="btn-voice" aria-label="تغییر حالت روشن یا تاریک">🌙 حالت شب</button>
                 <button type="button" id="stop-speech-btn" class="btn-voice" aria-label="توقف پخش صوتی گوینده">⏹ توقف صدا</button>
             </div>
@@ -588,8 +615,9 @@
                         مجموعه یکپارچه و کاربردی برای اهل سنت و جماعت (مذهب حنفی) شامل ساعت آنلاین افغانستان و آلمان، شمارش معکوس ختم سحری و افطاری، جدول ۹ ستونه ۳۰ روزه رمضان، شش کلمه طیبه، آموزش طهارت و نمازها، ۳۰ پاره قرآن کریم با صدای قاری برکت الله سلیم و ترجمه فارسی، فهرست ۱۱۴ سوره، معلومات صوتی، ادعیه و تسبیح‌شمار دیجیتال.
                     </p>
                     <div class="no-print flex flex-wrap gap-2.5 pt-1">
-                        <a href="#ramadan-30-section" class="btn-gold text-xs sm:text-sm">📅 مشاهده جدول ۳۰ روزه رمضان</a>
-                        <a href="#quran-juz-section" class="btn-emerald text-xs sm:text-sm">📖 تلاوت ۳۰ پاره قرآن کریم</a>
+                        <button type="button" id="hero-install-btn" class="btn-gold text-xs sm:text-sm">📲 نصب برنامه در گوشی</button>
+                        <a href="#ramadan-30-section" class="btn-emerald text-xs sm:text-sm">📅 مشاهده جدول ۳۰ روزه رمضان</a>
+                        <a href="#quran-juz-section" class="btn-voice text-xs sm:text-sm">📖 تلاوت ۳۰ پاره قرآن کریم</a>
                         <a href="#fiqh-section" class="btn-voice text-xs sm:text-sm">🕌 آموزش نماز و طهارت</a>
                     </div>
                 </div>
@@ -910,14 +938,86 @@
             <div>
                 <div class="text-sm font-black text-amber-300">موضوعات عمومی و ماه رمضان — طراحی و توسعه: KING ASAD</div>
                 <div class="mt-1 text-xs text-emerald-100/85">
-                    تنظیم‌شده مطابق فقه اهل سنت و جماعت (مذهب حنفی) • قابل استفاده برای عموم کاربران
+                    تنظیم‌شده مطابق فقه اهل سنت و جماعت (مذهب حنفی) • قابل نصب در گوشی‌های هوشمند
                 </div>
             </div>
-            <div class="text-xs font-bold text-emerald-200">
-                © تمامی حقوق طراحی این مجموعه متعلق به KING ASAD است.
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-emerald-200">
+                <button type="button" id="footer-install-btn" class="btn-gold text-xs no-print">📲 راهنمای نصب در گوشی</button>
+                <span>© تمامی حقوق طراحی این مجموعه متعلق به KING ASAD است.</span>
             </div>
         </div>
     </footer>
+
+    <!-- مودال راهنمای نصب در گوشی (Android و iPhone / iOS) -->
+    <div id="install-guide-modal" class="quran-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+        <div class="quran-modal-dialog" style="max-width: 640px;">
+            <div class="modal-header">
+                <div>
+                    <h3 id="install-modal-title" class="text-sm font-black sm:text-base">📲 نصب برنامه در گوشی (Android و iPhone)</h3>
+                    <div class="text-[11px] text-amber-200">نسخه تمام‌صفحه (PWA) • طراحی‌شده توسط KING ASAD</div>
+                </div>
+                <button type="button" id="close-install-modal-btn" class="btn-voice">✕ بستن</button>
+            </div>
+            <div class="modal-body space-y-4">
+                <div id="install-device-status" class="rounded-2xl border border-amber-400/50 bg-[var(--gold-soft)] p-3.5 text-xs font-extrabold">
+                    با افزودن این وب‌سایت به صفحه اصلی گوشی، آیکون برنامه روی گوشی شما قرار می‌گیرد و بدون نوار مرورگر به‌صورت تمام‌صفحه باز می‌شود.
+                </div>
+
+                <!-- دکمه نصب مستقیم برای مرورگرهای اندروید / کروم / اج -->
+                <div id="native-install-box" class="hidden rounded-2xl border-2 border-emerald-600 bg-emerald-950/10 p-4 text-center">
+                    <div class="mb-2 text-xs font-black text-emerald-800 dark:text-amber-300">مرورگر شما از نصب مستقیم تک‌کلیکی پشتیبانی می‌کند:</div>
+                    <button type="button" id="trigger-native-install-btn" class="btn-gold w-full py-3 text-sm">📲 نصب فوری برنامه روی گوشی</button>
+                </div>
+
+                <!-- راهنمای آیفون و آیپد (iOS Safari) -->
+                <div id="ios-install-box" class="rounded-2xl border border-[var(--border-color)] bg-[var(--ivory-elevated)] p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-black text-emerald-800 dark:text-amber-300">🍎 راهنمای نصب در آیفون و آیپد (iOS Safari)</span>
+                        <span class="rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--gold-main)]">۳ قدم ساده</span>
+                    </div>
+                    <ol class="space-y-2 text-xs sm:text-sm font-semibold">
+                        <li class="rounded-xl bg-[var(--ivory-surface)] p-2.5 border border-[var(--border-color)]">
+                            <strong>۱.</strong> اگر لینک را داخل تلگرام، واتساپ یا اینستاگرام باز کرده‌اید، ابتدا لینک را کپی کرده و در مرورگر <strong>Safari</strong> باز کنید.
+                        </li>
+                        <li class="rounded-xl bg-[var(--ivory-surface)] p-2.5 border border-[var(--border-color)]">
+                            <strong>۲.</strong> دکمه <strong>Share (اشتراک‌گذاری ⬆️)</strong> در نوار پایین مرورگر Safari را بزنید.
+                        </li>
+                        <li class="rounded-xl bg-[var(--ivory-surface)] p-2.5 border border-[var(--border-color)]">
+                            <strong>۳.</strong> گزینه <strong>Add to Home Screen (افزودن به صفحه اصلی)</strong> را انتخاب کرده و در بالا دکمه <strong>Add</strong> را بزنید.
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- راهنمای اندروید (Chrome / Samsung Internet) -->
+                <div id="android-install-box" class="rounded-2xl border border-[var(--border-color)] bg-[var(--ivory-elevated)] p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-black text-emerald-800 dark:text-amber-300">🤖 راهنمای نصب در گوشی‌های اندروید (Chrome)</span>
+                        <span class="rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--gold-main)]">Android</span>
+                    </div>
+                    <ol class="space-y-2 text-xs sm:text-sm font-semibold">
+                        <li class="rounded-xl bg-[var(--ivory-surface)] p-2.5 border border-[var(--border-color)]">
+                            <strong>۱.</strong> لینک سایت را در مرورگر <strong>Google Chrome</strong> باز کنید.
+                        </li>
+                        <li class="rounded-xl bg-[var(--ivory-surface)] p-2.5 border border-[var(--border-color)]">
+                            <strong>۲.</strong> دکمه <strong>نصب برنامه در گوشی</strong> در بالای صفحه یا منوی <strong>سه‌نقطه (⋮)</strong> در گوشه بالا را بزنید.
+                        </li>
+                        <li class="rounded-xl bg-[var(--ivory-surface)] p-2.5 border border-[var(--border-color)]">
+                            <strong>۳.</strong> گزینه <strong>Install app</strong> یا <strong>Add to Home screen</strong> را انتخاب و تایید کنید.
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- بخش کپی سریع لینک برای باز کردن در Safari یا Chrome -->
+                <div class="rounded-2xl border border-[var(--border-color)] bg-[var(--ivory-surface)] p-3.5">
+                    <div class="mb-2 text-xs font-extrabold">کپی لینک مستقیم سایت (برای باز کردن در Safari یا Chrome):</div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="site-share-url-input" readonly class="input-control flex-1 text-left text-xs" dir="ltr">
+                        <button type="button" id="copy-site-link-btn" class="btn-emerald text-xs">📋 کپی لینک سایت</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- مودال تلاوت ۳۰ پاره قرآن کریم -->
     <div id="quran-modal" class="quran-modal" role="dialog" aria-modal="true" aria-labelledby="modal-juz-title">
@@ -1361,6 +1461,261 @@
         let currentModalTranslationsText = '';
         let tasbihCount = 0;
         let activeJuzAyahQueue = [];
+        let deferredInstallPrompt = null;
+
+        /* =========================================================
+           ۴.۱ پیکربندی PWA (آیکون اختصاصی، Manifest پویا و Service Worker)
+        ========================================================= */
+        function generatePwaAppIconDataUrl(size) {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return '';
+
+                const r = size * 0.22;
+                ctx.beginPath();
+                ctx.moveTo(r, 0);
+                ctx.lineTo(size - r, 0);
+                ctx.quadraticCurveTo(size, 0, size, r);
+                ctx.lineTo(size, size - r);
+                ctx.quadraticCurveTo(size, size, size - r, size);
+                ctx.lineTo(r, size);
+                ctx.quadraticCurveTo(0, size, 0, size - r);
+                ctx.lineTo(0, r);
+                ctx.quadraticCurveTo(0, 0, r, 0);
+                ctx.closePath();
+
+                const grad = ctx.createLinearGradient(0, 0, size, size);
+                grad.addColorStop(0, '#06392d');
+                grad.addColorStop(1, '#0b5a47');
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                ctx.lineWidth = Math.max(4, size * 0.025);
+                ctx.strokeStyle = '#d9b13b';
+                ctx.stroke();
+
+                // هلال ماه طلایی
+                const cx = size * 0.48;
+                const cy = size * 0.44;
+                const moonR = size * 0.23;
+                ctx.fillStyle = '#e5c466';
+                ctx.beginPath();
+                ctx.arc(cx, cy, moonR, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#074234';
+                ctx.beginPath();
+                ctx.arc(cx + moonR * 0.36, cy - moonR * 0.14, moonR * 0.84, 0, Math.PI * 2);
+                ctx.fill();
+
+                // ستاره درخشان کنار هلال
+                ctx.fillStyle = '#fffdf7';
+                ctx.beginPath();
+                ctx.arc(cx + moonR * 0.56, cy - moonR * 0.2, size * 0.032, 0, Math.PI * 2);
+                ctx.fill();
+
+                // امضای KING ASAD در پایین آیکون
+                ctx.fillStyle = '#f0d378';
+                ctx.font = '800 ' + Math.round(size * 0.095) + 'px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('KING ASAD', size * 0.5, size * 0.82);
+
+                return canvas.toDataURL('image/png');
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function initPwaSupport() {
+            try {
+                const icon192 = generatePwaAppIconDataUrl(192);
+                const icon512 = generatePwaAppIconDataUrl(512);
+
+                if (icon512) {
+                    const appleIconEl = document.getElementById('dynamic-apple-touch-icon');
+                    const favIconEl = document.getElementById('dynamic-favicon');
+                    if (appleIconEl) appleIconEl.href = icon512;
+                    if (favIconEl) favIconEl.href = icon192 || icon512;
+                }
+
+                const startUrl = (window.location.href && window.location.href.indexOf('http') === 0)
+                    ? window.location.href.split('#')[0]
+                    : './';
+
+                const manifestObj = {
+                    name: 'موضوعات عمومی و ماه رمضان | KING ASAD',
+                    short_name: 'رمضان KING ASAD',
+                    description: 'اوقات شرعی حنفی، جدول ۳۰ روزه رمضان، قرآن کریم و ادعیه — طراحی KING ASAD',
+                    start_url: startUrl,
+                    display: 'standalone',
+                    orientation: 'portrait',
+                    dir: 'rtl',
+                    lang: 'fa',
+                    background_color: '#06392d',
+                    theme_color: '#0b4f3a',
+                    icons: [
+                        {
+                            src: icon192 || icon512,
+                            sizes: '192x192',
+                            type: 'image/png',
+                            purpose: 'any maskable'
+                        },
+                        {
+                            src: icon512 || icon192,
+                            sizes: '512x512',
+                            type: 'image/png',
+                            purpose: 'any maskable'
+                        }
+                    ],
+                    shortcuts: [
+                        {
+                            name: 'جدول ۳۰ روزه رمضان',
+                            short_name: 'جدول رمضان',
+                            url: startUrl + '#ramadan-30-section'
+                        },
+                        {
+                            name: '۳۰ پاره قرآن کریم',
+                            short_name: 'قرآن کریم',
+                            url: startUrl + '#quran-juz-section'
+                        }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('dynamic-manifest');
+                if (manifestLink) manifestLink.href = manifestUrl;
+
+                // ثبت Service Worker در محیط‌های HTTPS / localhost با محافظت کامل try/catch
+                const isSecureLocal = window.location.protocol === 'https:' ||
+                    window.location.hostname === 'localhost' ||
+                    window.location.hostname === '127.0.0.1';
+
+                if ('serviceWorker' in navigator && isSecureLocal) {
+                    const swCode = [
+                        "const CACHE_NAME = 'king-asad-ramadan-v1';",
+                        "self.addEventListener('install', function(e) { self.skipWaiting(); });",
+                        "self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });",
+                        "self.addEventListener('fetch', function(e) {",
+                        "  if (e.request.method !== 'GET') return;",
+                        "  e.respondWith(fetch(e.request).catch(function() { return caches.match(e.request); }));",
+                        "});"
+                    ].join('\n');
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(function () {});
+                }
+            } catch (e) {}
+        }
+
+        function isAppStandalone() {
+            try {
+                return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                    window.navigator.standalone === true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function isIosDevice() {
+            try {
+                const ua = window.navigator.userAgent || '';
+                return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function updateInstallUiState() {
+            try {
+                const standalone = isAppStandalone();
+                const banner = document.getElementById('mobile-install-banner');
+                const installedBadge = document.getElementById('installed-status-badge');
+                const headerBtn = document.getElementById('header-install-btn');
+                const nativeBox = document.getElementById('native-install-box');
+                const iosBox = document.getElementById('ios-install-box');
+                const androidBox = document.getElementById('android-install-box');
+                const statusBox = document.getElementById('install-device-status');
+                const urlInput = document.getElementById('site-share-url-input');
+
+                if (urlInput) {
+                    urlInput.value = window.location.href;
+                }
+
+                if (standalone) {
+                    if (banner) banner.classList.add('hidden');
+                    if (installedBadge) installedBadge.classList.remove('hidden');
+                    if (headerBtn) headerBtn.classList.add('hidden');
+                    if (statusBox) {
+                        statusBox.textContent = '✓ این برنامه هم‌اکنون روی گوشی شما نصب شده و در حالت تمام‌صفحه اجرا می‌شود.';
+                    }
+                    return;
+                }
+
+                if (nativeBox) {
+                    if (deferredInstallPrompt) {
+                        nativeBox.classList.remove('hidden');
+                    } else {
+                        nativeBox.classList.add('hidden');
+                    }
+                }
+
+                if (isIosDevice()) {
+                    if (iosBox) iosBox.style.borderColor = 'var(--gold-main)';
+                    if (statusBox) {
+                        statusBox.textContent = '🍎 دستگاه شما آیفون / آیپد شناسایی شد. طبق راهنمای Safari زیر برنامه را به صفحه اصلی اضافه کنید:';
+                    }
+                } else {
+                    if (androidBox) androidBox.style.borderColor = 'var(--gold-main)';
+                }
+            } catch (e) {}
+        }
+
+        function openInstallModalOrPrompt() {
+            try {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    deferredInstallPrompt.userChoice.then(function (choice) {
+                        if (choice && choice.outcome === 'accepted') {
+                            showToast('در حال نصب برنامه «موضوعات عمومی و ماه رمضان» روی گوشی شما...');
+                            const banner = document.getElementById('mobile-install-banner');
+                            if (banner) banner.classList.add('hidden');
+                        }
+                        deferredInstallPrompt = null;
+                        updateInstallUiState();
+                    }).catch(function () {
+                        const m = document.getElementById('install-guide-modal');
+                        if (m) m.classList.add('open');
+                    });
+                    return;
+                }
+                updateInstallUiState();
+                const modal = document.getElementById('install-guide-modal');
+                if (modal) modal.classList.add('open');
+            } catch (e) {}
+        }
+
+        function copySiteLinkToClipboard() {
+            try {
+                const input = document.getElementById('site-share-url-input');
+                if (!input) return;
+                input.value = window.location.href;
+                input.select();
+                input.setSelectionRange(0, 99999);
+                const ok = document.execCommand('copy');
+                if (ok) {
+                    showToast('لینک سایت کپی شد! اکنون می‌توانید در Safari یا Chrome باز کنید.');
+                } else {
+                    showToast('لینک را از کادر بالا انتخاب و کپی کنید.');
+                }
+            } catch (e) {
+                showToast('لینک را از کادر بالا انتخاب و کپی کنید.');
+            }
+        }
 
         function showToast(msg) {
             try {
@@ -2048,8 +2403,26 @@
         /* =========================================================
            ۸. راه‌اندازی ایمن و مدیریت رویدادها (بدون خطای زمان اجرا)
         ========================================================= */
+        window.addEventListener('beforeinstallprompt', function (e) {
+            try {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                updateInstallUiState();
+            } catch (err) {}
+        });
+
+        window.addEventListener('appinstalled', function () {
+            try {
+                deferredInstallPrompt = null;
+                updateInstallUiState();
+                showToast('✓ برنامه با موفقیت روی گوشی شما نصب شد!');
+            } catch (err) {}
+        });
+
         document.addEventListener('DOMContentLoaded', function () {
             try {
+                initPwaSupport();
+                updateInstallUiState();
                 populateCitySelector();
                 renderSixKalimas();
                 renderFiqhSection();
@@ -2060,6 +2433,37 @@
                 loadSurah114(1);
                 updateClocksAndCountdown();
                 setInterval(updateClocksAndCountdown, 1000);
+
+                ['header-install-btn', 'hero-install-btn', 'banner-install-btn', 'footer-install-btn'].forEach(function (btnId) {
+                    const btn = document.getElementById(btnId);
+                    if (btn) btn.addEventListener('click', openInstallModalOrPrompt);
+                });
+
+                const triggerNativeBtn = document.getElementById('trigger-native-install-btn');
+                if (triggerNativeBtn) {
+                    triggerNativeBtn.addEventListener('click', openInstallModalOrPrompt);
+                }
+
+                const dismissBannerBtn = document.getElementById('dismiss-install-banner-btn');
+                if (dismissBannerBtn) {
+                    dismissBannerBtn.addEventListener('click', function () {
+                        const b = document.getElementById('mobile-install-banner');
+                        if (b) b.classList.add('hidden');
+                    });
+                }
+
+                const closeInstallModalBtn = document.getElementById('close-install-modal-btn');
+                if (closeInstallModalBtn) {
+                    closeInstallModalBtn.addEventListener('click', function () {
+                        const m = document.getElementById('install-guide-modal');
+                        if (m) m.classList.remove('open');
+                    });
+                }
+
+                const copyLinkBtn = document.getElementById('copy-site-link-btn');
+                if (copyLinkBtn) {
+                    copyLinkBtn.addEventListener('click', copySiteLinkToClipboard);
+                }
 
                 const themeBtn = document.getElementById('theme-toggle-btn');
                 if (themeBtn) {
