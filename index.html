@@ -629,7 +629,7 @@
                     <h2 class="mt-1 text-xl font-black sm:text-2xl">اوقات سحری، طلوع، نمازهای پنج‌گانه و افطاری</h2>
                 </div>
                 <div class="text-xs font-bold text-[var(--text-muted)]">
-                    ۲۰ ولایت افغانستان + ۵۰ شهر در ۱۶ ایالت آلمان
+                    ۲۰ ولایت افغانستان + ۷۹ شهر بزرگ آلمان در ۱۶ ایالت
                 </div>
             </div>
 
@@ -637,9 +637,9 @@
                 <div>
                     <label for="region-filter-select" class="mb-1 block text-xs font-extrabold">فیلتر منطقه:</label>
                     <select id="region-filter-select" class="select-control w-full">
-                        <option value="ALL">همه شهرها (افغانستان و آلمان)</option>
+                        <option value="ALL">همه شهرها (افغانستان و ۷۹ شهر آلمان)</option>
                         <option value="AF">افغانستان (۲۰ ولایت/شهر)</option>
-                        <option value="DE">آلمان (۵۰ شهر در ۱۶ ایالت)</option>
+                        <option value="DE">آلمان (همه ۷۹ شهر بزرگ در ۱۶ ایالت)</option>
                     </select>
                 </div>
                 <div>
@@ -648,7 +648,7 @@
                 </div>
                 <div>
                     <label for="city-search-input" class="mb-1 block text-xs font-extrabold">جستجوی سریع نام شهر یا ایالت:</label>
-                    <input type="text" id="city-search-input" class="input-control w-full" placeholder="مثلاً: کابل، هرات، برلین، بایرن...">
+                    <input type="text" id="city-search-input" class="input-control w-full" placeholder="مثلاً: کابل، هرات، برلین، کلن، بایرن...">
                 </div>
             </div>
 
@@ -987,7 +987,7 @@
         'use strict';
 
         /* =========================================================
-           ۱. داده‌های ۲۰ ولایت افغانستان و ۵۰ شهر در ۱۶ ایالت آلمان
+           ۱. داده‌های ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ در ۱۶ ایالت آلمان
         ========================================================= */
         const citiesDB = [
             // ۲۰ ولایت/شهر افغانستان
@@ -1012,58 +1012,86 @@
             { id: 'af-paktia', name: 'گردیز (پکتیا)', state: 'ولایت پکتیا', region: 'AF', tz: 'Asia/Kabul', lat: 33.5974, lon: 69.2259, seharOffset: 1, iftarOffset: -1 },
             { id: 'af-logar', name: 'پل علم (لوگر)', state: 'ولایت لوگر', region: 'AF', tz: 'Asia/Kabul', lat: 34.0145, lon: 69.0179, seharOffset: 1, iftarOffset: 0 },
 
-            // ۵۰ شهر در تمام ۱۶ ایالت آلمان
-            { id: 'de-berlin-1', name: 'برلین (Berlin)', state: 'برلین (Berlin)', region: 'DE', tz: 'Europe/Berlin', lat: 52.5200, lon: 13.4050, seharOffset: 0, iftarOffset: 0 },
-            { id: 'de-potsdam-1', name: 'پوتسدام (Potsdam)', state: 'براندنبورگ (Brandenburg)', region: 'DE', tz: 'Europe/Berlin', lat: 52.3906, lon: 13.0645, seharOffset: 1, iftarOffset: 1 },
-            { id: 'de-cottbus-2', name: 'کوتبوس (Cottbus)', state: 'براندنبورگ (Brandenburg)', region: 'DE', tz: 'Europe/Berlin', lat: 51.7563, lon: 14.3329, seharOffset: -2, iftarOffset: -4 },
-            { id: 'de-frankfurt-oder-3', name: 'فرانکفورت اودر (Frankfurt an der Oder)', state: 'براندنبورگ (Brandenburg)', region: 'DE', tz: 'Europe/Berlin', lat: 52.3471, lon: 14.5506, seharOffset: -4, iftarOffset: -4 },
-            { id: 'de-hamburg-1', name: 'هامبورگ (Hamburg)', state: 'هامبورگ (Hamburg)', region: 'DE', tz: 'Europe/Berlin', lat: 53.5511, lon: 9.9937, seharOffset: 12, iftarOffset: 14 },
-            { id: 'de-munich-1', name: 'مونیخ (München)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 48.1351, lon: 11.5820, seharOffset: 10, iftarOffset: 7 },
-            { id: 'de-nuremberg-2', name: 'نورنبرگ (Nürnberg)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 49.4521, lon: 11.0767, seharOffset: 11, iftarOffset: 9 },
-            { id: 'de-augsburg-3', name: 'آوگسبورگ (Augsburg)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 48.3705, lon: 10.8978, seharOffset: 13, iftarOffset: 10 },
-            { id: 'de-regensburg-4', name: 'رگنسبورگ (Regensburg)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 49.0134, lon: 12.1016, seharOffset: 7, iftarOffset: 5 },
-            { id: 'de-wuerzburg-5', name: 'وورتسبورگ (Würzburg)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 49.7913, lon: 9.9534, seharOffset: 15, iftarOffset: 13 },
-            { id: 'de-stuttgart-1', name: 'اشتوتگارت (Stuttgart)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 48.7758, lon: 9.1829, seharOffset: 19, iftarOffset: 17 },
-            { id: 'de-mannheim-2', name: 'مانهایم (Mannheim)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 49.4875, lon: 8.4660, seharOffset: 21, iftarOffset: 19 },
-            { id: 'de-karlsruhe-3', name: 'کارلسروهه (Karlsruhe)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 49.0069, lon: 8.4037, seharOffset: 22, iftarOffset: 19 },
-            { id: 'de-freiburg-4', name: 'فرایبورگ (Freiburg)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 47.9990, lon: 7.8421, seharOffset: 26, iftarOffset: 22 },
-            { id: 'de-ulm-5', name: 'اولم (Ulm)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 48.4011, lon: 9.9876, seharOffset: 16, iftarOffset: 13 },
-            { id: 'de-bremen-1', name: 'برمن (Bremen)', state: 'برمن (Bremen)', region: 'DE', tz: 'Europe/Berlin', lat: 53.0793, lon: 8.8017, seharOffset: 17, iftarOffset: 18 },
-            { id: 'de-bremerhaven-2', name: 'برمرهافن (Bremerhaven)', state: 'برمن (Bremen)', region: 'DE', tz: 'Europe/Berlin', lat: 53.5396, lon: 8.5809, seharOffset: 17, iftarOffset: 19 },
-            { id: 'de-frankfurt-1', name: 'فرانکفورت (Frankfurt am Main)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.1109, lon: 8.6821, seharOffset: 19, iftarOffset: 18 },
-            { id: 'de-wiesbaden-2', name: 'ویسبادن (Wiesbaden)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.0826, lon: 8.2400, seharOffset: 21, iftarOffset: 20 },
-            { id: 'de-kassel-3', name: 'کاسل (Kassel)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.3127, lon: 9.4797, seharOffset: 15, iftarOffset: 15 },
-            { id: 'de-darmstadt-4', name: 'دارمشتات (Darmstadt)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 49.8728, lon: 8.6512, seharOffset: 20, iftarOffset: 18 },
-            { id: 'de-giessen-5', name: 'گیسن (Gießen)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.5841, lon: 8.6784, seharOffset: 19, iftarOffset: 18 },
-            { id: 'de-schwerin-1', name: 'شورین (Schwerin)', state: 'مکلنبورگ-فورپومرن (Mecklenburg-Vorpommern)', region: 'DE', tz: 'Europe/Berlin', lat: 53.6355, lon: 11.4012, seharOffset: 6, iftarOffset: 8 },
-            { id: 'de-rostock-2', name: 'روستوک (Rostock)', state: 'مکلنبورگ-فورپومرن (Mecklenburg-Vorpommern)', region: 'DE', tz: 'Europe/Berlin', lat: 54.0924, lon: 12.0991, seharOffset: 3, iftarOffset: 6 },
-            { id: 'de-greifswald-3', name: 'گرایفسوالد (Greifswald)', state: 'مکلنبورگ-فورپومرن (Mecklenburg-Vorpommern)', region: 'DE', tz: 'Europe/Berlin', lat: 54.0865, lon: 13.3923, seharOffset: -2, iftarOffset: 1 },
-            { id: 'de-hannover-1', name: 'هانوفر (Hannover)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.3759, lon: 9.7320, seharOffset: 14, iftarOffset: 15 },
-            { id: 'de-braunschweig-2', name: 'براونشوایگ (Braunschweig)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.2689, lon: 10.5268, seharOffset: 11, iftarOffset: 11 },
-            { id: 'de-oldenburg-3', name: 'اولدنبرگ (Oldenburg)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 53.1435, lon: 8.2146, seharOffset: 19, iftarOffset: 21 },
-            { id: 'de-osnabrueck-4', name: 'اسنابروک (Osnabrück)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.2799, lon: 8.0472, seharOffset: 20, iftarOffset: 21 },
-            { id: 'de-goettingen-5', name: 'گوتینگن (Göttingen)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.5413, lon: 9.9158, seharOffset: 14, iftarOffset: 14 },
-            { id: 'de-koeln-1', name: 'کلن (Köln)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.9375, lon: 6.9603, seharOffset: 25, iftarOffset: 25 },
-            { id: 'de-duesseldorf-2', name: 'دوسلدورف (Düsseldorf)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.2277, lon: 6.7735, seharOffset: 26, iftarOffset: 26 },
-            { id: 'de-dortmund-3', name: 'دورتموند (Dortmund)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.5136, lon: 7.4653, seharOffset: 23, iftarOffset: 23 },
-            { id: 'de-essen-4', name: 'اسن (Essen)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.4556, lon: 7.0116, seharOffset: 25, iftarOffset: 25 },
-            { id: 'de-bonn-5', name: 'بن (Bonn)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.7374, lon: 7.0982, seharOffset: 25, iftarOffset: 25 },
-            { id: 'de-bielefeld-6', name: 'بیله‌فلد (Bielefeld)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.0302, lon: 8.5325, seharOffset: 19, iftarOffset: 19 },
-            { id: 'de-mainz-1', name: 'ماینتس (Mainz)', state: 'راینلاند-فالتس (Rheinland-Pfalz)', region: 'DE', tz: 'Europe/Berlin', lat: 49.9929, lon: 8.2473, seharOffset: 21, iftarOffset: 20 },
-            { id: 'de-koblenz-2', name: 'کوبلنتس (Koblenz)', state: 'راینلاند-فالتس (Rheinland-Pfalz)', region: 'DE', tz: 'Europe/Berlin', lat: 50.3569, lon: 7.5890, seharOffset: 23, iftarOffset: 22 },
-            { id: 'de-trier-3', name: 'تریر (Trier)', state: 'راینلاند-فالتس (Rheinland-Pfalz)', region: 'DE', tz: 'Europe/Berlin', lat: 49.7596, lon: 6.6441, seharOffset: 27, iftarOffset: 26 },
-            { id: 'de-kaiserslautern-4', name: 'کایزرسلاوترن (Kaiserslautern)', state: 'راینلاند-فالتس (Rheinland-Pfalz)', region: 'DE', tz: 'Europe/Berlin', lat: 49.4401, lon: 7.7491, seharOffset: 23, iftarOffset: 22 },
-            { id: 'de-saarbruecken-1', name: 'زاربروکن (Saarbrücken)', state: 'زارلاند (Saarland)', region: 'DE', tz: 'Europe/Berlin', lat: 49.2401, lon: 6.9969, seharOffset: 26, iftarOffset: 25 },
-            { id: 'de-homburg-2', name: 'هومبورگ (Homburg)', state: 'زارلاند (Saarland)', region: 'DE', tz: 'Europe/Berlin', lat: 49.3245, lon: 7.3435, seharOffset: 25, iftarOffset: 24 },
-            { id: 'de-dresden-1', name: 'درسدن (Dresden)', state: 'زاکسن (Sachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.0504, lon: 13.7373, seharOffset: -1, iftarOffset: -2 },
-            { id: 'de-leipzig-2', name: 'لایپزیگ (Leipzig)', state: 'زاکسن (Sachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.3397, lon: 12.3731, seharOffset: 4, iftarOffset: 3 },
-            { id: 'de-chemnitz-3', name: 'کمنیتس (Chemnitz)', state: 'زاکسن (Sachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.8278, lon: 12.9214, seharOffset: 2, iftarOffset: 1 },
-            { id: 'de-magdeburg-1', name: 'ماگدبورگ (Magdeburg)', state: 'زاکسن-آنهالت (Sachsen-Anhalt)', region: 'DE', tz: 'Europe/Berlin', lat: 52.1205, lon: 11.6276, seharOffset: 7, iftarOffset: 7 },
-            { id: 'de-halle-2', name: 'هاله (Halle)', state: 'زاکسن-آنهالت (Sachsen-Anhalt)', region: 'DE', tz: 'Europe/Berlin', lat: 51.4969, lon: 11.9688, seharOffset: 5, iftarOffset: 5 },
-            { id: 'de-kiel-1', name: 'کیل (Kiel)', state: 'شلسویگ-هولشتاین (Schleswig-Holstein)', region: 'DE', tz: 'Europe/Berlin', lat: 54.3233, lon: 10.1228, seharOffset: 11, iftarOffset: 14 },
-            { id: 'de-luebeck-2', name: 'لوبک (Lübeck)', state: 'شلسویگ-هولشتاین (Schleswig-Holstein)', region: 'DE', tz: 'Europe/Berlin', lat: 53.8655, lon: 10.6866, seharOffset: 9, iftarOffset: 11 },
-            { id: 'de-erfurt-1', name: 'ارفورت (Erfurt)', state: 'تورینگن (Thüringen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.9848, lon: 11.0299, seharOffset: 9, iftarOffset: 9 },
-            { id: 'de-jena-2', name: 'ینا (Jena)', state: 'تورینگن (Thüringen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.9271, lon: 11.5892, seharOffset: 7, iftarOffset: 7 }
+            // همه ۷۹ شهر بزرگ آلمان (Großstädte) در ۱۶ ایالت آلمان
+            { id: 'de-01', name: 'برلین (Berlin)', state: 'برلین (Berlin)', region: 'DE', tz: 'Europe/Berlin', lat: 52.5200, lon: 13.4050, seharOffset: 0, iftarOffset: 0 },
+            { id: 'de-02', name: 'هامبورگ (Hamburg)', state: 'هامبورگ (Hamburg)', region: 'DE', tz: 'Europe/Berlin', lat: 53.5511, lon: 9.9937, seharOffset: 12, iftarOffset: 14 },
+            { id: 'de-03', name: 'مونیخ (München)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 48.1351, lon: 11.5820, seharOffset: 10, iftarOffset: 7 },
+            { id: 'de-04', name: 'کلن (Köln)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.9375, lon: 6.9603, seharOffset: 25, iftarOffset: 25 },
+            { id: 'de-05', name: 'فرانکفورت (Frankfurt am Main)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.1109, lon: 8.6821, seharOffset: 19, iftarOffset: 18 },
+            { id: 'de-06', name: 'دوسلدورف (Düsseldorf)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.2277, lon: 6.7735, seharOffset: 26, iftarOffset: 26 },
+            { id: 'de-07', name: 'لایپزیگ (Leipzig)', state: 'زاکسن (Sachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.3397, lon: 12.3731, seharOffset: 4, iftarOffset: 3 },
+            { id: 'de-08', name: 'اشتوتگارت (Stuttgart)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 48.7758, lon: 9.1829, seharOffset: 19, iftarOffset: 17 },
+            { id: 'de-09', name: 'دورتموند (Dortmund)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.5136, lon: 7.4653, seharOffset: 23, iftarOffset: 23 },
+            { id: 'de-10', name: 'برمن (Bremen)', state: 'برمن (Bremen)', region: 'DE', tz: 'Europe/Berlin', lat: 53.0793, lon: 8.8017, seharOffset: 17, iftarOffset: 18 },
+            { id: 'de-11', name: 'اسن (Essen)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.4556, lon: 7.0116, seharOffset: 25, iftarOffset: 25 },
+            { id: 'de-12', name: 'درسدن (Dresden)', state: 'زاکسن (Sachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.0504, lon: 13.7373, seharOffset: -1, iftarOffset: -2 },
+            { id: 'de-13', name: 'نورنبرگ (Nürnberg)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 49.4521, lon: 11.0767, seharOffset: 11, iftarOffset: 9 },
+            { id: 'de-14', name: 'هانوفر (Hannover)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.3759, lon: 9.7320, seharOffset: 14, iftarOffset: 15 },
+            { id: 'de-15', name: 'دویسبورگ (Duisburg)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.4344, lon: 6.7623, seharOffset: 26, iftarOffset: 26 },
+            { id: 'de-16', name: 'بوخوم (Bochum)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.4818, lon: 7.2162, seharOffset: 24, iftarOffset: 24 },
+            { id: 'de-17', name: 'ووپرتال (Wuppertal)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.2562, lon: 7.1508, seharOffset: 24, iftarOffset: 24 },
+            { id: 'de-18', name: 'بیله‌فلد (Bielefeld)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.0302, lon: 8.5325, seharOffset: 19, iftarOffset: 19 },
+            { id: 'de-19', name: 'بن (Bonn)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.7374, lon: 7.0982, seharOffset: 25, iftarOffset: 25 },
+            { id: 'de-20', name: 'مانهایم (Mannheim)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 49.4875, lon: 8.4660, seharOffset: 21, iftarOffset: 19 },
+            { id: 'de-21', name: 'کارلسروهه (Karlsruhe)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 49.0069, lon: 8.4037, seharOffset: 22, iftarOffset: 19 },
+            { id: 'de-22', name: 'مونستر (Münster)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.9607, lon: 7.6261, seharOffset: 22, iftarOffset: 23 },
+            { id: 'de-23', name: 'آوگسبورگ (Augsburg)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 48.3705, lon: 10.8978, seharOffset: 13, iftarOffset: 10 },
+            { id: 'de-24', name: 'ویسبادن (Wiesbaden)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.0826, lon: 8.2400, seharOffset: 21, iftarOffset: 20 },
+            { id: 'de-25', name: 'مونشن‌گلادباخ (Mönchengladbach)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.1805, lon: 6.4428, seharOffset: 27, iftarOffset: 27 },
+            { id: 'de-26', name: 'گلزنکیرشن (Gelsenkirchen)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.5177, lon: 7.0857, seharOffset: 25, iftarOffset: 25 },
+            { id: 'de-27', name: 'آخن (Aachen)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.7753, lon: 6.0839, seharOffset: 29, iftarOffset: 29 },
+            { id: 'de-28', name: 'براونشوایگ (Braunschweig)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.2689, lon: 10.5268, seharOffset: 11, iftarOffset: 11 },
+            { id: 'de-29', name: 'کیل (Kiel)', state: 'شلسویگ-هولشتاین (Schleswig-Holstein)', region: 'DE', tz: 'Europe/Berlin', lat: 54.3233, lon: 10.1228, seharOffset: 11, iftarOffset: 14 },
+            { id: 'de-30', name: 'کمنیتس (Chemnitz)', state: 'زاکسن (Sachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.8278, lon: 12.9214, seharOffset: 2, iftarOffset: 1 },
+            { id: 'de-31', name: 'ماگدبورگ (Magdeburg)', state: 'زاکسن-آنهالت (Sachsen-Anhalt)', region: 'DE', tz: 'Europe/Berlin', lat: 52.1205, lon: 11.6276, seharOffset: 7, iftarOffset: 7 },
+            { id: 'de-32', name: 'فرایبورگ (Freiburg im Breisgau)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 47.9990, lon: 7.8421, seharOffset: 26, iftarOffset: 22 },
+            { id: 'de-33', name: 'کرفلد (Krefeld)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.3388, lon: 6.5853, seharOffset: 27, iftarOffset: 27 },
+            { id: 'de-34', name: 'هاله (Halle (Saale))', state: 'زاکسن-آنهالت (Sachsen-Anhalt)', region: 'DE', tz: 'Europe/Berlin', lat: 51.4969, lon: 11.9688, seharOffset: 5, iftarOffset: 5 },
+            { id: 'de-35', name: 'ماینتس (Mainz)', state: 'راینلاند-فالتس (Rheinland-Pfalz)', region: 'DE', tz: 'Europe/Berlin', lat: 49.9929, lon: 8.2473, seharOffset: 21, iftarOffset: 20 },
+            { id: 'de-36', name: 'ارفورت (Erfurt)', state: 'تورینگن (Thüringen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.9848, lon: 11.0299, seharOffset: 9, iftarOffset: 9 },
+            { id: 'de-37', name: 'لوبک (Lübeck)', state: 'شلسویگ-هولشتاین (Schleswig-Holstein)', region: 'DE', tz: 'Europe/Berlin', lat: 53.8655, lon: 10.6866, seharOffset: 9, iftarOffset: 11 },
+            { id: 'de-38', name: 'اوبرهاوزن (Oberhausen)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.4697, lon: 6.8514, seharOffset: 26, iftarOffset: 26 },
+            { id: 'de-39', name: 'روستوک (Rostock)', state: 'مکلنبورگ-فورپومرن (Mecklenburg-Vorpommern)', region: 'DE', tz: 'Europe/Berlin', lat: 54.0924, lon: 12.0991, seharOffset: 3, iftarOffset: 6 },
+            { id: 'de-40', name: 'پوتسدام (Potsdam)', state: 'براندنبورگ (Brandenburg)', region: 'DE', tz: 'Europe/Berlin', lat: 52.3906, lon: 13.0645, seharOffset: 1, iftarOffset: 1 },
+            { id: 'de-41', name: 'زاربروکن (Saarbrücken)', state: 'زارلاند (Saarland)', region: 'DE', tz: 'Europe/Berlin', lat: 49.2401, lon: 6.9969, seharOffset: 26, iftarOffset: 25 },
+            { id: 'de-42', name: 'هام (Hamm)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.6739, lon: 7.8160, seharOffset: 22, iftarOffset: 22 },
+            { id: 'de-43', name: 'لودویگسهافن (Ludwigshafen am Rhein)', state: 'راینلاند-فالتس (Rheinland-Pfalz)', region: 'DE', tz: 'Europe/Berlin', lat: 49.4774, lon: 8.4452, seharOffset: 21, iftarOffset: 19 },
+            { id: 'de-44', name: 'اولدنبرگ (Oldenburg)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 53.1435, lon: 8.2146, seharOffset: 19, iftarOffset: 21 },
+            { id: 'de-45', name: 'مولهایم (Mülheim an der Ruhr)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.4275, lon: 6.8825, seharOffset: 26, iftarOffset: 26 },
+            { id: 'de-46', name: 'اسنابروک (Osnabrück)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.2799, lon: 8.0472, seharOffset: 20, iftarOffset: 21 },
+            { id: 'de-47', name: 'لورکوزن (Leverkusen)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.0459, lon: 6.9844, seharOffset: 25, iftarOffset: 25 },
+            { id: 'de-48', name: 'هایدلبرگ (Heidelberg)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 49.3988, lon: 8.6724, seharOffset: 20, iftarOffset: 18 },
+            { id: 'de-49', name: 'دارمشتات (Darmstadt)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 49.8728, lon: 8.6512, seharOffset: 20, iftarOffset: 18 },
+            { id: 'de-50', name: 'زولینگن (Solingen)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.1711, lon: 7.0845, seharOffset: 25, iftarOffset: 25 },
+            { id: 'de-51', name: 'هرنه (Herne)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.5388, lon: 7.2257, seharOffset: 24, iftarOffset: 24 },
+            { id: 'de-52', name: 'رگنسبورگ (Regensburg)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 49.0134, lon: 12.1016, seharOffset: 7, iftarOffset: 5 },
+            { id: 'de-53', name: 'نویس (Neuss)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.1981, lon: 6.6917, seharOffset: 26, iftarOffset: 26 },
+            { id: 'de-54', name: 'کاسل (Kassel)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.3127, lon: 9.4797, seharOffset: 15, iftarOffset: 15 },
+            { id: 'de-55', name: 'پادربورن (Paderborn)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.7189, lon: 8.7575, seharOffset: 18, iftarOffset: 18 },
+            { id: 'de-56', name: 'اینگولشتات (Ingolstadt)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 48.7665, lon: 11.4258, seharOffset: 11, iftarOffset: 8 },
+            { id: 'de-57', name: 'افنباخ (Offenbach am Main)', state: 'هسن (Hessen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.0956, lon: 8.7761, seharOffset: 19, iftarOffset: 18 },
+            { id: 'de-58', name: 'فورت (Fürth)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 49.4771, lon: 10.9886, seharOffset: 12, iftarOffset: 9 },
+            { id: 'de-59', name: 'وورتسبورگ (Würzburg)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 49.7913, lon: 9.9534, seharOffset: 15, iftarOffset: 13 },
+            { id: 'de-60', name: 'اولم (Ulm)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 48.4011, lon: 9.9876, seharOffset: 16, iftarOffset: 13 },
+            { id: 'de-61', name: 'هایلبرون (Heilbronn)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 49.1427, lon: 9.2109, seharOffset: 19, iftarOffset: 16 },
+            { id: 'de-62', name: 'فورتسهایم (Pforzheim)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 48.8922, lon: 8.6946, seharOffset: 21, iftarOffset: 18 },
+            { id: 'de-63', name: 'ولفسبورگ (Wolfsburg)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.4227, lon: 10.7865, seharOffset: 10, iftarOffset: 10 },
+            { id: 'de-64', name: 'گوتینگن (Göttingen)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.5413, lon: 9.9158, seharOffset: 14, iftarOffset: 14 },
+            { id: 'de-65', name: 'بوتروپ (Bottrop)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.5295, lon: 6.9292, seharOffset: 25, iftarOffset: 25 },
+            { id: 'de-66', name: 'رویتلینگن (Reutlingen)', state: 'بادن-وورتمبرگ (Baden-Württemberg)', region: 'DE', tz: 'Europe/Berlin', lat: 48.4914, lon: 9.2043, seharOffset: 19, iftarOffset: 16 },
+            { id: 'de-67', name: 'کوبلنتس (Koblenz)', state: 'راینلاند-فالتس (Rheinland-Pfalz)', region: 'DE', tz: 'Europe/Berlin', lat: 50.3569, lon: 7.5890, seharOffset: 23, iftarOffset: 22 },
+            { id: 'de-68', name: 'برمرهافن (Bremerhaven)', state: 'برمن (Bremen)', region: 'DE', tz: 'Europe/Berlin', lat: 53.5396, lon: 8.5809, seharOffset: 17, iftarOffset: 19 },
+            { id: 'de-69', name: 'برگیش گلادباخ (Bergisch Gladbach)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.9803, lon: 7.1208, seharOffset: 25, iftarOffset: 25 },
+            { id: 'de-70', name: 'ینا (Jena)', state: 'تورینگن (Thüringen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.9271, lon: 11.5892, seharOffset: 7, iftarOffset: 7 },
+            { id: 'de-71', name: 'رمشاید (Remscheid)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.1795, lon: 7.1897, seharOffset: 24, iftarOffset: 24 },
+            { id: 'de-72', name: 'ارلانگن (Erlangen)', state: 'بایرن (Bayern)', region: 'DE', tz: 'Europe/Berlin', lat: 49.5897, lon: 11.0039, seharOffset: 12, iftarOffset: 9 },
+            { id: 'de-73', name: 'مورس (Moers)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.4514, lon: 6.6258, seharOffset: 26, iftarOffset: 26 },
+            { id: 'de-74', name: 'زیگن (Siegen)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 50.8748, lon: 8.0243, seharOffset: 22, iftarOffset: 21 },
+            { id: 'de-75', name: 'گوترسلوه (Gütersloh)', state: 'نوردراین-وستفالن (Nordrhein-Westfalen)', region: 'DE', tz: 'Europe/Berlin', lat: 51.9032, lon: 8.3858, seharOffset: 19, iftarOffset: 19 },
+            { id: 'de-76', name: 'زالتسگیتر (Salzgitter)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.1503, lon: 10.3594, seharOffset: 11, iftarOffset: 11 },
+            { id: 'de-77', name: 'تریر (Trier)', state: 'راینلاند-فالتس (Rheinland-Pfalz)', region: 'DE', tz: 'Europe/Berlin', lat: 49.7596, lon: 6.6441, seharOffset: 27, iftarOffset: 26 },
+            { id: 'de-78', name: 'هیلدسهایم (Hildesheim)', state: 'نیدرزاکسن (Niedersachsen)', region: 'DE', tz: 'Europe/Berlin', lat: 52.1548, lon: 9.9579, seharOffset: 13, iftarOffset: 13 },
+            { id: 'de-79', name: 'کوتبوس (Cottbus)', state: 'براندنبورگ (Brandenburg)', region: 'DE', tz: 'Europe/Berlin', lat: 51.7563, lon: 14.3329, seharOffset: -2, iftarOffset: -4 }
         ];
 
         /* =========================================================
@@ -1372,7 +1400,6 @@
         }
 
         function computeHanafiTimesForDay(city, dayIndex) {
-            // محاسبه منظم و پیوسته اوقات حنفی برای روزهای ۱ تا ۳۰ رمضان
             const isAF = city.region === 'AF';
             const baseSehar = isAF ? (4 * 60 + 48) : (4 * 60 + 55);
             const baseSunrise = isAF ? (6 * 60 + 12) : (6 * 60 + 38);
@@ -1396,7 +1423,6 @@
         }
 
         function getAfDateLabel(dayNum) {
-            // تاریخ شمسی پیوسته ماه حوت / حمل برای ۳۰ روز رمضان
             if (dayNum <= 10) {
                 return (20 + dayNum) + ' حوت ۱۴۰۴';
             }
@@ -1404,8 +1430,7 @@
         }
 
         function getDeDateLabel(dayNum) {
-            // تاریخ میلادی پیوسته برای ۳۰ روز رمضان
-            const baseDate = new Date(Date.UTC(2026, 2, 11)); // 11 March 2026
+            const baseDate = new Date(Date.UTC(2026, 2, 11));
             baseDate.setUTCDate(baseDate.getUTCDate() + (dayNum - 1));
             const monthsDe = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'];
             return baseDate.getUTCDate() + ' ' + monthsDe[baseDate.getUTCMonth()] + ' ' + baseDate.getUTCFullYear();
@@ -1459,7 +1484,6 @@
                 if (elDeClock) elDeClock.textContent = deTimeStr;
                 if (elDeDate) elDeDate.textContent = deDateStr;
 
-                // محاسبه شمارش معکوس تا ختم سحری یا افطاری شهر انتخاب‌شده
                 const cityNowParts = new Intl.DateTimeFormat('en-GB', {
                     timeZone: activeCity.tz || 'Asia/Kabul',
                     hour: '2-digit',
@@ -1745,7 +1769,6 @@
                     modalJuzSel.value = String(exactJuz);
                 }
 
-                // توقف و پاک‌سازی کامل صدای قبلی تا هیچ پاره قبلی یا «الم» تداخل نکند
                 if (audio) {
                     audio.pause();
                     audio.currentTime = 0;
@@ -1960,7 +1983,6 @@
                 updateClocksAndCountdown();
                 setInterval(updateClocksAndCountdown, 1000);
 
-                // تغییر تم روشن/تاریک
                 const themeBtn = document.getElementById('theme-toggle-btn');
                 if (themeBtn) {
                     themeBtn.addEventListener('click', function () {
@@ -1970,11 +1992,9 @@
                     });
                 }
 
-                // توقف پخش صوتی
                 const stopBtn = document.getElementById('stop-speech-btn');
                 if (stopBtn) stopBtn.addEventListener('click', stopSpeech);
 
-                // چاپ جدول رمضان
                 const printBtn = document.getElementById('print-ramadan-btn');
                 if (printBtn) {
                     printBtn.addEventListener('click', function () {
@@ -1982,7 +2002,6 @@
                     });
                 }
 
-                // فیلتر و انتخاب شهرها
                 document.getElementById('region-filter-select').addEventListener('change', populateCitySelector);
                 document.getElementById('city-search-input').addEventListener('input', populateCitySelector);
                 document.getElementById('city-selector').addEventListener('change', function (e) {
@@ -1994,13 +2013,11 @@
                     }
                 });
 
-                // جستجوی جدول رمضان
                 document.getElementById('ramadan-search-input').addEventListener('input', function (e) {
                     appState.ramadanSearch = e.target.value || '';
                     renderCityTimesAndRamadanTable();
                 });
 
-                // تغییر سوره ۱۱۴گانه و پخش ترجمه فارسی
                 document.getElementById('surah-114-select').addEventListener('change', function (e) {
                     loadSurah114(Number(e.target.value) || 1);
                 });
@@ -2012,7 +2029,6 @@
                     }
                 });
 
-                // تسبیح‌شمار دیجیتال
                 document.getElementById('tasbih-phrase-select').addEventListener('change', refreshTasbih);
                 document.getElementById('tasbih-goal').addEventListener('change', refreshTasbih);
                 document.getElementById('tasbih-inc-btn').addEventListener('click', function () {
@@ -2029,7 +2045,6 @@
                     showToast('شمارنده تسبیح صفر شد.');
                 });
 
-                // تغییر قاری سراسری
                 document.getElementById('global-qari-select').addEventListener('change', function (e) {
                     appState.activeReciter = e.target.value;
                     renderJuzGrid();
@@ -2040,7 +2055,6 @@
                     }
                 });
 
-                // انتخاب پاره و قاری در مودال
                 document.getElementById('modal-juz-select').addEventListener('change', function (e) {
                     const chosenJuz = Number(e.target.value) || 1;
                     openAndPlayJuz(chosenJuz, true);
@@ -2053,12 +2067,10 @@
                     playExactJuz(appState.activeJuz, e.target.value, true);
                 });
 
-                // تفویض رویداد کلیک برای تب‌ها، دکمه‌های صوتی و پاره‌های قرآن
                 document.addEventListener('click', function (e) {
                     const target = e.target;
                     if (!target) return;
 
-                    // فیلتر جدول رمضان
                     const rFilterBtn = target.closest('[data-ramadan-filter]');
                     if (rFilterBtn) {
                         appState.ramadanFilter = rFilterBtn.getAttribute('data-ramadan-filter') || 'ALL';
@@ -2069,7 +2081,6 @@
                         return;
                     }
 
-                    // تب‌های فقه حنفی
                     const fiqhBtn = target.closest('[data-fiqh-tab]');
                     if (fiqhBtn) {
                         appState.fiqhTab = fiqhBtn.getAttribute('data-fiqh-tab') || 'taharah';
@@ -2080,7 +2091,6 @@
                         return;
                     }
 
-                    // پخش صدای متن یا معلومات
                     const speakBtn = target.closest('[data-speak-text]');
                     if (speakBtn) {
                         const encoded = speakBtn.getAttribute('data-speak-text') || '';
@@ -2088,7 +2098,6 @@
                         return;
                     }
 
-                    // پخش یک آیه خاص از پاره فعال
                     const ayahBtn = target.closest('[data-play-juz-ayah]');
                     if (ayahBtn) {
                         const idx = Number(ayahBtn.getAttribute('data-play-juz-ayah')) || 0;
@@ -2106,7 +2115,6 @@
                         return;
                     }
 
-                    // اکشن‌های مودال تلاوت پاره
                     const actionBtn = target.closest('[data-action]');
                     if (actionBtn) {
                         const act = actionBtn.getAttribute('data-action');
@@ -2144,7 +2152,6 @@
                         return;
                     }
 
-                    // انتخاب و باز کردن پاره دقیق قرآن (۱ تا ۳۰)
                     const juzTrigger = target.closest('[data-open-juz], [data-juz]');
                     if (juzTrigger) {
                         const rawJuz = juzTrigger.getAttribute('data-open-juz') || juzTrigger.getAttribute('data-juz');
