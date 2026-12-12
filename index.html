@@ -577,6 +577,9 @@
                         <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-emerald-100">
                             مذهب حنفی • عصر مثل ثانی
                         </span>
+                        <span class="rounded-full bg-amber-500/25 px-3 py-1 text-xs font-extrabold text-amber-100 border border-amber-300/40">
+                            🌙 آغاز اول رمضان: ۱۹ دلو ۱۴۰۵ (افغانستان) | ۲۰۲۷/۲/۸ (اروپا)
+                        </span>
                     </div>
                     <h1 class="text-2xl font-black leading-snug sm:text-4xl">
                         موضوعات عمومی اسلامی، اوقات شرعی و راهنمای جامع ماه مبارک رمضان
@@ -604,7 +607,7 @@
                             <div id="live-date-af" class="mt-0.5 text-[11px] text-amber-200">---</div>
                         </div>
                         <div class="rounded-xl bg-white/10 p-3 border border-white/10">
-                            <div class="text-[11px] font-bold text-emerald-200">آلمان (برلین)</div>
+                            <div class="text-[11px] font-bold text-emerald-200">اروپا / آلمان (برلین)</div>
                             <div id="live-clock-de" class="mt-1 text-lg font-black tracking-wider text-white sm:text-xl">--:--:--</div>
                             <div id="live-date-de" class="mt-0.5 text-[11px] text-amber-200">---</div>
                         </div>
@@ -699,12 +702,17 @@
         <section id="ramadan-30-section" class="surface-card p-5 sm:p-6">
             <div class="section-heading">
                 <div>
-                    <span class="section-badge">📅 جدول عمومی ۳۰ روزه رمضان</span>
+                    <span class="section-badge">📅 جدول عمومی ۳۰ روزه رمضان • آغاز: ۱۹ دلو ۱۴۰۵ (افغانستان) / ۲۰۲۷/۲/۸ (اروپا)</span>
                     <h2 class="mt-1 text-xl font-black sm:text-2xl">جدول ۳۰ روز رمضان از ختم سحری تا نماز خفتن</h2>
                 </div>
                 <div class="no-print flex flex-wrap gap-2">
                     <button type="button" id="print-ramadan-btn" class="btn-emerald text-xs">🖨️ چاپ جدول رمضان</button>
                 </div>
+            </div>
+
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--gold-soft)] px-4 py-2.5 text-xs sm:text-sm font-extrabold border border-[var(--border-color)]">
+                <span>🇦🇫 وقت افغانستان: دوشنبه، ۱۹ دلو ۱۴۰۵ تا سه‌شنبه، ۱۸ حوت ۱۴۰۵</span>
+                <span>🇪🇺 وقت اروپا و آلمان: دوشنبه، ۲۰۲۷/۲/۸ (۸ فبروری ۲۰۲۷) تا سه‌شنبه، ۲۰۲۷/۳/۹ (۹ مارچ ۲۰۲۷)</span>
             </div>
 
             <div class="no-print mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -724,7 +732,7 @@
                         <tr>
                             <th>روز رمضان</th>
                             <th>تاریخ افغانستان</th>
-                            <th>تاریخ آلمان</th>
+                            <th>تاریخ اروپا / آلمان</th>
                             <th>ختم سحری</th>
                             <th>طلوع</th>
                             <th>ظهر</th>
@@ -1399,41 +1407,111 @@
             return h + ':' + m;
         }
 
-        function computeHanafiTimesForDay(city, dayIndex) {
-            const isAF = city.region === 'AF';
-            const baseSehar = isAF ? (4 * 60 + 48) : (4 * 60 + 55);
-            const baseSunrise = isAF ? (6 * 60 + 12) : (6 * 60 + 38);
-            const baseDhuhr = isAF ? (12 * 60 + 6) : (12 * 60 + 18);
-            const baseAsr = isAF ? (15 * 60 + 52) : (15 * 60 + 12);
-            const baseMaghrib = isAF ? (17 * 60 + 58) : (18 * 60 + 2);
-            const baseIsha = isAF ? (19 * 60 + 16) : (19 * 60 + 38);
+        function isEuropeanDstActive(utcDate) {
+            // تغییر ساعت تابستانی اروپا در آخرین یکشنبه مارچ انجام می‌شود؛ کل بازه 2027/2/8 تا 2027/3/9 در زمان استاندارد زمستانی اروپا (CET) قرار دارد
+            const year = utcDate.getUTCFullYear();
+            const marchLast = new Date(Date.UTC(year, 2, 31, 1, 0, 0));
+            marchLast.setUTCDate(31 - marchLast.getUTCDay());
+            const octLast = new Date(Date.UTC(year, 9, 31, 1, 0, 0));
+            octLast.setUTCDate(31 - octLast.getUTCDay());
+            return utcDate >= marchLast && utcDate < octLast;
+        }
 
-            const drift = Math.round((dayIndex - 1) * (isAF ? -0.6 : -1.4));
-            const sOff = city.seharOffset || 0;
-            const iOff = city.iftarOffset || 0;
+        function computeHanafiSolarTimes(city, utcDate) {
+            // محاسبه دقیق نجومی اوقات شرعی بر اساس عرض و طول جغرافیایی شهر و تاریخ میلادی 2027/2/8 تا 2027/3/9 (فقه حنفی: فجر ۱۸ درجه، عشاء ۱۸ درجه، عصر مثل ثانی)
+            const rad = Math.PI / 180;
+            const deg = 180 / Math.PI;
+            const startOfYear = Date.UTC(utcDate.getUTCFullYear(), 0, 0);
+            const dayOfYear = Math.floor((utcDate.getTime() - startOfYear) / 86400000);
+
+            const gamma = (2 * Math.PI / 365) * (dayOfYear - 1);
+            const eqTime = 229.18 * (
+                0.000075 +
+                0.001868 * Math.cos(gamma) -
+                0.032077 * Math.sin(gamma) -
+                0.014615 * Math.cos(2 * gamma) -
+                0.040849 * Math.sin(2 * gamma)
+            );
+
+            const decl =
+                0.006918 -
+                0.399912 * Math.cos(gamma) +
+                0.070257 * Math.sin(gamma) -
+                0.006758 * Math.cos(2 * gamma) +
+                0.000907 * Math.sin(2 * gamma) -
+                0.002697 * Math.cos(3 * gamma) +
+                0.00148 * Math.sin(3 * gamma);
+
+            const tzOffsetHours = city.region === 'AF' ? 4.5 : (isEuropeanDstActive(utcDate) ? 2 : 1);
+            const solarNoonMin = 720 - (4 * city.lon) - eqTime + (tzOffsetHours * 60);
+            const latRad = city.lat * rad;
+
+            function hourAngleDeg(zenithDeg) {
+                const cosH = (Math.cos(zenithDeg * rad) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
+                const clamped = Math.min(1, Math.max(-1, cosH));
+                return Math.acos(clamped) * deg;
+            }
+
+            // فجر و عشاء در مذهب حنفی (زاویه ۱۸ درجه) و طلوع/غروب استاندارد خورشید (۹۰.۸۳۳ درجه)
+            const haFajr = hourAngleDeg(108.0);
+            const haSun = hourAngleDeg(90.833);
+            const haIsha = hourAngleDeg(108.0);
+
+            // عصر در مذهب حنفی: ظل هر چیز دو برابر طول آن به علاوه ظل زوال (مثل ثانی)
+            const sunNoonAltRad = Math.max(0.05, (Math.PI / 2) - Math.abs(latRad - decl));
+            const asrCot = 2 + (1 / Math.tan(sunNoonAltRad));
+            const asrAltRad = Math.atan(1 / asrCot);
+            const asrZenithDeg = 90 - (asrAltRad * deg);
+            const haAsr = hourAngleDeg(asrZenithDeg);
 
             return {
-                sehar: formatHM(baseSehar + drift + sOff),
-                sunrise: formatHM(baseSunrise + drift + sOff),
-                dhuhr: formatHM(baseDhuhr + Math.round((sOff + iOff) / 2)),
-                asr: formatHM(baseAsr + Math.round(drift * 0.5) + Math.round((sOff + iOff) / 2)),
-                maghrib: formatHM(baseMaghrib - drift + iOff),
-                isha: formatHM(baseIsha - drift + iOff)
+                sehar: formatHM(solarNoonMin - (haFajr * 4)),
+                sunrise: formatHM(solarNoonMin - (haSun * 4)),
+                dhuhr: formatHM(solarNoonMin + 2),
+                asr: formatHM(solarNoonMin + (haAsr * 4)),
+                maghrib: formatHM(solarNoonMin + (haSun * 4) + 2),
+                isha: formatHM(solarNoonMin + (haIsha * 4))
             };
         }
 
+        function getRamadanDatePair(dayNum) {
+            // روز اول رمضان: دوشنبه ۱۹ دلو ۱۴۰۵ (افغانستان) = دوشنبه ۲۰۲۷/۲/۸ (اروپا و آلمان)
+            const weekDays = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'];
+            const baseUtc = new Date(Date.UTC(2027, 1, 8)); // 2027-02-08 (دوشنبه)
+            const curUtc = new Date(baseUtc.getTime());
+            curUtc.setUTCDate(baseUtc.getUTCDate() + (dayNum - 1));
+
+            const wName = weekDays[curUtc.getUTCDay()];
+            const gYear = curUtc.getUTCFullYear();
+            const gMonth = curUtc.getUTCMonth() + 1;
+            const gDay = curUtc.getUTCDate();
+            const monthsFa = ['جنوری', 'فبروری', 'مارچ', 'اپریل', 'می', 'جون', 'جولای', 'اگست', 'سپتمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+
+            // روزهای ۱ تا ۱۲: ۱۹ دلو تا ۳۰ دلو ۱۴۰۵ | روزهای ۱۳ تا ۳۰: ۱ حوت تا ۱۸ حوت ۱۴۰۵
+            const afDateText = dayNum <= 12
+                ? (wName + '، ' + (18 + dayNum) + ' دلو ۱۴۰۵')
+                : (wName + '، ' + (dayNum - 12) + ' حوت ۱۴۰۵');
+
+            const euDateText = gYear + '/' + gMonth + '/' + gDay + ' (' + gDay + ' ' + monthsFa[gMonth - 1] + ')';
+
+            return {
+                utcDate: curUtc,
+                afDate: afDateText,
+                euDate: euDateText
+            };
+        }
+
+        function computeHanafiTimesForDay(city, dayIndex) {
+            const pair = getRamadanDatePair(dayIndex);
+            return computeHanafiSolarTimes(city, pair.utcDate);
+        }
+
         function getAfDateLabel(dayNum) {
-            if (dayNum <= 10) {
-                return (20 + dayNum) + ' حوت ۱۴۰۴';
-            }
-            return (dayNum - 10) + ' حمل ۱۴۰۵';
+            return getRamadanDatePair(dayNum).afDate;
         }
 
         function getDeDateLabel(dayNum) {
-            const baseDate = new Date(Date.UTC(2026, 2, 11));
-            baseDate.setUTCDate(baseDate.getUTCDate() + (dayNum - 1));
-            const monthsDe = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'];
-            return baseDate.getUTCDate() + ' ' + monthsDe[baseDate.getUTCMonth()] + ' ' + baseDate.getUTCFullYear();
+            return getRamadanDatePair(dayNum).euDate;
         }
 
         /* =========================================================
@@ -1493,7 +1571,7 @@
                 }).format(now).split(':');
 
                 const nowSec = (Number(cityNowParts[0]) || 0) * 3600 + (Number(cityNowParts[1]) || 0) * 60 + (Number(cityNowParts[2]) || 0);
-                const times = computeHanafiTimesForDay(activeCity, 1);
+                const times = computeHanafiSolarTimes(activeCity, now);
 
                 const seharParts = times.sehar.split(':');
                 const iftarParts = times.maghrib.split(':');
@@ -1530,7 +1608,7 @@
                 const heroBadge = document.getElementById('active-city-hero-badge');
 
                 if (titleEl) titleEl.textContent = activeCity.name + ' — ' + activeCity.state;
-                if (metaEl) metaEl.textContent = 'منطقه زمانی: ' + activeCity.tz + ' • فقه حنفی';
+                if (metaEl) metaEl.textContent = 'منطقه زمانی: ' + activeCity.tz + ' • اول رمضان: ۱۹ دلو ۱۴۰۵ / ۲۰۲۷/۲/۸';
                 if (heroBadge) heroBadge.textContent = activeCity.name;
 
                 const day1 = computeHanafiTimesForDay(activeCity, 1);
@@ -1567,7 +1645,7 @@
                         '<tr class="' + (isQadr ? 'qadr-night' : '') + '">' +
                         '<td data-label="روز رمضان"><strong>' + dayLabel + '</strong></td>' +
                         '<td data-label="تاریخ افغانستان">' + afDate + '</td>' +
-                        '<td data-label="تاریخ آلمان">' + deDate + '</td>' +
+                        '<td data-label="تاریخ اروپا / آلمان">' + deDate + '</td>' +
                         '<td data-label="ختم سحری"><strong class="text-teal-700 dark:text-teal-300">' + t.sehar + '</strong></td>' +
                         '<td data-label="طلوع">' + t.sunrise + '</td>' +
                         '<td data-label="ظهر">' + t.dhuhr + '</td>' +
