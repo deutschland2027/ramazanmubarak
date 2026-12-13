@@ -164,7 +164,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white" dir="rtl" data-version="v28">
+<body class="min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white" dir="rtl" data-version="v31">
 
     <!-- 1. Top Brand & Controls Bar + 8 Navigation Tabs -->
     <header class="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md text-white border-b border-amber-400/30 shadow-lg">
@@ -392,6 +392,35 @@
 
         <!-- 5. SECTION 2: GENERAL 5-PRAYER & SUHUR-END TABLE + 30-DAY RAMADAN SCHEDULE -->
         <section id="section-ramadan" class="app-section hidden space-y-6">
+            <!-- Quick Region & City Switcher Bar Directly Above Schedule Tables -->
+            <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border-2 border-amber-400/50 bg-emerald-50/40 no-print">
+                <div class="space-y-1">
+                    <div class="text-xs sm:text-sm font-extrabold text-emerald-950" data-i18n="quickRegionBarTitle">
+                        🌍 تغییر سریع منطقه و ساعت جدول‌ها (افغانستان ۱۲ ساعته ↔ اروپا/آلمان ۲۴ ساعته)
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="scheduleRegionBadge" class="px-3 py-1 rounded-full bg-emerald-900 text-amber-200 text-xs font-extrabold">
+                            🇦🇫 وقت افغانستان (Asia/Kabul • ۱۲ ساعته AM/PM)
+                        </span>
+                        <span id="scheduleCityBadge" class="px-3 py-1 rounded-full bg-white border border-emerald-300 text-emerald-950 text-xs font-bold">
+                            📍 کابل
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" id="quickAfBtn" onclick="selectCountryPreset('AF')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-emerald-700 text-white border-emerald-800">
+                        🇦🇫 <span data-i18n="quickAfTimeBtn">وقت افغانستان (۱۲ ساعته)</span>
+                    </button>
+                    <button type="button" id="quickDeBtn" onclick="selectCountryPreset('DE')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-white hover:bg-emerald-50 text-emerald-950 border-slate-300">
+                        🇩🇪 <span data-i18n="quickEuTimeBtn">وقت اروپا / آلمان (۲۴ ساعته)</span>
+                    </button>
+                    <button type="button" onclick="openLocationModal()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold cursor-pointer transition">
+                        🏙️ <span data-i18n="selectCityBtn">تغییر شهر</span>
+                    </button>
+                </div>
+            </div>
+
             <!-- General Daily Suhur-End & 5-Prayer Schedule Table Tied to Selected Location & Date -->
             <div id="generalScheduleCard" class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
@@ -864,7 +893,7 @@
     <footer class="bg-emerald-950 text-emerald-100 border-t border-amber-400/30 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div class="font-bold text-amber-300">
-                KING ASAD • موضوعات عمومی و ماه رمضان (v28) — فقه مذهب حنفی
+                KING ASAD • موضوعات عمومی و ماه رمضان (v31) — فقه مذهب حنفی
             </div>
             <div class="text-emerald-200/85 text-center sm:text-end" data-i18n="footerNotice">
                 اوقات شرعی بر اساس مختصات جغرافیایی شهر و معیار حنفی محاسبه می‌شوند؛ برای احتیاط شرعی چند دقیقه دقت فرمایید.
@@ -885,14 +914,14 @@
         });
 
         const STORAGE_KEYS = {
-            LOCATION: 'king_asad_v28_location',
-            LANGUAGE: 'king_asad_v28_lang',
-            SECTION: 'king_asad_v28_section',
-            TASBIH_COUNT: 'king_asad_v28_tasbih_count',
-            TASBIH_TARGET: 'king_asad_v28_tasbih_target',
-            JUZ_NUM: 'king_asad_v28_juz_num',
-            JUZ_RECITER: 'king_asad_v28_juz_reciter',
-            SURAH_NUM: 'king_asad_v28_surah_num'
+            LOCATION: 'king_asad_v31_location',
+            LANGUAGE: 'king_asad_v31_lang',
+            SECTION: 'king_asad_v31_section',
+            TASBIH_COUNT: 'king_asad_v31_tasbih_count',
+            TASBIH_TARGET: 'king_asad_v31_tasbih_target',
+            JUZ_NUM: 'king_asad_v31_juz_num',
+            JUZ_RECITER: 'king_asad_v31_juz_reciter',
+            SURAH_NUM: 'king_asad_v31_surah_num'
         };
 
         const SECTION_ORDER = ['overview', 'ramadan', 'juz', 'surahs', 'kalimas', 'fiqh', 'knowledge', 'tasbih'];
@@ -1202,6 +1231,9 @@
                 nextSectionKnowledgeBtn: 'بخش بعدی: معلومات صوتی و ادعیه ⬅️',
                 nextSectionTasbihBtn: 'بخش بعدی: تسبیح‌شمار و نصب ⬅️',
                 backToStartBtn: '🏠 بازگشت به نمای کلی و اوقات شرعی',
+                quickRegionBarTitle: '🌍 تغییر سریع منطقه و ساعت جدول‌ها (افغانستان ۱۲ ساعته ↔ اروپا/آلمان ۲۴ ساعته)',
+                quickAfTimeBtn: 'وقت افغانستان (۱۲ ساعته)',
+                quickEuTimeBtn: 'وقت اروپا / آلمان (۲۴ ساعته)',
                 generalAdhanTableTitle: '🕌 جدول عمومی ختم سحری و اوقات نمازهای پنج‌گانه (مذهب حنفی)',
                 generalAdhanTableSubtitle: 'نمایش ساعت ختم سحری و نمازهای صبح، پشین، عصر، شام و خفتن مرتبط با تاریخ و موقعیت انتخاب‌شده',
                 printGeneralTableBtn: 'پرنت جدول',
@@ -1293,6 +1325,9 @@
                 nextSectionKnowledgeBtn: 'Nächster Bereich: Audio-Wissen & Duas ➡️',
                 nextSectionTasbihBtn: 'Nächster Bereich: Tasbih & Installation ➡️',
                 backToStartBtn: '🏠 Zurück zur Übersicht & Gebetszeiten',
+                quickRegionBarTitle: '🌍 Schneller Wechsel von Region & Tabellenzeit (Afghanistan 12h ↔ Europa/Deutschland 24h)',
+                quickAfTimeBtn: 'Afghanistan-Zeit (12h)',
+                quickEuTimeBtn: 'Europa / Deutschland (24h)',
                 generalAdhanTableTitle: '🕌 Allgemeine Tabelle: Suhoor-Ende & 5 Gebetszeiten (Hanafitisch)',
                 generalAdhanTableSubtitle: 'Anzeige von Suhoor-Ende sowie Morgengebet, Mittagsgebet, Nachmittagsgebet, Abendgebet und Nachtgebet für Datum und Standort',
                 printGeneralTableBtn: 'Tabelle drucken',
@@ -1568,11 +1603,22 @@
             return { jy, jm, jd, monthName: SHAMSI_MONTHS_FA[jm - 1] };
         }
 
-        function formatMinutesToHHMM(totalMinutes) {
+        // Format minutes using location's region mode: Afghanistan = 12h AM/PM, Europe/Germany = 24h
+        function formatTimeForLocation(totalMinutes, city) {
             const norm = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
-            const hh = Math.floor(norm / 60);
+            const h24 = Math.floor(norm / 60);
             const mm = norm % 60;
-            return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+            const mmStr = String(mm).padStart(2, '0');
+            const isAF = !city || city.country === 'AF';
+
+            if (isAF) {
+                const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+                const suffix = h24 >= 12
+                    ? (currentLang === 'fa' ? 'ب.ظ' : 'PM')
+                    : (currentLang === 'fa' ? 'ق.ظ' : 'AM');
+                return `${String(h12).padStart(2, '0')}:${mmStr} ${suffix}`;
+            }
+            return `${String(h24).padStart(2, '0')}:${mmStr}`;
         }
 
         // Hanafi prayer times calculation for a given city and day-of-year (1..365)
@@ -1608,13 +1654,46 @@
             const ishaMin = maghribMin + 78;
 
             return {
-                suhoorEnd: formatMinutesToHHMM(suhoorEndMin),
-                fajr: formatMinutesToHHMM(fajrMin),
-                dhuhr: formatMinutesToHHMM(solarNoonMin + 2),
-                asr: formatMinutesToHHMM(asrMin),
-                maghrib: formatMinutesToHHMM(maghribMin),
-                isha: formatMinutesToHHMM(ishaMin)
+                suhoorEnd: formatTimeForLocation(suhoorEndMin, city),
+                fajr: formatTimeForLocation(fajrMin, city),
+                dhuhr: formatTimeForLocation(solarNoonMin + 2, city),
+                asr: formatTimeForLocation(asrMin, city),
+                maghrib: formatTimeForLocation(maghribMin, city),
+                isha: formatTimeForLocation(ishaMin, city)
             };
+        }
+
+        function updateScheduleRegionBadges() {
+            const isAF = activeLocation.country === 'AF';
+            const cityDisplayName = currentLang === 'fa' ? activeLocation.nameFa : activeLocation.nameDe;
+            const regionBadge = document.getElementById('scheduleRegionBadge');
+            const cityBadge = document.getElementById('scheduleCityBadge');
+            const quickAfBtn = document.getElementById('quickAfBtn');
+            const quickDeBtn = document.getElementById('quickDeBtn');
+
+            if (regionBadge) {
+                regionBadge.textContent = isAF
+                    ? (currentLang === 'fa'
+                        ? '🇦🇫 وقت افغانستان (Asia/Kabul • ۱۲ ساعته ق.ظ/ب.ظ)'
+                        : '🇦🇫 Afghanistan-Zeit (Asia/Kabul • 12h AM/PM)')
+                    : (currentLang === 'fa'
+                        ? '🇩🇪 وقت اروپا / آلمان (Europe/Berlin • ۲۴ ساعته)'
+                        : '🇩🇪 Europa / Deutschland (Europe/Berlin • 24h)');
+            }
+
+            if (cityBadge) {
+                cityBadge.textContent = `📍 ${cityDisplayName}`;
+            }
+
+            if (quickAfBtn && quickDeBtn) {
+                if (isAF) {
+                    quickAfBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-emerald-700 text-white border-emerald-800 shadow-sm';
+                    quickDeBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-white hover:bg-emerald-50 text-emerald-950 border-slate-300';
+                } else {
+                    quickDeBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-emerald-700 text-white border-emerald-800 shadow-sm';
+                    quickAfBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-white hover:bg-emerald-50 text-emerald-950 border-slate-300';
+                }
+            }
         }
 
         function updateLiveClocks() {
@@ -1699,6 +1778,8 @@
                 ? (currentLang === 'fa' ? 'افغانستان' : 'Afghanistan')
                 : (currentLang === 'fa' ? 'آلمان' : 'Deutschland');
 
+            updateScheduleRegionBadges();
+
             const locLabel = document.getElementById('headerLocationLabel');
             if (locLabel) locLabel.textContent = `${cityDisplayName}، ${countryDisplayName}`;
 
@@ -1726,7 +1807,7 @@
                     <div class="rounded-2xl bg-gradient-to-b from-emerald-50 to-white border border-emerald-200/80 p-4 text-center shadow-sm">
                         <div class="text-xl mb-1">${item.icon}</div>
                         <div class="text-xs font-bold text-slate-600">${currentLang === 'fa' ? item.labelFa : item.labelDe}</div>
-                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1 tabular-nums">${item.time}</div>
+                        <div class="text-lg sm:text-xl font-extrabold text-emerald-950 mt-1 tabular-nums">${item.time}</div>
                     </div>
                 `).join('');
             }
@@ -1734,9 +1815,12 @@
             // General 5-prayer & Suhoor-end table linked to active location & date
             const genInfo = document.getElementById('generalScheduleDateLocationInfo');
             if (genInfo) {
+                const modeLabel = activeLocation.country === 'AF'
+                    ? (currentLang === 'fa' ? 'ساعت ۱۲ ساعته افغانستان' : '12h Afghanistan')
+                    : (currentLang === 'fa' ? 'ساعت ۲۴ ساعته اروپا/آلمان' : '24h Europa/Deutschland');
                 genInfo.textContent = currentLang === 'fa'
-                    ? `موقعیت: ${cityDisplayName}، ${countryDisplayName} | ${dateSummaryStr}`
-                    : `Standort: ${cityDisplayName}, ${countryDisplayName} | ${dateSummaryStr}`;
+                    ? `موقعیت: ${cityDisplayName}، ${countryDisplayName} (${modeLabel}) | ${dateSummaryStr}`
+                    : `Standort: ${cityDisplayName}, ${countryDisplayName} (${modeLabel}) | ${dateSummaryStr}`;
             }
 
             const genTbody = document.getElementById('generalFivePrayersTableBody');
@@ -1756,9 +1840,12 @@
             // 30-day Ramadan schedule (19 Dalw 1405 / Feb 8, 2027 -> 18 Hut 1405 / Mar 9, 2027)
             const ramadanCtx = document.getElementById('ramadanLocationContextLine');
             if (ramadanCtx) {
+                const modeLabel = activeLocation.country === 'AF'
+                    ? (currentLang === 'fa' ? 'وقت افغانستان — ۱۲ ساعته' : 'Afghanistan — 12h')
+                    : (currentLang === 'fa' ? 'وقت اروپا / آلمان — ۲۴ ساعته' : 'Europa / Deutschland — 24h');
                 ramadanCtx.textContent = currentLang === 'fa'
-                    ? `موقعیت جدول رمضان: ${cityDisplayName}، ${countryDisplayName} | ${dateSummaryStr}`
-                    : `Standort der Ramadan-Tabelle: ${cityDisplayName}, ${countryDisplayName} | ${dateSummaryStr}`;
+                    ? `موقعیت جدول ۳۰ روزه رمضان: ${cityDisplayName}، ${countryDisplayName} (${modeLabel}) | ${dateSummaryStr}`
+                    : `Standort der 30-Tage-Ramadan-Tabelle: ${cityDisplayName}, ${countryDisplayName} (${modeLabel}) | ${dateSummaryStr}`;
             }
 
             const ramadanStartUtc = Date.UTC(2027, 1, 8);
@@ -1879,9 +1966,12 @@
             updateCountryPresetButtons();
             if (notify) {
                 const name = currentLang === 'fa' ? city.nameFa : city.nameDe;
+                const zoneHint = city.country === 'AF'
+                    ? (currentLang === 'fa' ? 'وقت افغانستان (۱۲ ساعته)' : 'Afghanistan (12h)')
+                    : (currentLang === 'fa' ? 'وقت اروپا/آلمان (۲۴ ساعته)' : 'Europa/Deutschland (24h)');
                 showToast(currentLang === 'fa'
-                    ? `📍 موقعیت روی «${name}» ذخیره شد.`
-                    : `📍 Standort auf „${name}“ gespeichert.`);
+                    ? `📍 موقعیت روی «${name}» (${zoneHint}) ذخیره شد.`
+                    : `📍 Standort auf „${name}“ (${zoneHint}) gespeichert.`);
             }
         }
 
