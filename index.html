@@ -554,30 +554,75 @@
             color: var(--text-main);
         }
 
-        .tasbih-ring {
-            width: 142px;
-            height: 142px;
-            border-radius: 9999px;
-            margin: 0 auto;
+        /* هایلایت آیه در حال تلاوت و حرکت روان متن همگام با قاری */
+        .ayah-block.active-reciting-ayah {
+            border: 2px solid var(--gold-main);
+            background: rgba(197, 155, 39, 0.14);
+            box-shadow: 0 10px 24px -10px rgba(197, 155, 39, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .ayah-block.active-reciting-ayah .ayah-arabic-line {
+            color: var(--emerald-deep);
+        }
+
+        body.dark-theme .ayah-block.active-reciting-ayah .ayah-arabic-line {
+            color: var(--gold-light);
+        }
+
+        /* کارت‌های شش کلمه طیبه و نوار پخش صوتی ویژه افراد کم‌سواد / شنیداری */
+        .kalima-audio-toolbar {
+            background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+            color: #fffdf7;
+            border: 1.5px solid var(--gold-main);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .kalima-card {
+            border-radius: 18px;
+            background: var(--ivory-elevated);
+            padding: 16px;
+            border: 1.5px solid var(--border-color);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at 30% 30%, var(--emerald-mid), var(--emerald-deep));
-            color: #fffdf7;
-            border: 4px solid var(--gold-main);
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.22s ease;
+        }
+
+        .kalima-card.playing-kalima {
+            border-color: var(--gold-main);
+            background: rgba(197, 155, 39, 0.14);
             box-shadow: var(--shadow-soft);
         }
 
-        /* نوار برگشت و خروج از بخش با حفظ جایگاه اسکرول */
-        .section-exit-bar {
+        .kalima-word-token {
+            display: inline-block;
+            padding: 1px 4px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .kalima-word-token.spoken-word {
+            background: rgba(197, 155, 39, 0.28);
+            color: var(--emerald-deep);
+        }
+
+        body.dark-theme .kalima-word-token.spoken-word {
+            color: var(--gold-light);
+        }
+
+        /* نوار برگشت و گزینه بعدی در هر گزینه / انتخاب فعال (بدون دکمه برگشت در بخش‌ها) */
+        .option-step-nav {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-top: 16px;
-            padding-top: 12px;
+            margin-top: 10px;
+            padding-top: 10px;
             border-top: 1px dashed var(--border-color);
         }
 
@@ -795,11 +840,11 @@
 
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--ivory-elevated)] px-4 py-3 text-xs sm:text-sm border border-[var(--border-color)]">
                 <div>
-                    <span id="lbl-selected-city">شهر انتخاب‌شده:</span> <strong id="selected-city-title" class="text-emerald-700 dark:text-amber-300">کابل — ولایت کابل</strong>
+                    <span id="lbl-selected-city">موقعیت ذخیره‌شده فعلی:</span> <strong id="selected-city-title" class="text-emerald-700 dark:text-amber-300">کابل — ولایت کابل</strong>
                 </div>
                 <div id="selected-city-meta" class="font-bold text-[var(--text-muted)]">منطقه زمانی: Asia/Kabul</div>
             </div>
-
+            <div id="city-option-step-nav" class="option-step-nav no-print mb-4"></div>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                 <div class="prayer-time-box highlight-sehar">
                     <div id="box-title-sehar" class="text-xs font-extrabold text-teal-800 dark:text-teal-300">ختم سحری</div>
@@ -885,15 +930,40 @@
         </section>
 
         <!-- =========================================================
-             بخش ۳: شش کلمه طیبه
+             بخش ۳: شش کلمه طیبه (پخش صوتی کامل برای همه، ویژه افراد بدون سواد)
         ========================================================= -->
         <section id="kalimas-section" class="surface-card p-5 sm:p-6">
             <div class="section-heading">
                 <div>
-                    <span id="kalimas-sec-badge" class="section-badge">✦ عقیده و ایمان</span>
+                    <span id="kalimas-sec-badge" class="section-badge">✦ عقیده و ایمان — پخش صوتی گام‌به‌گام</span>
                     <h2 id="kalimas-sec-title" class="mt-1 text-xl font-black sm:text-2xl">شش کلمه طیبه</h2>
                 </div>
+                <div class="no-print flex flex-wrap items-center gap-2">
+                    <label for="kalima-speed-select" id="lbl-kalima-speed" class="text-xs font-extrabold">سرعت خوانش:</label>
+                    <select id="kalima-speed-select" class="select-control text-xs">
+                        <option value="0.72" id="opt-speed-slow">آرام و شمرده (مناسب یادگیری و شنیدن)</option>
+                        <option value="0.92" selected id="opt-speed-normal">عادی و روان</option>
+                    </select>
+                </div>
             </div>
+
+            <div class="kalima-audio-toolbar no-print flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                    <div id="kalima-audio-status" class="text-xs font-black text-amber-300 sm:text-sm">
+                        🎧 پخش صوتی شش کلمه طیبه آماده است — روی هر کلمه بزنید تا با صدای واضح خوانده شود (بدون نیاز به سواد خواندن)
+                    </div>
+                    <div id="kalima-audio-sub" class="text-[11px] text-emerald-100">
+                        امکان پخش پیوسته هر شش کلمه از اول تا آخر، مکث، تکرار و رفتن به کلمه بعدی یا قبلی فراهم است.
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="play-all-kalimas-btn" class="btn-gold text-xs">▶ پخش پیوسته هر ۶ کلمه</button>
+                    <button type="button" id="pause-resume-kalima-btn" class="btn-voice text-xs">⏸ مکث / ادامه</button>
+                    <button type="button" id="repeat-kalima-btn" class="btn-voice text-xs">🔁 تکرار کلمه</button>
+                    <button type="button" id="stop-kalima-btn" class="btn-danger text-xs">⏹ توقف</button>
+                </div>
+            </div>
+
             <div id="kalimas-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
         </section>
 
@@ -943,10 +1013,11 @@
                         🎧 آماده پخش پیوسته: روی هر پاره (۱ تا ۳۰) کلیک کنید تا همان پاره بدون توقف خوانده شود
                     </div>
                     <div id="inline-player-sub" class="text-[11px] text-emerald-100">
-                        پس از کلیک روی هر پاره، تلاوت به صورت خودکار و پیوسته ادامه می‌یابد تا زمانی که خودتان دکمه «توقف تلاوت» را بزنید.
+                        پس از کلیک روی هر پاره، تلاوت به صورت خودکار و پیوسته ادامه می‌یابد و متن آیه‌ها همگام با تلاوت حرکت می‌کند.
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="toggle-auto-scroll-btn" class="btn-voice text-xs">↕ حرکت خودکار آیه‌ها: روشن</button>
                     <button type="button" id="inline-open-modal-btn" class="btn-voice text-xs">📜 مشاهده متن و ترجمه پاره فعال</button>
                     <button type="button" id="inline-stop-juz-btn" class="btn-danger text-xs">⏹ توقف تلاوت</button>
                 </div>
@@ -1164,6 +1235,7 @@
                         <option value="maher">🎙️ ماهر المعیقلی</option>
                     </select>
                     <button type="button" id="btn-play-juz-trans" class="btn-voice" data-action="play-juz-translation">🔊 پخش صدای ترجمه</button>
+                    <button type="button" id="modal-auto-scroll-btn" class="btn-voice text-xs" data-action="toggle-auto-scroll">↕ حرکت خودکار: روشن</button>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <audio id="juz-audio-player" controls preload="metadata" style="height:36px; max-width:100%;"></audio>
@@ -1258,25 +1330,25 @@
                 ramadanAfSpan: '🇦🇫 وقت افغانستان: دوشنبه، ۱۹ دلو ۱۴۰۵ تا سه‌شنبه، ۱۸ حوت ۱۴۰۵',
                 ramadanEuSpan: '🇪🇺 وقت اروپا و آلمان: دوشنبه، ۲۰۲۷/۲/۸ (۸ فبروری ۲۰۲۷) تا سه‌شنبه، ۲۰۲۷/۳/۹ (۹ مارچ ۲۰۲۷)',
                 fAll: 'همه ۳۰ روز',
-                fA1: 'عشره اول (۱–۱۰)',
-                fA2: 'عشره دوم (۱۱–۲۰)',
-                fA3: 'عشره سوم (۲۱–۳۰)',
-                fQadr: 'شب‌های قدر طاق',
-                ramadanSearchPlaceholder: 'جستجوی روز یا تاریخ...',
-                thDay: 'روز رمضان',
-                thAfDate: 'تاریخ افغانستان',
-                thEuDate: 'تاریخ اروپا / آلمان',
-                thSehar: 'ختم سحری',
-                thSunrise: 'طلوع',
-                thDhuhr: 'ظهر',
-                thAsr: 'عصر',
-                thIftar: 'افطاری',
-                thIsha: 'خفتن',
-                dayWord: 'روز',
-                qadrTag: '(شب قدر)',
-                noDayFound: 'هیچ روزی با این جستجو یافت نشد.',
-                kalimasBadge: '✦ عقیده و ایمان',
+                kalimasBadge: '✦ عقیده و ایمان — پخش صوتی گام‌به‌گام',
                 kalimasTitle: 'شش کلمه طیبه',
+                lblKalimaSpeed: 'سرعت خوانش:',
+                optSpeedSlow: 'آرام و شمرده (مناسب یادگیری و شنیدن)',
+                optSpeedNormal: 'عادی و روان',
+                kalimaAudioReady: '🎧 پخش صوتی شش کلمه طیبه آماده است — روی هر کلمه بزنید تا با صدای واضح خوانده شود (بدون نیاز به سواد خواندن)',
+                kalimaAudioSub: 'امکان پخش پیوسته هر شش کلمه از اول تا آخر، مکث، تکرار و رفتن به کلمه بعدی یا قبلی فراهم است.',
+                kalimaAudioPlaying: '🔊 در حال پخش صوتی {title} ({idx} از ۶) — ویژه شنیدن و یادگیری آسان',
+                kalimaAudioPaused: '⏸ پخش صوتی شش کلمه در حالت مکث است. برای ادامه دکمه مکث/ادامه را بزنید.',
+                playAllKalimasBtn: '▶ پخش پیوسته هر ۶ کلمه',
+                pauseResumeKalimaBtn: '⏸ مکث / ادامه',
+                repeatKalimaBtn: '🔁 تکرار کلمه',
+                stopKalimaBtn: '⏹ توقف',
+                playSingleKalimaBtn: '🔊 پخش صوتی این کلمه',
+                nextKalimaBtn: '➡ کلمه بعدی',
+                autoScrollOn: '↕ حرکت خودکار آیه‌ها: روشن',
+                autoScrollOff: '↕ حرکت خودکار آیه‌ها: خاموش',
+                optionBackBtn: '↩ برگشت به گزینه قبل',
+                optionNextBtn: '➡ گزینه بعدی',
                 translationLabel: 'ترجمه:',
                 listenTransBtn: '🔊 شنیدن ترجمه',
                 fiqhBadge: '🕌 فقه حنفی (اهل سنت و جماعت)',
@@ -1404,25 +1476,25 @@
                 ramadanAfSpan: '🇦🇫 Afghanistan-Zeit: Montag, 19. Dalw 1405 bis Dienstag, 18. Hoot 1405',
                 ramadanEuSpan: '🇪🇺 Europa & Deutschland: Montag, 2027/2/8 (08.02.2027) bis Dienstag, 2027/3/9 (09.03.2027)',
                 fAll: 'Alle 30 Tage',
-                fA1: '1. Dekade (1–10)',
-                fA2: '2. Dekade (11–20)',
-                fA3: '3. Dekade (21–30)',
-                fQadr: 'Ungerade Qadr-Nächte',
-                ramadanSearchPlaceholder: 'Tag oder Datum suchen...',
-                thDay: 'Ramadan-Tag',
-                thAfDate: 'Datum Afghanistan',
-                thEuDate: 'Datum Europa / DE',
-                thSehar: 'Suhoor-Ende',
-                thSunrise: 'Sonnenaufgang',
-                thDhuhr: 'Dhuhr',
-                thAsr: 'Asr (Hanafi)',
-                thIftar: 'Iftar / Maghrib',
-                thIsha: 'Isha',
-                dayWord: 'Tag',
-                qadrTag: '(Laylatul Qadr)',
-                noDayFound: 'Kein passender Tag gefunden.',
-                kalimasBadge: '✦ Glaube & Bekenntnis',
+                kalimasBadge: '✦ Glaube & Bekenntnis — Audio-Wiedergabe',
                 kalimasTitle: 'Die Sechs Kalimas (Al-Kalimat As-Sitt)',
+                lblKalimaSpeed: 'Sprechtempo:',
+                optSpeedSlow: 'Langsam & deutlich (ideal zum Zuhören)',
+                optSpeedNormal: 'Normal & flüssig',
+                kalimaAudioReady: '🎧 Audio-Player für alle 6 Kalimas bereit – tippen Sie auf eine Kalima zum Anhören (auch ohne Lesekenntnisse geeignet)',
+                kalimaAudioSub: 'Unterstützt durchgehendes Abspielen aller 6 Kalimas, Pause, Wiederholung sowie Vor- und Zurückspringen.',
+                kalimaAudioPlaying: '🔊 Wiedergabe von {title} ({idx} von 6) läuft…',
+                kalimaAudioPaused: '⏸ Audio-Wiedergabe der Kalimas pausiert.',
+                playAllKalimasBtn: '▶ Alle 6 Kalimas abspielen',
+                pauseResumeKalimaBtn: '⏸ Pause / Weiter',
+                repeatKalimaBtn: '🔁 Wiederholen',
+                stopKalimaBtn: '⏹ Stopp',
+                playSingleKalimaBtn: '🔊 Kalima anhören',
+                nextKalimaBtn: '➡ Nächste Kalima',
+                autoScrollOn: '↕ Auto-Scroll Verse: AN',
+                autoScrollOff: '↕ Auto-Scroll Verse: AUS',
+                optionBackBtn: '↩ Vorherige Option',
+                optionNextBtn: '➡ Nächste Option',
                 translationLabel: 'Bedeutung:',
                 listenTransBtn: '🔊 Übersetzung anhören',
                 fiqhBadge: '🕌 Hanafi-Fiqh (Ahlus-Sunnah wal-Jamaah)',
@@ -1879,7 +1951,8 @@
             TASBIH_COUNT: 'king_asad_tasbih_count_v1',
             TASBIH_PHRASE: 'king_asad_tasbih_phrase_v1',
             TASBIH_GOAL: 'king_asad_tasbih_goal_v1',
-            BUILD_REVISION: 'king_asad_site_revision_v4_2027_02_08'
+            AUTO_SCROLL_JUZ: 'king_asad_juz_autoscroll_v1',
+            BUILD_REVISION: 'king_asad_site_revision_v5_2027_02_08'
         };
 
         function readStorage(key) {
@@ -1919,179 +1992,15 @@
         let activeJuzAyahQueue = [];
         let activeAyahQueueIndex = -1;
         let deferredInstallPrompt = null;
-
-        function loadSavedUserPreferences() {
-            try {
-                const savedLang = readStorage(STORAGE_KEYS.LANG);
-                if (savedLang === 'de' || savedLang === 'fa') {
-                    appState.lang = savedLang;
-                }
-
-                const savedTheme = readStorage(STORAGE_KEYS.THEME);
-                if (savedTheme === 'dark') {
-                    document.body.classList.add('dark-theme');
-                }
-
-                const savedQari = readStorage(STORAGE_KEYS.QARI);
-                if (savedQari && qariProfiles[savedQari]) {
-                    appState.activeReciter = savedQari;
-                }
-
-                const savedCityId = readStorage(STORAGE_KEYS.CITY_ID);
-                if (savedCityId) {
-                    const matchedCity = citiesDB.find(function (c) { return c.id === savedCityId; });
-                    if (matchedCity) {
-                        activeCity = matchedCity;
-                    }
-                }
-
-                const savedRegion = readStorage(STORAGE_KEYS.REGION_FILTER);
-                const regionSelect = document.getElementById('region-filter-select');
-                if (regionSelect && (savedRegion === 'ALL' || savedRegion === 'AF' || savedRegion === 'DE')) {
-                    regionSelect.value = savedRegion;
-                }
-
-                const savedJuzRaw = readStorage(STORAGE_KEYS.COMPLETED_JUZ);
-                if (savedJuzRaw) {
-                    const parsed = JSON.parse(savedJuzRaw);
-                    if (Array.isArray(parsed)) {
-                        completedJuzList = parsed.filter(function (n) { return typeof n === 'number' && n >= 1 && n <= 30; });
-                    }
-                }
-
-                const savedTasbihCount = Number(readStorage(STORAGE_KEYS.TASBIH_COUNT));
-                if (!isNaN(savedTasbihCount) && savedTasbihCount >= 0) {
-                    tasbihCount = savedTasbihCount;
-                }
-
-                const savedTasbihPhrase = readStorage(STORAGE_KEYS.TASBIH_PHRASE);
-                const phraseSel = document.getElementById('tasbih-phrase-select');
-                if (phraseSel && savedTasbihPhrase) {
-                    const exists = Array.prototype.some.call(phraseSel.options, function (opt) { return opt.value === savedTasbihPhrase; });
-                    if (exists) phraseSel.value = savedTasbihPhrase;
-                }
-
-                const savedTasbihGoal = readStorage(STORAGE_KEYS.TASBIH_GOAL);
-                const goalSel = document.getElementById('tasbih-goal');
-                if (goalSel && savedTasbihGoal) {
-                    const existsGoal = Array.prototype.some.call(goalSel.options, function (opt) { return opt.value === savedTasbihGoal; });
-                    if (existsGoal) goalSel.value = savedTasbihGoal;
-                }
-            } catch (e) {}
-        }
-
-        function t(key) {
-            const pack = i18n[appState.lang] || i18n.fa;
-            return pack[key] || i18n.fa[key] || key;
-        }
-
-        function getCityName(city) {
-            return appState.lang === 'de' ? city.nameDe : city.nameFa;
-        }
-
-        function getCityState(city) {
-            return appState.lang === 'de' ? city.stateDe : city.stateFa;
-        }
-
-        function getQariLabel(qariKey) {
-            const prof = qariProfiles[qariKey] || qariProfiles.barkatullah;
-            return appState.lang === 'de' ? prof.labelDe : prof.labelFa;
-        }
-
-        /* =========================================================
-           ۴.۱ نصب مستقیم در همان مرورگر فعلی (PWA Standalone)
-        ========================================================= */
-        function generatePwaAppIconDataUrl(size) {
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = size;
-                canvas.height = size;
-                const ctx = canvas.getContext('2d');
-                if (!ctx) return '';
-
-                const r = size * 0.22;
-                ctx.beginPath();
-                ctx.moveTo(r, 0);
-                ctx.lineTo(size - r, 0);
-                ctx.quadraticCurveTo(size, 0, size, r);
-                ctx.lineTo(size, size - r);
-                ctx.quadraticCurveTo(size, size, size - r, size);
-                ctx.lineTo(r, size);
-                ctx.quadraticCurveTo(0, size, 0, size - r);
-                ctx.lineTo(0, r);
-                ctx.quadraticCurveTo(0, 0, r, 0);
-                ctx.closePath();
-
-                const grad = ctx.createLinearGradient(0, 0, size, size);
-                grad.addColorStop(0, '#06392d');
-                grad.addColorStop(1, '#0b5a47');
-                ctx.fillStyle = grad;
-                ctx.fill();
-
-                ctx.lineWidth = Math.max(4, size * 0.025);
-                ctx.strokeStyle = '#d9b13b';
-                ctx.stroke();
-
-                const cx = size * 0.48;
-                const cy = size * 0.44;
-                const moonR = size * 0.23;
-                ctx.fillStyle = '#e5c466';
-                ctx.beginPath();
-                ctx.arc(cx, cy, moonR, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#074234';
-                ctx.beginPath();
-                ctx.arc(cx + moonR * 0.36, cy - moonR * 0.14, moonR * 0.84, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#fffdf7';
-                ctx.beginPath();
-                ctx.arc(cx + moonR * 0.56, cy - moonR * 0.2, size * 0.032, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#f0d378';
-                ctx.font = '800 ' + Math.round(size * 0.095) + 'px Inter, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('KING ASAD', size * 0.5, size * 0.82);
-
-                return canvas.toDataURL('image/png');
-            } catch (e) {
-                return '';
-            }
-        }
-
-        function initPwaSupport() {
-            try {
-                const icon192 = generatePwaAppIconDataUrl(192);
-                const icon512 = generatePwaAppIconDataUrl(512);
-
-                if (icon512) {
-                    const appleIconEl = document.getElementById('dynamic-apple-touch-icon');
-                    const favIconEl = document.getElementById('dynamic-favicon');
-                    if (appleIconEl) appleIconEl.href = icon512;
-                    if (favIconEl) favIconEl.href = icon192 || icon512;
-                }
-
-                const startUrl = (window.location.href && window.location.href.indexOf('http') === 0)
-                    ? window.location.href.split('#')[0]
-                    : './';
-
-                const manifestObj = {
-                    name: 'موضوعات عمومی و ماه رمضان | KING ASAD',
-                    short_name: 'رمضان KING ASAD',
-                    description: 'Hanafi Prayer Times, 30-Day Ramadan Schedule & Continuous Quran | KING ASAD',
-                    start_url: startUrl,
-                    display: 'standalone',
-                    orientation: 'portrait',
-                    background_color: '#06392d',
-                    theme_color: '#06392d',
-                    icons: [
-                        { src: icon192 || icon512, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-                        { src: icon512 || icon192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-                    ]
-                };
+        let autoScrollJuzEnabled = true;
+        let activeKalimaIndex = 0;
+        let kalimaSequenceActive = false;
+        let kalimaPaused = false;
+        let activeOptionState = {
+            group: 'city',
+            index: 0,
+            label: ''
+        };
 
                 const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
                 const manifestUrl = URL.createObjectURL(manifestBlob);
@@ -2103,7 +2012,7 @@
                     window.location.hostname === '127.0.0.1';
 
                 if ('serviceWorker' in navigator && isSecureLocal) {
-                    const cacheName = 'king-asad-ramadan-pwa-v4';
+                    const cacheName = 'king-asad-ramadan-pwa-v5';
                     const swCode = [
                         "const CACHE_NAME = '" + cacheName + "';",
                         "self.addEventListener('install', function(e) {",
@@ -2387,16 +2296,16 @@
 
                 setText('kalimas-sec-badge', 'kalimasBadge');
                 setText('kalimas-sec-title', 'kalimasTitle');
-
-                setText('fiqh-sec-badge', 'fiqhBadge');
-                setText('fiqh-sec-title', 'fiqhTitle');
-                setText('tab-taharah', 'tabTaharah');
-                setText('tab-five', 'tabFive');
-                setText('tab-special', 'tabSpecial');
-
-                setText('juz-sec-badge', 'juzBadge');
-                setText('juz-sec-title', 'juzTitle');
-                setText('inline-open-modal-btn', 'openModalTextBtn');
+                setText('lbl-kalima-speed', 'lblKalimaSpeed');
+                setText('opt-speed-slow', 'optSpeedSlow');
+                setText('opt-speed-normal', 'optSpeedNormal');
+                setText('kalima-audio-status', 'kalimaAudioReady');
+                setText('kalima-audio-sub', 'kalimaAudioSub');
+                setText('play-all-kalimas-btn', 'playAllKalimasBtn');
+                setText('pause-resume-kalima-btn', 'pauseResumeKalimaBtn');
+                setText('repeat-kalima-btn', 'repeatKalimaBtn');
+                setText('stop-kalima-btn', 'stopKalimaBtn');
+                syncAutoScrollButtons();
                 setText('inline-stop-juz-btn', 'stopRecitationBtn');
                 setText('inline-player-sub', 'inlinePlayerSub');
 
@@ -2448,6 +2357,7 @@
                 populate114SurahSelect();
                 loadSurah114(Number(document.getElementById('surah-114-select').value) || 1);
                 refreshTasbih();
+                renderOptionStepNavigation();
                 updateInstallUiState();
                 updateClocksAndCountdown();
             } catch (e) {}
@@ -2846,7 +2756,7 @@
 
         /* =========================================================
            ۷. رندر شش کلمه، فقه حنفی، معلومات صوتی، ادعیه و تسبیح
-           + گزینه‌های خروج با ماندن در همان جایگاه، بخش بعدی و برگشت
+           + ناوبری گزینه قبل و گزینه بعدی در هر گزینه (بدون دکمه برگشت در فهرست بخش‌ها)
         ========================================================= */
         const mainSectionOrder = [
             { id: 'times-section', labelFa: 'ساعت و اوقات', labelDe: 'Gebetszeiten' },
@@ -2868,6 +2778,43 @@
             const item = mainSectionOrder.find(function (s) { return s.id === secId; });
             if (!item) return secId;
             return appState.lang === 'de' ? item.labelDe : item.labelFa;
+        }
+
+        function renderOptionStepNavigation() {
+            const cityNav = document.getElementById('city-option-step-nav');
+            if (cityNav) {
+                const idx = citiesDB.findIndex(function (c) { return c.id === activeCity.id; });
+                const safeIdx = idx >= 0 ? idx : 0;
+                const prevCity = citiesDB[(safeIdx - 1 + citiesDB.length) % citiesDB.length];
+                const nextCity = citiesDB[(safeIdx + 1) % citiesDB.length];
+                cityNav.innerHTML =
+                    '<span class="text-xs font-extrabold text-[var(--text-muted)]">' + getCityName(activeCity) + ' (' + (safeIdx + 1) + ' / ' + citiesDB.length + ')</span>' +
+                    '<div class="flex flex-wrap gap-2">' +
+                    '<button type="button" class="btn-voice text-xs" id="step-prev-city-btn">' + t('optionBackBtn') + ' (' + getCityName(prevCity) + ')</button>' +
+                    '<button type="button" class="btn-emerald text-xs" id="step-next-city-btn">' + t('optionNextBtn') + ' (' + getCityName(nextCity) + ')</button>' +
+                    '</div>';
+
+                const prevBtn = document.getElementById('step-prev-city-btn');
+                const nextBtn = document.getElementById('step-next-city-btn');
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', function () {
+                        activeCity = prevCity;
+                        writeStorage(STORAGE_KEYS.CITY_ID, activeCity.id);
+                        populateCitySelector();
+                        renderOptionStepNavigation();
+                        updateClocksAndCountdown();
+                    });
+                }
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', function () {
+                        activeCity = nextCity;
+                        writeStorage(STORAGE_KEYS.CITY_ID, activeCity.id);
+                        populateCitySelector();
+                        renderOptionStepNavigation();
+                        updateClocksAndCountdown();
+                    });
+                }
+            }
         }
 
         function populateReturnSectionDropdown() {
@@ -2899,6 +2846,7 @@
             }
         }
 
+        // در فهرست اصلی بخش‌ها دکمه برگشت قرار نمی‌گیرد؛ با انتخاب هر گزینه، دکمه برگشت و گزینه بعدی در اختیار کاربر قرار می‌گیرد
         function attachSectionExitControls() {
             mainSectionOrder.forEach(function (secMeta, idx) {
                 const secEl = document.getElementById(secMeta.id);
@@ -2924,7 +2872,6 @@
                     lastReturnSecName = getSectionTitleById(secMeta.id);
                     lastReturnFromName = '';
                     refreshReturnNavigationBar();
-                    // ماندن دقیق در همان جایگاه فعلی بدون پرش اسکرول
                     window.scrollTo({ top: currentScrollY, behavior: 'auto' });
                 });
 
@@ -2954,27 +2901,115 @@
             });
         }
 
+        function formatKalimaWordsHtml(arabicText) {
+            const words = arabicText.split(/\s+/).filter(Boolean);
+            return words.map(function (w, i) {
+                return '<span class="kalima-word-token" data-kalima-word="' + i + '">' + w + '</span>';
+            }).join(' ');
+        }
+
+        function highlightKalimaWordByRatio(kalimaIdx, ratio) {
+            try {
+                const card = document.querySelector('[data-kalima-card="' + kalimaIdx + '"]');
+                if (!card) return;
+                const tokens = card.querySelectorAll('.kalima-word-token');
+                if (!tokens.length) return;
+                const activeIdx = Math.min(tokens.length - 1, Math.max(0, Math.floor(ratio * tokens.length)));
+                tokens.forEach(function (tok, idx) {
+                    tok.classList.toggle('spoken-word', idx <= activeIdx);
+                });
+            } catch (e) {}
+        }
+
+        function speakKalimaByIndex(idx, playAllSequence) {
+            try {
+                const safeIdx = ((Number(idx) % sixKalimas.length) + sixKalimas.length) % sixKalimas.length;
+                activeKalimaIndex = safeIdx;
+                kalimaSequenceActive = Boolean(playAllSequence);
+                kalimaPaused = false;
+
+                document.querySelectorAll('.kalima-card').forEach(function (c) {
+                    c.classList.toggle('playing-kalima', Number(c.getAttribute('data-kalima-card')) === safeIdx);
+                });
+                document.querySelectorAll('.kalima-word-token.spoken-word').forEach(function (tEl) {
+                    tEl.classList.remove('spoken-word');
+                });
+
+                const k = sixKalimas[safeIdx];
+                const isDe = appState.lang === 'de';
+                const title = isDe ? k.titleDe : k.titleFa;
+                const meaning = isDe ? k.meaningDe : k.meaningFa;
+                const statusEl = document.getElementById('kalima-audio-status');
+                if (statusEl) {
+                    statusEl.textContent = t('kalimaAudioPlaying')
+                        .replace('{title}', title)
+                        .replace('{idx}', String(safeIdx + 1));
+                }
+
+                const spokenScript = isDe
+                    ? (title + '. ' + k.translit + '. ' + meaning)
+                    : (title + '. ' + meaning);
+
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const speedSel = document.getElementById('kalima-speed-select');
+                    const rateVal = speedSel ? (Number(speedSel.value) || 0.9) : 0.9;
+                    const utter = new SpeechSynthesisUtterance(spokenScript);
+                    utter.lang = isDe ? 'de-DE' : 'fa-IR';
+                    utter.rate = rateVal;
+
+                    let tick = 0;
+                    const totalTicks = Math.max(8, spokenScript.split(/\s+/).length);
+                    clearInterval(speakKalimaByIndex._timer);
+                    speakKalimaByIndex._timer = setInterval(function () {
+                        if (kalimaPaused) return;
+                        tick += 1;
+                        highlightKalimaWordByRatio(safeIdx, Math.min(1, tick / totalTicks));
+                    }, 360);
+
+                    utter.onend = function () {
+                        clearInterval(speakKalimaByIndex._timer);
+                        highlightKalimaWordByRatio(safeIdx, 1);
+                        if (kalimaSequenceActive && !kalimaPaused) {
+                            if (safeIdx + 1 < sixKalimas.length) {
+                                speakKalimaByIndex(safeIdx + 1, true);
+                            } else {
+                                kalimaSequenceActive = false;
+                                if (statusEl) statusEl.textContent = t('kalimaAudioReady');
+                            }
+                        }
+                    };
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {}
+        }
+
         function renderSixKalimas() {
             const container = document.getElementById('kalimas-grid');
             if (!container) return;
             const isDe = appState.lang === 'de';
-            container.innerHTML = sixKalimas.map(function (k) {
+            container.innerHTML = sixKalimas.map(function (k, idx) {
                 const num = isDe ? k.numDe : k.numFa;
                 const title = isDe ? k.titleDe : k.titleFa;
                 const meaning = isDe ? k.meaningDe : k.meaningFa;
+                const nextK = sixKalimas[(idx + 1) % sixKalimas.length];
+                const nextTitle = isDe ? nextK.titleDe : nextK.titleFa;
+                const isPlaying = activeKalimaIndex === idx && kalimaSequenceActive;
+
                 return (
-                    '<div class="rounded-2xl bg-[var(--ivory-elevated)] p-4 border border-[var(--border-color)] flex flex-col justify-between gap-3">' +
+                    '<div class="kalima-card ' + (isPlaying ? 'playing-kalima' : '') + '" data-kalima-card="' + idx + '">' +
                     '<div>' +
                     '<div class="flex items-center justify-between gap-2 mb-2">' +
-                    '<span class="text-xs font-extrabold text-[var(--gold-main)]">' + num + '</span>' +
+                    '<span class="text-xs font-extrabold text-[var(--gold-main)]">' + num + ' (' + (idx + 1) + '/6)</span>' +
                     '<span class="text-xs font-extrabold">' + title + '</span>' +
                     '</div>' +
-                    '<div class="font-arabic text-lg font-bold mb-2">' + k.arabic + '</div>' +
+                    '<div class="font-arabic text-lg font-bold mb-2">' + formatKalimaWordsHtml(k.arabic) + '</div>' +
                     '<div class="text-xs text-[var(--text-muted)] mb-2">' + k.translit + '</div>' +
                     '<div class="text-xs sm:text-sm font-semibold"><strong>' + t('translationLabel') + '</strong> ' + meaning + '</div>' +
                     '</div>' +
-                    '<div class="no-print pt-1">' +
-                    '<button type="button" class="btn-voice" data-speak-text="' + encodeURIComponent(title + ': ' + meaning) + '">' + t('listenTransBtn') + '</button>' +
+                    '<div class="option-step-nav no-print">' +
+                    '<button type="button" class="btn-gold text-xs" data-play-kalima="' + idx + '">' + t('playSingleKalimaBtn') + '</button>' +
+                    '<button type="button" class="btn-voice text-xs" data-next-kalima="' + ((idx + 1) % sixKalimas.length) + '">' + t('nextKalimaBtn') + ' (' + nextTitle + ')</button>' +
                     '</div>' +
                     '</div>'
                 );
@@ -2986,9 +3021,16 @@
             if (!panel) return;
             const isDe = appState.lang === 'de';
             const items = fiqhSections[appState.fiqhTab] || fiqhSections.taharah;
-            panel.innerHTML = items.map(function (item) {
+            const tabOrder = ['taharah', 'five-prayers', 'special-prayers'];
+            const curTabIdx = Math.max(0, tabOrder.indexOf(appState.fiqhTab));
+            const nextTabKey = tabOrder[(curTabIdx + 1) % tabOrder.length];
+            const prevTabKey = tabOrder[(curTabIdx - 1 + tabOrder.length) % tabOrder.length];
+
+            panel.innerHTML = items.map(function (item, idx) {
                 const title = isDe ? item.titleDe : item.titleFa;
                 const body = isDe ? item.bodyDe : item.bodyFa;
+                const nextItem = items[(idx + 1) % items.length];
+                const nextTitle = isDe ? nextItem.titleDe : nextItem.titleFa;
                 return (
                     '<div class="rounded-2xl bg-[var(--ivory-elevated)] p-4 border border-[var(--border-color)]">' +
                     '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
@@ -2996,6 +3038,10 @@
                     '<button type="button" class="btn-voice no-print" data-speak-text="' + encodeURIComponent(title + '. ' + body) + '">' + t('listenAudioBtn') + '</button>' +
                     '</div>' +
                     '<p class="whitespace-pre-line text-xs sm:text-sm leading-relaxed">' + body + '</p>' +
+                    '<div class="option-step-nav no-print">' +
+                    '<button type="button" class="btn-voice text-xs" data-select-fiqh-tab="' + prevTabKey + '">' + t('optionBackBtn') + '</button>' +
+                    '<button type="button" class="btn-emerald text-xs" data-select-fiqh-tab="' + nextTabKey + '">' + t('optionNextBtn') + ' (' + nextTitle + ')</button>' +
+                    '</div>' +
                     '</div>'
                 );
             }).join('');
@@ -3005,9 +3051,11 @@
             const isDe = appState.lang === 'de';
             const kList = document.getElementById('knowledge-cards-list');
             if (kList) {
-                kList.innerHTML = islamicKnowledgeList.map(function (item) {
+                kList.innerHTML = islamicKnowledgeList.map(function (item, idx) {
                     const title = isDe ? item.titleDe : item.titleFa;
                     const speech = isDe ? item.speechDe : item.speechFa;
+                    const nextIdx = (idx + 1) % islamicKnowledgeList.length;
+                    const prevIdx = (idx - 1 + islamicKnowledgeList.length) % islamicKnowledgeList.length;
                     return (
                         '<div class="rounded-2xl bg-[var(--ivory-elevated)] p-4 border border-[var(--border-color)]">' +
                         '<div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">' +
@@ -3015,6 +3063,10 @@
                         '<button type="button" class="btn-gold text-xs no-print" data-speak-text="' + encodeURIComponent(title + '. ' + speech) + '">' + t('playKnowBtn') + '</button>' +
                         '</div>' +
                         '<p class="text-xs sm:text-sm text-[var(--text-muted)]">' + speech + '</p>' +
+                        '<div class="option-step-nav no-print">' +
+                        '<button type="button" class="btn-voice text-xs" data-focus-knowledge="' + prevIdx + '">' + t('optionBackBtn') + '</button>' +
+                        '<button type="button" class="btn-emerald text-xs" data-focus-knowledge="' + nextIdx + '">' + t('optionNextBtn') + '</button>' +
+                        '</div>' +
                         '</div>'
                     );
                 }).join('');
@@ -3022,15 +3074,23 @@
 
             const dList = document.getElementById('duas-cards-list');
             if (dList) {
-                dList.innerHTML = duasList.map(function (d) {
+                dList.innerHTML = duasList.map(function (d, idx) {
                     const title = isDe ? d.titleDe : d.titleFa;
                     const meaning = isDe ? d.meaningDe : d.meaningFa;
+                    const nextIdx = (idx + 1) % duasList.length;
+                    const prevIdx = (idx - 1 + duasList.length) % duasList.length;
                     return (
                         '<div class="rounded-2xl bg-[var(--ivory-elevated)] p-4 border border-[var(--border-color)]">' +
                         '<div class="text-xs font-extrabold text-[var(--gold-main)] mb-1">' + title + '</div>' +
                         '<div class="font-arabic text-base font-bold mb-1.5">' + d.arabic + '</div>' +
                         '<div class="text-xs mb-2"><strong>' + t('translationLabel') + '</strong> ' + meaning + '</div>' +
+                        '<div class="option-step-nav no-print">' +
                         '<button type="button" class="btn-voice no-print" data-speak-text="' + encodeURIComponent(title + ': ' + meaning) + '">' + t('listenTransBtn') + '</button>' +
+                        '<div class="flex gap-1.5">' +
+                        '<button type="button" class="btn-voice text-xs" data-focus-dua="' + prevIdx + '">' + t('optionBackBtn') + '</button>' +
+                        '<button type="button" class="btn-emerald text-xs" data-focus-dua="' + nextIdx + '">' + t('optionNextBtn') + '</button>' +
+                        '</div>' +
+                        '</div>' +
                         '</div>'
                     );
                 }).join('');
@@ -3078,30 +3138,29 @@
                         '<div class="text-xs font-extrabold mb-1">' + name + '</div>' +
                         '<div class="text-[11px] text-[var(--text-muted)] mb-1">' + t('startLabel') + ' ' + meta.startSurahName + '، ' + t('ayahLabel') + ' ' + meta.startAyah + '</div>' +
                         '<div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 mb-2.5">🎙️ ' + qariName + '</div>' +
-                        '<button type="button" class="btn-gold w-full py-1.5 text-xs" data-juz="' + juzNum + '" data-open-juz="' + juzNum + '">' +
-                        t('playJuzCardBtn') + ' ' + juzNum +
-                        '</button>' +
-                        '</div>'
-                    );
-                }).join('');
-            } catch (err) {}
+        function syncAutoScrollButtons() {
+            const label = autoScrollJuzEnabled ? t('autoScrollOn') : t('autoScrollOff');
+            const b1 = document.getElementById('toggle-auto-scroll-btn');
+            const b2 = document.getElementById('modal-auto-scroll-btn');
+            if (b1) b1.textContent = label;
+            if (b2) b2.textContent = label;
         }
 
-        function updateJuzStatusBar(juzNum, qariKey, statusText) {
+        function highlightAndScrollAyahInModal(ayahQueueIdx) {
             try {
-                const exactJuz = Math.min(30, Math.max(1, Number(juzNum) || 1));
-                const qariName = getQariLabel(qariKey);
-                const meta = juzExactMeta[exactJuz] || juzExactMeta[1];
-
-                const recBadge = document.getElementById('status-reciter-badge');
-                const juzBadge = document.getElementById('status-juz-badge');
-                populate114SurahSelect();
-                loadSurah114(Number(document.getElementById('surah-114-select').value) || 1);
-                refreshTasbih();
-                attachSectionExitControls();
-                refreshReturnNavigationBar();
-                updateInstallUiState();
-                updateClocksAndCountdown();
+                const bodyEl = document.getElementById('modal-juz-body');
+                if (!bodyEl) return;
+                const blocks = bodyEl.querySelectorAll('[data-ayah-block-index]');
+                blocks.forEach(function (blk) {
+                    const isCurrent = Number(blk.getAttribute('data-ayah-block-index')) === Number(ayahQueueIdx);
+                    blk.classList.toggle('active-reciting-ayah', isCurrent);
+                    if (isCurrent && autoScrollJuzEnabled) {
+                        blk.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }
+                });
             } catch (e) {}
         }
 
@@ -3124,6 +3183,7 @@
                     audio.src = nextUrl;
                     audio.load();
                     audio.play().catch(function () {});
+                    highlightAndScrollAyahInModal(activeAyahQueueIndex);
                     updateJuzStatusBar(
                         appState.activeJuz,
                         appState.activeReciter,
@@ -3294,18 +3354,19 @@
                             arAyahs.map(function (a, i) {
                                 const trText = trAyahs[i] ? trAyahs[i].text : '';
                                 return (
-                                    '<div class="ayah-block">' +
+                                    '<div class="ayah-block" data-ayah-block-index="' + i + '">' +
                                     '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.74rem; color:var(--gold-main); font-weight:800; margin-bottom:6px;">' +
                                     '<span>' + t('juzPrefix') + ' ' + exactJuz + ' • ' + a.surah.name + ' — ' + t('ayahLabel') + ' ' + a.numberInSurah + '</span>' +
                                     '<button type="button" class="btn-voice" style="padding:4px 8px; font-size:0.7rem;" data-play-juz-ayah="' + i + '">▶</button>' +
                                     '</div>' +
-                                    '<div class="font-arabic" style="font-size:1.45rem; line-height:2.15;">' +
+                                    '<div class="font-arabic ayah-arabic-line" style="font-size:1.45rem; line-height:2.15;">' +
                                     a.text + ' ﴿' + a.numberInSurah + '﴾' +
                                     '</div>' +
                                     '<div class="ayah-translation"><strong>' + t('translationLabel') + '</strong> ' + trText + '</div>' +
                                     '</div>'
                                 );
                             }).join('');
+                        highlightAndScrollAyahInModal(activeAyahQueueIndex);
                     } else {
                         throw new Error('Juz load error');
                     }
@@ -3402,6 +3463,12 @@
             try {
                 initPwaSupport();
                 loadSavedUserPreferences();
+
+                const savedAutoScroll = readStorage(STORAGE_KEYS.AUTO_SCROLL_JUZ);
+                if (savedAutoScroll !== null) {
+                    autoScrollJuzEnabled = savedAutoScroll !== 'false';
+                }
+                syncAutoScrollButtons();
 
                 const globalQariSel = document.getElementById('global-qari-select');
                 if (globalQariSel) globalQariSel.value = appState.activeReciter;
@@ -3514,8 +3581,50 @@
                     openAndPlayJuz(appState.activeJuz, true);
                 });
 
-                document.getElementById('print-ramadan-btn').addEventListener('click', function () {
-                    window.print();
+                const toggleAutoScrollHandler = function () {
+                    autoScrollJuzEnabled = !autoScrollJuzEnabled;
+                    writeStorage(STORAGE_KEYS.AUTO_SCROLL_JUZ, String(autoScrollJuzEnabled));
+                    syncAutoScrollButtons();
+                    if (autoScrollJuzEnabled) {
+                        highlightAndScrollAyahInModal(activeAyahQueueIndex);
+                    }
+                };
+                const inlineAutoScrollBtn = document.getElementById('toggle-auto-scroll-btn');
+                if (inlineAutoScrollBtn) inlineAutoScrollBtn.addEventListener('click', toggleAutoScrollHandler);
+
+                document.getElementById('play-all-kalimas-btn').addEventListener('click', function () {
+                    speakKalimaByIndex(activeKalimaIndex, true);
+                });
+                document.getElementById('pause-resume-kalima-btn').addEventListener('click', function () {
+                    if (!('speechSynthesis' in window)) return;
+                    const statusEl = document.getElementById('kalima-audio-status');
+                    if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+                        window.speechSynthesis.pause();
+                        kalimaPaused = true;
+                        if (statusEl) statusEl.textContent = t('kalimaAudioPaused');
+                    } else if (window.speechSynthesis.paused) {
+                        window.speechSynthesis.resume();
+                        kalimaPaused = false;
+                        const k = sixKalimas[activeKalimaIndex] || sixKalimas[0];
+                        if (statusEl) {
+                            statusEl.textContent = t('kalimaAudioPlaying')
+                                .replace('{title}', appState.lang === 'de' ? k.titleDe : k.titleFa)
+                                .replace('{idx}', String(activeKalimaIndex + 1));
+                        }
+                    } else {
+                        speakKalimaByIndex(activeKalimaIndex, kalimaSequenceActive);
+                    }
+                });
+                document.getElementById('repeat-kalima-btn').addEventListener('click', function () {
+                    speakKalimaByIndex(activeKalimaIndex, false);
+                });
+                document.getElementById('stop-kalima-btn').addEventListener('click', function () {
+                    kalimaSequenceActive = false;
+                    kalimaPaused = false;
+                    clearInterval(speakKalimaByIndex._timer);
+                    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                    const statusEl = document.getElementById('kalima-audio-status');
+                    if (statusEl) statusEl.textContent = t('kalimaAudioReady');
                 });
 
                 document.getElementById('region-filter-select').addEventListener('change', function (e) {
@@ -3611,6 +3720,53 @@
                         return;
                     }
 
+                    const playKalimaBtn = target.closest('[data-play-kalima]');
+                    if (playKalimaBtn) {
+                        const kIdx = Number(playKalimaBtn.getAttribute('data-play-kalima')) || 0;
+                        speakKalimaByIndex(kIdx, false);
+                        return;
+                    }
+
+                    const nextKalimaBtn = target.closest('[data-next-kalima]');
+                    if (nextKalimaBtn) {
+                        const nkIdx = Number(nextKalimaBtn.getAttribute('data-next-kalima')) || 0;
+                        speakKalimaByIndex(nkIdx, kalimaSequenceActive);
+                        return;
+                    }
+
+                    const selectFiqhTabBtn = target.closest('[data-select-fiqh-tab]');
+                    if (selectFiqhTabBtn) {
+                        const tKey = selectFiqhTabBtn.getAttribute('data-select-fiqh-tab') || 'taharah';
+                        appState.fiqhTab = tKey;
+                        document.querySelectorAll('[data-fiqh-tab]').forEach(function (b) {
+                            b.classList.toggle('active', b.getAttribute('data-fiqh-tab') === tKey);
+                        });
+                        renderFiqhSection();
+                        return;
+                    }
+
+                    const focusKnowBtn = target.closest('[data-focus-knowledge]');
+                    if (focusKnowBtn) {
+                        const kIdx = Number(focusKnowBtn.getAttribute('data-focus-knowledge')) || 0;
+                        const kCards = document.querySelectorAll('#knowledge-cards-list > div');
+                        if (kCards[kIdx]) {
+                            kCards[kIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            const btn = kCards[kIdx].querySelector('[data-speak-text]');
+                            if (btn) btn.click();
+                        }
+                        return;
+                    }
+
+                    const focusDuaBtn = target.closest('[data-focus-dua]');
+                    if (focusDuaBtn) {
+                        const dIdx = Number(focusDuaBtn.getAttribute('data-focus-dua')) || 0;
+                        const dCards = document.querySelectorAll('#duas-cards-list > div');
+                        if (dCards[dIdx]) {
+                            dCards[dIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        return;
+                    }
+
                     const fiqhBtn = target.closest('[data-fiqh-tab]');
                     if (fiqhBtn) {
                         appState.fiqhTab = fiqhBtn.getAttribute('data-fiqh-tab') || 'taharah';
@@ -3643,6 +3799,7 @@
                             audio.src = 'https://everyayah.com/data/' + prof.everyAyahFolder + '/' + item.surah + item.ayah + '.mp3';
                             audio.load();
                             audio.play().catch(function () {});
+                            highlightAndScrollAyahInModal(activeAyahQueueIndex);
                             updateJuzStatusBar(appState.activeJuz, appState.activeReciter, item.surahName + ' (' + t('ayahLabel') + ' ' + item.numInSurah + ')');
                         }
                         return;
@@ -3656,6 +3813,8 @@
                             if (m) m.classList.remove('open');
                         } else if (act === 'stop-juz-audio') {
                             stopAllQuranAndSpeech(true);
+                        } else if (act === 'toggle-auto-scroll') {
+                            toggleAutoScrollHandler();
                         } else if (act === 'prev-juz') {
                             const prevNum = activeModalJuz > 1 ? activeModalJuz - 1 : 30;
                             openAndPlayJuz(prevNum, true);
