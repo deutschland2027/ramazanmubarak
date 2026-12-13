@@ -8,6 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="موضوعات و رمضان | KING ASAD">
+    <link id="dynamicManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B9%D9%85%D9%88%D9%85%DB%8C%20%D9%88%20%D9%85%D8%A7%D9%87%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%20%7C%20KING%20ASAD%22%2C%22short_name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D9%88%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23052e24%22%2C%22theme_color%22%3A%22%23052e24%22%7D">
     <title>موضوعات عمومی و ماه رمضان | Allgemeine Themen &amp; Ramadan — KING ASAD</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -164,7 +165,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white" dir="rtl" data-version="v31">
+<body class="min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white" dir="rtl" data-version="v32">
 
     <!-- 1. Top Brand & Controls Bar + 8 Navigation Tabs -->
     <header class="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md text-white border-b border-amber-400/30 shadow-lg">
@@ -245,12 +246,15 @@
         </div>
     </div>
 
-    <!-- 2. One-Click Phone Installation Banner Shown Immediately to Every Visitor -->
+    <!-- 2. Prominent One-Click Phone Installation Banner Shown Immediately to Every Visitor -->
     <div id="visitorInstallBanner" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
-        <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white border-2 border-amber-400/75 px-4 py-3.5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white border-2 border-amber-400/80 px-4 py-3.5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
                     <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold">📲 PWA</span>
+                    <span id="visitorInstallBadgeState" class="px-2.5 py-0.5 rounded-full bg-emerald-800 border border-amber-300/40 text-amber-200 text-[11px] font-bold">
+                        آماده نصب روی صفحه گوشی
+                    </span>
                     <span class="text-xs sm:text-sm font-extrabold text-amber-200" data-i18n="visitorInstallTitle">
                         نصب برنامه روی گوشی تنها با یک کلیک در همین مرورگر
                     </span>
@@ -260,7 +264,7 @@
                 </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="handleDirectInstall()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-xs sm:text-sm font-extrabold shadow-md cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5">
+                <button type="button" id="oneClickInstallActionBtn" onclick="handleDirectInstall()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-xs sm:text-sm font-extrabold shadow-md cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5">
                     <span>📲</span>
                     <span data-i18n="oneClickInstallBtn">نصب با یک کلیک</span>
                 </button>
@@ -400,7 +404,7 @@
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <span id="scheduleRegionBadge" class="px-3 py-1 rounded-full bg-emerald-900 text-amber-200 text-xs font-extrabold">
-                            🇦🇫 وقت افغانستان (Asia/Kabul • ۱۲ ساعته AM/PM)
+                            🇦🇫 وقت افغانستان (Asia/Kabul • ۱۲ ساعته ق.ظ/ب.ظ)
                         </span>
                         <span id="scheduleCityBadge" class="px-3 py-1 rounded-full bg-white border border-emerald-300 text-emerald-950 text-xs font-bold">
                             📍 کابل
@@ -893,7 +897,7 @@
     <footer class="bg-emerald-950 text-emerald-100 border-t border-amber-400/30 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div class="font-bold text-amber-300">
-                KING ASAD • موضوعات عمومی و ماه رمضان (v31) — فقه مذهب حنفی
+                KING ASAD • موضوعات عمومی و ماه رمضان (v32) — فقه مذهب حنفی
             </div>
             <div class="text-emerald-200/85 text-center sm:text-end" data-i18n="footerNotice">
                 اوقات شرعی بر اساس مختصات جغرافیایی شهر و معیار حنفی محاسبه می‌شوند؛ برای احتیاط شرعی چند دقیقه دقت فرمایید.
@@ -914,14 +918,14 @@
         });
 
         const STORAGE_KEYS = {
-            LOCATION: 'king_asad_v31_location',
-            LANGUAGE: 'king_asad_v31_lang',
-            SECTION: 'king_asad_v31_section',
-            TASBIH_COUNT: 'king_asad_v31_tasbih_count',
-            TASBIH_TARGET: 'king_asad_v31_tasbih_target',
-            JUZ_NUM: 'king_asad_v31_juz_num',
-            JUZ_RECITER: 'king_asad_v31_juz_reciter',
-            SURAH_NUM: 'king_asad_v31_surah_num'
+            LOCATION: 'king_asad_v32_location',
+            LANGUAGE: 'king_asad_v32_lang',
+            SECTION: 'king_asad_v32_section',
+            TASBIH_COUNT: 'king_asad_v32_tasbih_count',
+            TASBIH_TARGET: 'king_asad_v32_tasbih_target',
+            JUZ_NUM: 'king_asad_v32_juz_num',
+            JUZ_RECITER: 'king_asad_v32_juz_reciter',
+            SURAH_NUM: 'king_asad_v32_surah_num'
         };
 
         const SECTION_ORDER = ['overview', 'ramadan', 'juz', 'surahs', 'kalimas', 'fiqh', 'knowledge', 'tasbih'];
@@ -2683,6 +2687,7 @@
                 if (key && dict[key]) el.textContent = dict[key];
             });
 
+            refreshInstallStatusBadge();
             updateLiveClocks();
             renderPrayerTimesAndRamadan();
             renderOverviewCards();
@@ -2694,35 +2699,128 @@
             updateTasbihUI();
         }
 
+        function isAppStandaloneMode() {
+            try {
+                if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+                if (window.navigator && window.navigator.standalone === true) return true;
+            } catch (e) {}
+            return false;
+        }
+
+        function refreshInstallStatusBadge() {
+            const badge = document.getElementById('visitorInstallBadgeState');
+            if (!badge) return;
+            if (isAppStandaloneMode()) {
+                badge.textContent = currentLang === 'fa' ? 'نصب‌شده روی گوشی' : 'Auf dem Gerät installiert';
+            } else if (deferredInstallPrompt) {
+                badge.textContent = currentLang === 'fa' ? 'نصب مستقیم آماده است' : 'Direktinstallation bereit';
+            } else {
+                badge.textContent = currentLang === 'fa' ? 'آماده نصب روی صفحه گوشی' : 'Bereit zum Installieren';
+            }
+        }
+
+        function registerDynamicPwaSupport() {
+            try {
+                const manifestObj = {
+                    name: 'موضوعات عمومی و ماه رمضان | KING ASAD',
+                    short_name: 'موضوعات و رمضان',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#052e24',
+                    theme_color: '#052e24',
+                    icons: [
+                        {
+                            src: 'https://placehold.co/192x192/052e24/d4af37?text=KA',
+                            sizes: '192x192',
+                            type: 'image/png'
+                        },
+                        {
+                            src: 'https://placehold.co/512x512/052e24/d4af37?text=KA',
+                            sizes: '512x512',
+                            type: 'image/png'
+                        }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const linkEl = document.getElementById('dynamicManifestLink');
+                if (linkEl) linkEl.setAttribute('href', manifestUrl);
+            } catch (e) {
+                // Keep static data URI manifest fallback
+            }
+
+            try {
+                if ('serviceWorker' in navigator && window.isSecureContext) {
+                    const swScript = `
+                        self.addEventListener('install', function (event) {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', function (event) {
+                            event.waitUntil(self.clients.claim());
+                        });
+                    `;
+                    const swBlob = new Blob([swScript], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (e) {
+                // Ignore service worker restrictions in preview/iframe contexts
+            }
+        }
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
+            refreshInstallStatusBadge();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            refreshInstallStatusBadge();
+            showToast(currentLang === 'fa'
+                ? '✅ برنامه با موفقیت روی صفحه اصلی گوشی نصب شد!'
+                : '✅ App wurde erfolgreich auf dem Startbildschirm installiert!');
         });
 
         async function handleDirectInstall() {
+            if (isAppStandaloneMode()) {
+                showToast(currentLang === 'fa'
+                    ? '✅ این برنامه هم‌اکنون در حالت نصب‌شده روی گوشی شما باز است.'
+                    : '✅ Die App ist bereits als installierte App geöffnet.');
+                return;
+            }
+
             if (deferredInstallPrompt) {
                 try {
                     deferredInstallPrompt.prompt();
-                    await deferredInstallPrompt.userChoice;
+                    const result = await deferredInstallPrompt.userChoice;
                     deferredInstallPrompt = null;
-                    showToast(currentLang === 'fa'
-                        ? '📲 درخواست نصب برنامه روی گوشی نمایش داده شد.'
-                        : '📲 Installationsdialog wurde geöffnet.');
+                    refreshInstallStatusBadge();
+                    if (result && result.outcome === 'accepted') {
+                        showToast(currentLang === 'fa'
+                            ? '✅ نصب برنامه روی صفحه گوشی آغاز شد.'
+                            : '✅ Installation auf dem Startbildschirm gestartet.');
+                    } else {
+                        showToast(currentLang === 'fa'
+                            ? '📲 پنجره نصب بسته شد؛ هر زمان خواستید دوباره روی «نصب با یک کلیک» بزنید.'
+                            : '📲 Installationsdialog geschlossen; klicken Sie jederzeit erneut auf „Mit 1 Klick installieren“.');
+                    }
                     return;
                 } catch (e) {
-                    // Fallback below
+                    deferredInstallPrompt = null;
+                    refreshInstallStatusBadge();
                 }
             }
 
             const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
             if (isIos) {
                 showToast(currentLang === 'fa'
-                    ? '🍎 در Safari روی دکمه Share و سپس «Add to Home Screen» بزنید.'
-                    : '🍎 Tippen Sie in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“.');
+                    ? '🍎 در Safari روی دکمه اشتراک‌گذاری (Share) و سپس «Add to Home Screen» بزنید تا روی صفحه گوشی نصب شود.'
+                    : '🍎 Tippen Sie in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“, um die App abzulegen.');
             } else {
                 showToast(currentLang === 'fa'
-                    ? '📲 از منوی مرورگر گزینه «Install app» یا «Add to Home screen» را انتخاب کنید.'
-                    : '📲 Wählen Sie im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“.');
+                    ? '📲 برای نصب سریع روی صفحه گوشی، از منوی مرورگر گزینه «Install app» یا «Add to Home screen» را بزنید (در حالت مستقیم مرورگر پنجره نصب خودکار باز می‌شود).'
+                    : '📲 Wählen Sie im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“, um die App auf dem Handy abzulegen.');
             }
         }
 
@@ -2730,6 +2828,8 @@
         // 11. BOOTSTRAP INITIALIZATION
         // =====================================================================
         function initApp() {
+            registerDynamicPwaSupport();
+
             try {
                 const savedLocRaw = safeGetStorage(STORAGE_KEYS.LOCATION);
                 if (savedLocRaw) {
