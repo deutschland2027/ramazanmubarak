@@ -18,7 +18,6 @@
             --emerald-deep: #052e24;
             --emerald-mid: #0c4a3a;
             --gold-accent: #d4af37;
-            --gold-light: #f3dc8b;
             --cream-bg: #f8faf8;
         }
 
@@ -176,13 +175,13 @@
         <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white border-2 border-amber-400/75 px-4 py-3.5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold">📲 PWA • یک کلیک</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold">📲 PWA</span>
                     <span class="text-xs sm:text-sm font-extrabold text-amber-200" data-i18n="visitorInstallTitle">
                         نصب برنامه روی گوشی تنها با یک کلیک در همین مرورگر
                     </span>
                 </div>
                 <p id="installGuideStatusText" class="text-[11px] sm:text-xs text-emerald-100/95 leading-relaxed" data-i18n="visitorInstallDesc">
-                    روی دکمه «نصب در گوشی» کلیک کنید تا برنامه مستقیماً در همین مرورگر روی صفحه اصلی گوشی نصب شود (اندروید: نصب مستقیم یا منوی مرورگر ← Install app؛ آیفون Safari: Share ← Add to Home Screen).
+                    روی دکمه «نصب با یک کلیک» کلیک کنید تا برنامه مستقیماً در همین مرورگر روی صفحه اصلی گوشی نصب شود (اندروید: نصب مستقیم یا منوی مرورگر ← Install app؛ آیفون Safari: Share ← Add to Home Screen).
                 </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -207,7 +206,7 @@
                         موضوعات عمومی اسلامی و تقویم جامع ماه رمضان
                     </h1>
                     <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed" data-i18n="heroDesc">
-                        نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول عمومی ختم سحری و اذان نمازهای پنج‌گانه همراه با جدول ۸ ستونه ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.
+                        نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول عمومی ختم سحری و نمازهای پنج‌گانه همراه با جدول ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.
                     </p>
 
                     <div class="pt-1 flex flex-wrap items-center gap-2">
@@ -276,6 +275,7 @@
                         <p id="activeLocationDetail" class="text-xs sm:text-sm text-slate-600 mt-1">
                             موقعیت ذخیره‌شده: کابل، افغانستان (فقه حنفی — عصر مثل ثانی)
                         </p>
+                        <p id="activeLocationDateLine" class="text-xs font-bold text-emerald-800 mt-0.5">--</p>
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold" data-i18n="ramadanStartBadge">
@@ -315,18 +315,19 @@
             </div>
         </section>
 
-        <!-- SECTION 2: GENERAL 5-PRAYER ADHAN & SUHUR-END TABLE + 8-COLUMN 30-DAY RAMADAN SCHEDULE (WITHOUT JUZ COLUMN) -->
+        <!-- SECTION 2: GENERAL 5-PRAYER & SUHUR-END TABLE + 30-DAY RAMADAN SCHEDULE (WITHOUT JUZ COLUMN) -->
         <section id="section-ramadan" class="app-section hidden space-y-6">
-            <!-- General Daily 5-Prayer Adhan & Suhur-End Schedule Table -->
+            <!-- General Daily Suhur-End & 5-Prayer Schedule Table Tied to Selected Location & Date -->
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950" data-i18n="generalAdhanTableTitle">
-                            🕌 جدول عمومی ختم سحری و اوقات اذان نمازهای پنج‌گانه (مذهب حنفی)
+                            🕌 جدول عمومی ختم سحری و اوقات نمازهای پنج‌گانه (مذهب حنفی)
                         </h2>
                         <p id="generalAdhanTableSubtitle" class="text-xs sm:text-sm text-slate-600 mt-1">
-                            نمایش ساعت ختم سحری و اوقات اذان فجر، ظهر، عصر (حنفی)، مغرب/افطار و عشاء برای شهر انتخاب‌شده
+                            نمایش ساعت ختم سحری و نمازهای صبح، پشین، عصر، شام و خفتن مرتبط با تاریخ و موقعیت انتخاب‌شده
                         </p>
+                        <p id="generalScheduleDateLocationInfo" class="text-xs font-bold text-emerald-800 mt-1">--</p>
                     </div>
                     <button type="button" onclick="openLocationModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer transition" data-i18n="selectCityBtn">
                         تغییر شهر
@@ -334,15 +335,15 @@
                 </div>
 
                 <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-slate-200">
-                    <table class="w-full text-xs sm:text-sm border-collapse min-w-[760px]">
+                    <table class="w-full text-xs sm:text-sm border-collapse min-w-[780px]">
                         <thead>
                             <tr class="bg-emerald-900 text-amber-200 font-extrabold">
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colGeneralSuhoorEnd">ختم سحری</th>
-                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanFajr">اذان فجر (صبح صادق)</th>
-                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanDhuhr">اذان ظهر</th>
-                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanAsr">اذان عصر (حنفی)</th>
-                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanMaghrib">اذان مغرب / افطار</th>
-                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanIsha">اذان عشاء (خفتن)</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerFajr">نماز صبح</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerDhuhr">نماز پشین</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerAsr">نماز عصر</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerMaghrib">نماز شام</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerIsha">نماز خفتن</th>
                             </tr>
                         </thead>
                         <tbody id="generalFivePrayersTableBody" class="divide-y divide-slate-200 text-center"></tbody>
@@ -350,7 +351,7 @@
                 </div>
             </div>
 
-            <!-- 8-Column 30-Day Ramadan Schedule (Without Juz Column) -->
+            <!-- 30-Day Ramadan Schedule (Without Juz Column) Showing All Requested Prayer Times -->
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
                     <div>
@@ -360,6 +361,7 @@
                         <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="ramadanSubtitle">
                             آغاز رسمی: ۱۹ دلو ۱۴۰۵ هجری شمسی (افغانستان) / ۸ فبروری ۲۰۲۷ — ۲۰۲۷/۲/۸ (اروپا و آلمان) تا ۱۸ حوت ۱۴۰۵ / ۹ مارچ ۲۰۲۷ — ۲۰۲۷/۳/۹
                         </p>
+                        <p id="ramadanLocationContextLine" class="text-xs font-bold text-emerald-800 mt-1">--</p>
                     </div>
                     <div id="ramadanCountdownBox" class="px-4 py-2.5 rounded-2xl bg-emerald-950 text-amber-300 text-xs sm:text-sm font-extrabold shadow">
                         --
@@ -367,7 +369,7 @@
                 </div>
 
                 <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-slate-200">
-                    <table class="w-full text-xs sm:text-sm border-collapse min-w-[820px]">
+                    <table class="w-full text-xs sm:text-sm border-collapse min-w-[980px]">
                         <thead>
                             <tr class="bg-emerald-950 text-amber-200 font-extrabold">
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colRamadanDay">روز رمضان</th>
@@ -375,9 +377,11 @@
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colGregDate">تاریخ میلادی (۲۰۲۷)</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colWeekday">روز هفته</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colSuhoorEnd">ختم سحری</th>
-                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colFajr">صبح صادق</th>
-                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colIftar">افطار / مغرب</th>
-                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colIsha">نماز خفتن (عشاء)</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerFajr">نماز صبح</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerDhuhr">نماز پشین</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerAsr">نماز عصر</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerMaghrib">نماز شام</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerIsha">نماز خفتن</th>
                             </tr>
                         </thead>
                         <tbody id="ramadanTableBody" class="divide-y divide-slate-200 text-center"></tbody>
@@ -400,7 +404,7 @@
             </div>
         </section>
 
-        <!-- SECTION 3: STANDALONE 30-JUZ QURAN SECTION (FAMOUS RECITERS' AUDIO ONLY — ZERO AI/TTS) -->
+        <!-- SECTION 3: STANDALONE 30-JUZ QURAN SECTION -->
         <section id="section-juz" class="app-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -511,7 +515,7 @@
             </div>
         </section>
 
-        <!-- SECTION 4: ALL 114 SURAHS OF THE HOLY QURAN (FAMOUS RECITERS' AUDIO ONLY — ZERO AI/TTS) -->
+        <!-- SECTION 4: ALL 114 SURAHS OF THE HOLY QURAN -->
         <section id="section-surahs" class="app-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -574,7 +578,7 @@
             </div>
         </section>
 
-        <!-- SECTION 5: SIX KALIMAS (ACCESSIBLE VOICE PLAYBACK FOR EVERYONE) -->
+        <!-- SECTION 5: SIX KALIMAS -->
         <section id="section-kalimas" class="app-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -819,26 +823,26 @@
         };
 
         const AFGHAN_CITIES = [
-            { id: 'kabul', nameFa: 'کابل', nameDe: 'Kabul', lat: 34.5553, lng: 69.2075, offsetMin: 0 },
-            { id: 'herat', nameFa: 'هرات', nameDe: 'Herat', lat: 34.3529, lng: 62.2040, offsetMin: 28 },
-            { id: 'mazar', nameFa: 'بلخ (مزار شریف)', nameDe: 'Masar-i-Scharif', lat: 36.7550, lng: 67.1109, offsetMin: 8 },
-            { id: 'kandahar', nameFa: 'کندهار', nameDe: 'Kandahar', lat: 31.6152, lng: 65.7102, offsetMin: 14 },
-            { id: 'nangarhar', nameFa: 'ننگرهار (جلال‌آباد)', nameDe: 'Dschalalabad', lat: 34.4342, lng: 70.4478, offsetMin: -5 },
-            { id: 'kunduz', nameFa: 'کندز', nameDe: 'Kundus', lat: 36.7286, lng: 68.8579, offsetMin: 1 },
-            { id: 'badakhshan', nameFa: 'بدخشان (فیض‌آباد)', nameDe: 'Faisabad', lat: 37.1166, lng: 70.5800, offsetMin: -5 },
-            { id: 'baghlan', nameFa: 'بغلان (پل خمری)', nameDe: 'Pul-i-Chumri', lat: 35.9453, lng: 68.7151, offsetMin: 2 },
-            { id: 'ghazni', nameFa: 'غزنی', nameDe: 'Ghazni', lat: 33.5539, lng: 68.4210, offsetMin: 3 },
-            { id: 'bamyan', nameFa: 'بامیان', nameDe: 'Bamyan', lat: 34.8100, lng: 67.8212, offsetMin: 6 },
-            { id: 'farah', nameFa: 'فراه', nameDe: 'Farah', lat: 32.3430, lng: 62.1164, offsetMin: 28 },
-            { id: 'helmand', nameFa: 'هلمند (لشکرگاه)', nameDe: 'Laschkar Gah', lat: 31.5825, lng: 64.3600, offsetMin: 19 },
-            { id: 'takhar', nameFa: 'تخار (تالقان)', nameDe: 'Taloqan', lat: 36.7361, lng: 69.5345, offsetMin: -1 },
-            { id: 'paktia', nameFa: 'پکتیا (گردیز)', nameDe: 'Gardez', lat: 33.5974, lng: 69.2259, offsetMin: 0 },
-            { id: 'khost', nameFa: 'خوست', nameDe: 'Chost', lat: 33.3395, lng: 69.9204, offsetMin: -3 },
-            { id: 'jawzjan', nameFa: 'جوزجان (شبرغان)', nameDe: 'Scheberghan', lat: 36.6666, lng: 65.7500, offsetMin: 14 },
-            { id: 'faryab', nameFa: 'فاریاب (میمنه)', nameDe: 'Maimana', lat: 35.9214, lng: 64.7836, offsetMin: 18 },
-            { id: 'parwan', nameFa: 'پروان (چاریکار)', nameDe: 'Charikar', lat: 35.0136, lng: 69.1714, offsetMin: 0 },
-            { id: 'logar', nameFa: 'لوگر (پل علم)', nameDe: 'Pul-i-Alam', lat: 33.9950, lng: 69.0227, offsetMin: 1 },
-            { id: 'laghman', nameFa: 'لغمان (مهترلام)', nameDe: 'Mihtarlam', lat: 34.6714, lng: 70.2094, offsetMin: -4 }
+            { id: 'kabul', nameFa: 'کابل', nameDe: 'Kabul', offsetMin: 0 },
+            { id: 'herat', nameFa: 'هرات', nameDe: 'Herat', offsetMin: 28 },
+            { id: 'mazar', nameFa: 'بلخ (مزار شریف)', nameDe: 'Masar-i-Scharif', offsetMin: 8 },
+            { id: 'kandahar', nameFa: 'کندهار', nameDe: 'Kandahar', offsetMin: 14 },
+            { id: 'nangarhar', nameFa: 'ننگرهار (جلال‌آباد)', nameDe: 'Dschalalabad', offsetMin: -5 },
+            { id: 'kunduz', nameFa: 'کندز', nameDe: 'Kundus', offsetMin: 1 },
+            { id: 'badakhshan', nameFa: 'بدخشان (فیض‌آباد)', nameDe: 'Faisabad', offsetMin: -5 },
+            { id: 'baghlan', nameFa: 'بغلان (پل خمری)', nameDe: 'Pul-i-Chumri', offsetMin: 2 },
+            { id: 'ghazni', nameFa: 'غزنی', nameDe: 'Ghazni', offsetMin: 3 },
+            { id: 'bamyan', nameFa: 'بامیان', nameDe: 'Bamyan', offsetMin: 6 },
+            { id: 'farah', nameFa: 'فراه', nameDe: 'Farah', offsetMin: 28 },
+            { id: 'helmand', nameFa: 'هلمند (لشکرگاه)', nameDe: 'Laschkar Gah', offsetMin: 19 },
+            { id: 'takhar', nameFa: 'تخار (تالقان)', nameDe: 'Taloqan', offsetMin: -1 },
+            { id: 'paktia', nameFa: 'پکتیا (گردیز)', nameDe: 'Gardez', offsetMin: 0 },
+            { id: 'khost', nameFa: 'خوست', nameDe: 'Chost', offsetMin: -3 },
+            { id: 'jawzjan', nameFa: 'جوزجان (شبرغان)', nameDe: 'Scheberghan', offsetMin: 14 },
+            { id: 'faryab', nameFa: 'فاریاب (میمنه)', nameDe: 'Maimana', offsetMin: 18 },
+            { id: 'parwan', nameFa: 'پروان (چاریکار)', nameDe: 'Charikar', offsetMin: 0 },
+            { id: 'logar', nameFa: 'لوگر (پل علم)', nameDe: 'Pul-i-Alam', offsetMin: 1 },
+            { id: 'laghman', nameFa: 'لغمان (مهترلام)', nameDe: 'Mihtarlam', offsetMin: -4 }
         ];
 
         const GERMAN_CITIES_RAW = [
@@ -875,53 +879,15 @@
         }));
 
         const RECITERS = {
-            afasy: {
-                fa: 'مشاري راشد العفاسي',
-                de: 'Mishary Rashid Alafasy',
-                folder: 'Alafasy_128kbps',
-                cdnEdition: 'ar.alafasy'
-            },
-            abdulbasit: {
-                fa: 'عبد الباسط عبد الصمد',
-                de: 'Abdul Basit Abdus Samad',
-                folder: 'Abdul_Basit_Murattal_192kbps',
-                cdnEdition: 'ar.abdulbasitmurattal'
-            },
-            husary: {
-                fa: 'محمود خليل الحصري',
-                de: 'Mahmoud Khalil Al-Husary',
-                folder: 'Husary_128kbps',
-                cdnEdition: 'ar.husary'
-            },
-            minshawi: {
-                fa: 'محمد صديق المنشاوي',
-                de: 'Mohamed Siddiq El-Minshawi',
-                folder: 'Minshawy_Murattal_128kbps',
-                cdnEdition: 'ar.minshawi'
-            },
-            sudais: {
-                fa: 'عبد الرحمن السديس',
-                de: 'Abdurrahman As-Sudais',
-                folder: 'Abdurrahmaan_As-Sudais_192kbps',
-                cdnEdition: 'ar.sudais'
-            },
-            muaiqly: {
-                fa: 'ماهر المعيقلي',
-                de: 'Maher Al-Muaiqly',
-                folder: 'Maher_AlMuaiqly_128kbps',
-                cdnEdition: 'ar.mahermuaiqly'
-            },
-            ghamdi: {
-                fa: 'سعد الغامدي',
-                de: 'Saad Al-Ghamdi',
-                folder: 'Ghamadi_40kbps',
-                cdnEdition: 'ar.ghamadi'
-            }
+            afasy: { fa: 'مشاري راشد العفاسي', de: 'Mishary Rashid Alafasy', folder: 'Alafasy_128kbps', cdnEdition: 'ar.alafasy' },
+            abdulbasit: { fa: 'عبد الباسط عبد الصمد', de: 'Abdul Basit Abdus Samad', folder: 'Abdul_Basit_Murattal_192kbps', cdnEdition: 'ar.abdulbasitmurattal' },
+            husary: { fa: 'محمود خليل الحصري', de: 'Mahmoud Khalil Al-Husary', folder: 'Husary_128kbps', cdnEdition: 'ar.husary' },
+            minshawi: { fa: 'محمد صديق المنشاوي', de: 'Mohamed Siddiq El-Minshawi', folder: 'Minshawy_Murattal_128kbps', cdnEdition: 'ar.minshawi' },
+            sudais: { fa: 'عبد الرحمن السديس', de: 'Abdurrahman As-Sudais', folder: 'Abdurrahmaan_As-Sudais_192kbps', cdnEdition: 'ar.sudais' },
+            muaiqly: { fa: 'ماهر المعيقلي', de: 'Maher Al-Muaiqly', folder: 'Maher_AlMuaiqly_128kbps', cdnEdition: 'ar.mahermuaiqly' },
+            ghamdi: { fa: 'سعد الغامدي', de: 'Saad Al-Ghamdi', folder: 'Ghamadi_40kbps', cdnEdition: 'ar.ghamadi' }
         };
 
-        /* =========================================================================
-           COMPLETE 30 JUZ METADATA & FALLBACK VERSES
-           ========================================================================= */
         const JUZ_LIST = [
             { juz: 1, nameFa: 'الم', nameDe: 'Alif Lam Mim', startRef: 'البقرة ۱', endRef: 'البقرة ۱۴۱', startSurah: 2, startAyah: 1, endSurah: 2, endAyah: 141 },
             { juz: 2, nameFa: 'سَيَقُولُ', nameDe: 'Sayaqulu', startRef: 'البقرة ۱۴۲', endRef: 'البقرة ۲۵۲', startSurah: 2, startAyah: 142, endSurah: 2, endAyah: 252 },
@@ -991,7 +957,7 @@
             {
                 num: 1,
                 titleFa: 'کلمه طیبه',
-                titleDe: 'Kalima Tayyiba (Wort der Reinheit)',
+                titleDe: 'Kalima Tayyiba',
                 arabic: 'لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ',
                 translit: 'La ilaha illallahu Muhammadur Rasulullah',
                 fa: 'هیچ معبودی به حق جز الله نیست؛ محمد فرستاده الله است.',
@@ -1000,7 +966,7 @@
             {
                 num: 2,
                 titleFa: 'کلمه شهادت',
-                titleDe: 'Kalima Shahada (Wort des Zeugnisses)',
+                titleDe: 'Kalima Shahada',
                 arabic: 'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
                 translit: 'Ash-hadu an la ilaha illallahu wahdahu la sharika lah, wa ash-hadu anna Muhammadan abduhu wa rasuluh',
                 fa: 'گواهی می‌دهم که هیچ معبودی جز الله نیست، یکتاست و شریک ندارد، و گواهی می‌دهم که محمد بنده و فرستاده اوست.',
@@ -1009,7 +975,7 @@
             {
                 num: 3,
                 titleFa: 'کلمه تمجید',
-                titleDe: 'Kalima Tamjid (Wort der Verherrlichung)',
+                titleDe: 'Kalima Tamjid',
                 arabic: 'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ',
                 translit: 'Subhanallahi wal-hamdulillahi wa la ilaha illallahu wallahu akbar, wa la hawla wa la quwwata illa billahil-aliyyil-azim',
                 fa: 'پاک است الله و همه ستایش‌ها از آنِ الله است، معبودی جز او نیست و الله بزرگ‌تر است، و هیچ نیرو و توانایی جز به یاری الله بلندمرتبه و باعظمت نیست.',
@@ -1018,7 +984,7 @@
             {
                 num: 4,
                 titleFa: 'کلمه توحید',
-                titleDe: 'Kalima Tawhid (Wort der Einheit)',
+                titleDe: 'Kalima Tawhid',
                 arabic: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
                 translit: 'La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu yuhyi wa yumit, wa huwa hayyun la yamutu abadan abada, dhul-jalali wal-ikram, biyadihil-khayr wa huwa ala kulli shay\'in qadir',
                 fa: 'معبودی جز الله یکتای بی‌شریک نیست؛ فرمانروایی و ستایش ویژه اوست، زنده می‌کند و می‌میراند و او زنده‌ای است که هرگز نمی‌میرد، صاحب شکوه و بزرگواری است، خیر در دست اوست و بر هر چیزی تواناست.',
@@ -1027,7 +993,7 @@
             {
                 num: 5,
                 titleFa: 'کلمه استغفار',
-                titleDe: 'Kalima Astaghfirullah (Wort der Vergebungsbitte)',
+                titleDe: 'Kalima Astaghfirullah',
                 arabic: 'أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمْدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ',
                 translit: 'Astaghfirullaha rabbi min kulli dhanbin adhnabtuhu amdan aw khata\'an sirran aw alaniyah, wa atubu ilayhi minadh-dhanbilladhi a\'lamu wa minadh-dhanbilladhi la a\'lam, innaka anta allamul-ghuyub',
                 fa: 'از پروردگارم الله از هر گناهی که عمداً یا سهواً، پنهانی یا آشکارا انجام داده‌ام آمرزش می‌خواهم و به سوی او بازمی‌گردم؛ از گناهی که می‌دانم و گناهی که نمی‌دانم، بی‌تردید تو دانای غیب‌ها هستی.',
@@ -1036,7 +1002,7 @@
             {
                 num: 6,
                 titleFa: 'کلمه رد کفر',
-                titleDe: 'Kalima Radd-e-Kufr (Wort der Abweisung des Unglaubens)',
+                titleDe: 'Kalima Radd-e-Kufr',
                 arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَآمَنْتُ وَأَقُولُ لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ',
                 translit: 'Allahumma inni a\'udhu bika min an ushrika bika shay\'an wa ana a\'lamu wa astaghfiruka lima la a\'lam, tubtu anhu wa tabarra\'tu minal-kufri wash-shirki wal-kidhbi wal-ghibati wal-bid\'ati wan-namimati wal-fawahishi wal-buhtani wal-ma\'asi kulliha, wa aslamtu wa amantu wa aqulu la ilaha illallahu Muhammadur Rasulullah',
                 fa: 'بارالها! از این که با آگاهی چیزی را شریک تو قرار دهم به تو پناه می‌برم و از آنچه نمی‌دانم از تو آمرزش می‌طلبم؛ توبه کردم و از کفر، شرک، دروغ، غیبت، بدعت، سخن‌چینی، کارهای زشت، تهمت و همه نافرمانی‌ها بیزاری جستم، تسلیم و ایمان آوردم و می‌گویم هیچ معبودی جز الله نیست و محمد فرستاده الله است.',
@@ -1120,7 +1086,7 @@
                 navTasbih: '📿 تسبیح‌شمار و نصب',
                 heroBadge: 'سازنده: KING ASAD • فقه مذهب حنفی • ذخیره دائمی موقعیت',
                 heroTitle: 'موضوعات عمومی اسلامی و تقویم جامع ماه رمضان',
-                heroDesc: 'نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول عمومی ختم سحری و اذان نمازهای پنج‌گانه همراه با جدول ۸ ستونه ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.',
+                heroDesc: 'نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول عمومی ختم سحری و نمازهای پنج‌گانه همراه با جدول ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.',
                 afghanistanBtn: 'افغانستان (۲۰ ولایت/شهر)',
                 germanyBtn: 'آلمان / اروپا (۷۹ شهر بزرگ)',
                 changeCityBtn: '🏙️ انتخاب / تغییر شهر',
@@ -1143,13 +1109,13 @@
                 nextSectionKnowledgeBtn: 'بخش بعدی: معلومات صوتی و ادعیه ⬅️',
                 nextSectionTasbihBtn: 'بخش بعدی: تسبیح‌شمار و نصب ⬅️',
                 nextSectionOverviewBtn: 'بخش بعدی: نمای کلی و اوقات شرعی ⬅️',
-                generalAdhanTableTitle: '🕌 جدول عمومی ختم سحری و اوقات اذان نمازهای پنج‌گانه (مذهب حنفی)',
+                generalAdhanTableTitle: '🕌 جدول عمومی ختم سحری و اوقات نمازهای پنج‌گانه (مذهب حنفی)',
                 colGeneralSuhoorEnd: 'ختم سحری',
-                colAdhanFajr: 'اذان فجر (صبح صادق)',
-                colAdhanDhuhr: 'اذان ظهر',
-                colAdhanAsr: 'اذان عصر (حنفی)',
-                colAdhanMaghrib: 'اذان مغرب / افطار',
-                colAdhanIsha: 'اذان عشاء (خفتن)',
+                colPrayerFajr: 'نماز صبح',
+                colPrayerDhuhr: 'نماز پشین',
+                colPrayerAsr: 'نماز عصر',
+                colPrayerMaghrib: 'نماز شام',
+                colPrayerIsha: 'نماز خفتن',
                 ramadanTitle: '🌙 جدول کامل ۳۰ روزه ماه مبارک رمضان (مذهب حنفی)',
                 ramadanSubtitle: 'آغاز رسمی: ۱۹ دلو ۱۴۰۵ هجری شمسی (افغانستان) / ۸ فبروری ۲۰۲۷ — ۲۰۲۷/۲/۸ (اروپا و آلمان) تا ۱۸ حوت ۱۴۰۵ / ۹ مارچ ۲۰۲۷ — ۲۰۲۷/۳/۹',
                 colRamadanDay: 'روز رمضان',
@@ -1157,9 +1123,6 @@
                 colGregDate: 'تاریخ میلادی (۲۰۲۷)',
                 colWeekday: 'روز هفته',
                 colSuhoorEnd: 'ختم سحری',
-                colFajr: 'صبح صادق',
-                colIftar: 'افطار / مغرب',
-                colIsha: 'نماز خفتن (عشاء)',
                 juzSectionTitle: '📖 بخش مستقل ۳۰ پاره قرآن کریم (۱ تا ۳۰) همراه با ترجمه فارسی و آلمانی',
                 juzSectionDesc: 'روی هر پاره کلیک کنید تا همان پاره باز شود و از آیه اول تا آیه آخر با متن عربی، ترجمه فارسی و آلمانی و صدای واقعی قاریان مشهور به‌ترتیب (۱ ← ۲ ← ... ← ۳۰) تا زمان توقف شما خوانده شود.',
                 quickJuzLabel: 'انتخاب سریع پاره:',
@@ -1206,7 +1169,7 @@
                 navTasbih: '📿 Tasbih & Installation',
                 heroBadge: 'Erstellt von: KING ASAD • Hanafi-Fiqh • Dauerhafte Ortsspeicherung',
                 heroTitle: 'Allgemeine Islamische Themen & Vollständiger Ramadan-Kalender',
-                heroDesc: 'Live-Uhrzeit & Datum für Afghanistan (12h mit Monaten Hamal bis Hut) und Europa/Deutschland (24h), Hanafi-Gebetszeiten für 20 Provinzen Afghanistans und 79 deutsche Großstädte, allgemeine Tabelle für Suhur-Ende und 5 tägliche Gebetsrufe (Adhan) neben der 8-Spalten-Ramadantabelle vom 19. Dalw 1405 / 2027/2/8 bis 18. Hut 1405 / 2027/3/9, fortlaufende 30-Juzz-Rezitation mit berühmten Rezitatoren und Übersetzung sowie barrierefreies Sechs-Kalimas-Audio.',
+                heroDesc: 'Live-Uhrzeit & Datum für Afghanistan (12h mit Monaten Hamal bis Hut) und Europa/Deutschland (24h), Hanafi-Gebetszeiten für 20 Provinzen Afghanistans und 79 deutsche Großstädte, allgemeine Tabelle für Suhur-Ende und 5 Gebete neben der 30-Tage-Ramadantabelle vom 19. Dalw 1405 / 2027/2/8 bis 18. Hut 1405 / 2027/3/9, fortlaufende 30-Juzz-Rezitation mit berühmten Rezitatoren und Übersetzung sowie barrierefreies Sechs-Kalimas-Audio.',
                 afghanistanBtn: 'Afghanistan (20 Provinzen/Städte)',
                 germanyBtn: 'Deutschland / Europa (79 Großstädte)',
                 changeCityBtn: '🏙️ Stadt wählen / ändern',
@@ -1229,13 +1192,13 @@
                 nextSectionKnowledgeBtn: 'Nächster Bereich: Audio-Wissen & Bittgebete ➡️',
                 nextSectionTasbihBtn: 'Nächster Bereich: Tasbih & Installation ➡️',
                 nextSectionOverviewBtn: 'Nächster Bereich: Übersicht & Gebetszeiten ➡️',
-                generalAdhanTableTitle: '🕌 Allgemeine Tabelle: Suhur-Ende & 5 Tägliche Gebetsrufe (Adhan — Hanafi)',
+                generalAdhanTableTitle: '🕌 Allgemeine Tabelle: Suhur-Ende & 5 Tägliche Gebete (Hanafi)',
                 colGeneralSuhoorEnd: 'Suhur-Ende',
-                colAdhanFajr: 'Fajr-Adhan',
-                colAdhanDhuhr: 'Dhuhr-Adhan',
-                colAdhanAsr: 'Asr-Adhan (Hanafi)',
-                colAdhanMaghrib: 'Maghrib / Iftar-Adhan',
-                colAdhanIsha: 'Ischa-Adhan',
+                colPrayerFajr: 'Fajr (Morgengebet)',
+                colPrayerDhuhr: 'Dhuhr (Mittagsgebet)',
+                colPrayerAsr: 'Asr (Nachmittagsgebet)',
+                colPrayerMaghrib: 'Maghrib (Abendgebet)',
+                colPrayerIsha: 'Ischa (Nachtgebet)',
                 ramadanTitle: '🌙 Vollständiger 30-Tage-Ramadanplan (Hanafi-Fiqh)',
                 ramadanSubtitle: 'Offizieller Beginn: 19. Dalw 1405 SH (Afghanistan) / 8. Februar 2027 — 2027/2/8 (Europa & Deutschland) bis 18. Hut 1405 SH / 9. März 2027 — 2027/3/9',
                 colRamadanDay: 'Ramadan-Tag',
@@ -1243,9 +1206,6 @@
                 colGregDate: 'Gregorianisch (2027)',
                 colWeekday: 'Wochentag',
                 colSuhoorEnd: 'Suhur-Ende',
-                colFajr: 'Fajr (Morgendämmerung)',
-                colIftar: 'Iftar / Maghrib',
-                colIsha: 'Ischa (Nachtgebet)',
                 juzSectionTitle: '📖 Eigenständiger Bereich: Alle 30 Juzz (1–30) mit FA & DE Übersetzung',
                 juzSectionDesc: 'Klicken Sie auf ein Juzz, um es zu öffnen und alle Verse vom ersten bis zum letzten Vers mit arabischem Text, persischer & deutscher Übersetzung sowie echter Rezitation berühmter Rezitatoren fortlaufend (1 → 2 → ... → 30) bis zum manuellen Stopp anzuhören.',
                 quickJuzLabel: 'Juzz-Schnellwahl:',
@@ -1314,9 +1274,16 @@
         const juzVersesCache = {};
         const surahVersesCache = {};
 
-        /* =========================================================================
-           INITIALIZATION & PERSISTENT STORAGE RESTORATION
-           ========================================================================= */
+        function setTextById(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        function setHtmlById(id, html) {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = html;
+        }
+
         function loadPersistentState() {
             try {
                 const storedLang = localStorage.getItem(STORAGE_KEYS.LANG);
@@ -1360,14 +1327,9 @@
         function saveLocationState() {
             try {
                 localStorage.setItem(STORAGE_KEYS.LOCATION, JSON.stringify(savedLocation));
-            } catch (err) {
-                console.warn('Could not save location:', err);
-            }
+            } catch (err) {}
         }
 
-        /* =========================================================================
-           LANGUAGE SWITCHER (PERSIAN FA RTL <-> GERMAN DE LTR)
-           ========================================================================= */
         function setLanguage(lang) {
             if (lang !== 'fa' && lang !== 'de') return;
             currentLang = lang;
@@ -1380,12 +1342,14 @@
 
             const faBtn = document.getElementById('langFaBtn');
             const deBtn = document.getElementById('langDeBtn');
-            if (lang === 'fa') {
-                faBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-amber-400 text-emerald-950';
-                deBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-emerald-100 hover:text-white';
-            } else {
-                deBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-amber-400 text-emerald-950';
-                faBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-emerald-100 hover:text-white';
+            if (faBtn && deBtn) {
+                if (lang === 'fa') {
+                    faBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-amber-400 text-emerald-950';
+                    deBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-emerald-100 hover:text-white';
+                } else {
+                    deBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-amber-400 text-emerald-950';
+                    faBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-emerald-100 hover:text-white';
+                }
             }
 
             const dict = I18N[lang];
@@ -1396,6 +1360,7 @@
                 }
             });
 
+            updateLiveClocks();
             updateLocationBadges();
             updateCountryPresetButtons();
             renderPrayerTimes();
@@ -1415,7 +1380,7 @@
         }
 
         /* =========================================================================
-           DUAL LIVE CLOCKS: AFGHANISTAN (12h + SOLAR MONTHS) & EUROPE/GERMANY (24h)
+           LOCATION-AWARE TIME & DATE FORMATTING (AFGHANISTAN VS GERMANY/EUROPE)
            ========================================================================= */
         const AF_SOLAR_MONTHS_FA = [
             'حمل', 'ثور', 'جوزا', 'سرطان', 'اسد', 'سنبله',
@@ -1463,6 +1428,46 @@
             return { year: jy, month: jm, day: jd };
         }
 
+        function getFormattedDateForActiveLocation(now = new Date()) {
+            const tz = savedLocation.country === 'AF' ? 'Asia/Kabul' : 'Europe/Berlin';
+            const dateParts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: tz,
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).formatToParts(now);
+
+            const gy = parseInt(dateParts.find((p) => p.type === 'year').value, 10);
+            const gm = parseInt(dateParts.find((p) => p.type === 'month').value, 10);
+            const gd = parseInt(dateParts.find((p) => p.type === 'day').value, 10);
+
+            const utcDate = new Date(Date.UTC(gy, gm - 1, gd));
+            const weekdayIdx = utcDate.getUTCDay();
+            const weekdayName = currentLang === 'fa' ? WEEKDAYS_FA[weekdayIdx] : WEEKDAYS_DE[weekdayIdx];
+            const solar = gregorianToAfghanSolar(gy, gm, gd);
+            const solarMonth = currentLang === 'fa'
+                ? AF_SOLAR_MONTHS_FA[solar.month - 1]
+                : AF_SOLAR_MONTHS_DE[solar.month - 1];
+
+            if (savedLocation.country === 'AF') {
+                return currentLang === 'fa'
+                    ? `${weekdayName} ${toPersianDigits(solar.day)} ${solarMonth} ${toPersianDigits(solar.year)} هـ.ش — میلادی: ${toPersianDigits(`${gy}/${gm}/${gd}`)} (وقت افغانستان)`
+                    : `${weekdayName}, ${solar.day}. ${solarMonth} ${solar.year} SH — Gregorianisch: ${gy}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')} (Afghanistan-Zeit)`;
+            }
+
+            const deFormatted = new Intl.DateTimeFormat(currentLang === 'fa' ? 'fa-IR' : 'de-DE', {
+                timeZone: 'Europe/Berlin',
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            }).format(now);
+
+            return currentLang === 'fa'
+                ? `${deFormatted} — معادل هـ.ش: ${toPersianDigits(solar.day)} ${solarMonth} ${toPersianDigits(solar.year)} (وقت اروپا/آلمان)`
+                : `${deFormatted} — Solar: ${solar.day}. ${solarMonth} ${solar.year} SH (Europa/Berlin)`;
+        }
+
         function updateLiveClocks() {
             const now = new Date();
 
@@ -1488,8 +1493,8 @@
                     ? (isPM ? 'بعد از ظهر (PM)' : 'قبل از ظهر (AM)')
                     : (isPM ? 'PM (Nachmittag)' : 'AM (Vormittag)');
 
-                document.getElementById('afLiveTime').textContent = toPersianDigits(`${h12Str}:${min}:${sec}`);
-                document.getElementById('afAmPm').textContent = amPmLabel;
+                setTextById('afLiveTime', toPersianDigits(`${h12Str}:${min}:${sec}`));
+                setTextById('afAmPm', amPmLabel);
 
                 const afDateParts = new Intl.DateTimeFormat('en-CA', {
                     timeZone: 'Asia/Kabul',
@@ -1507,16 +1512,14 @@
                     ? AF_SOLAR_MONTHS_FA[solar.month - 1]
                     : AF_SOLAR_MONTHS_DE[solar.month - 1];
 
-                document.getElementById('afSolarDate').textContent = currentLang === 'fa'
+                setTextById('afSolarDate', currentLang === 'fa'
                     ? `تاریخ افغانستان: ${toPersianDigits(solar.day)} ${monthName} ${toPersianDigits(solar.year)} هـ.ش`
-                    : `Solar-Datum: ${solar.day}. ${monthName} ${solar.year} SH`;
+                    : `Solar-Datum: ${solar.day}. ${monthName} ${solar.year} SH`);
 
-                document.getElementById('afGregorianDate').textContent = currentLang === 'fa'
+                setTextById('afGregorianDate', currentLang === 'fa'
                     ? `معادل میلادی: ${toPersianDigits(`${gy}/${gm}/${gd}`)}`
-                    : `Gregorianisch: ${gy}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')}`;
-            } catch (e) {
-                console.error('AF clock error:', e);
-            }
+                    : `Gregorianisch: ${gy}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')}`);
+            } catch (e) {}
 
             try {
                 const deTimeStr = new Intl.DateTimeFormat('en-GB', {
@@ -1535,15 +1538,16 @@
                     year: 'numeric'
                 }).format(now);
 
-                document.getElementById('deLiveTime').textContent = toPersianDigits(deTimeStr);
-                document.getElementById('deDateLine').textContent = deDateFormatted;
-                document.getElementById('deWeekdayLine').textContent = currentLang === 'fa'
+                setTextById('deLiveTime', toPersianDigits(deTimeStr));
+                setTextById('deDateLine', deDateFormatted);
+                setTextById('deWeekdayLine', currentLang === 'fa'
                     ? 'منطقه زمانی: اروپا / آلمان (ساعت ۲۴ ساعته)'
-                    : 'Zeitzone: Europa / Berlin (24-Stunden-Format)';
-            } catch (e) {
-                console.error('DE clock error:', e);
-            }
+                    : 'Zeitzone: Europa / Berlin (24-Stunden-Format)');
+            } catch (e) {}
 
+            const dateLocStr = getFormattedDateForActiveLocation(now);
+            setTextById('activeLocationDateLine', dateLocStr);
+            setTextById('generalScheduleDateLocationInfo', dateLocStr);
             updateRamadanCountdown(now);
         }
 
@@ -1588,17 +1592,17 @@
 
         function updateLocationBadges() {
             const label = `${getActiveCityDisplayName()}، ${getActiveCountryDisplayName()}`;
-            document.getElementById('headerLocationLabel').textContent = label;
-            document.getElementById('footerLocationText').textContent = label;
-            document.getElementById('activeLocationDetail').textContent = currentLang === 'fa'
+            setTextById('headerLocationLabel', label);
+            setTextById('footerLocationText', label);
+            setTextById('activeLocationDetail', currentLang === 'fa'
                 ? `موقعیت ذخیره‌شده: ${label} (فقه حنفی — عصر مثل ثانی)`
-                : `Gespeicherter Ort: ${label} (Hanafi-Fiqh)`;
-            const sub = document.getElementById('generalAdhanTableSubtitle');
-            if (sub) {
-                sub.textContent = currentLang === 'fa'
-                    ? `نمایش ساعت ختم سحری و اوقات اذان فجر، ظهر، عصر (حنفی)، مغرب/افطار و عشاء برای ${label}`
-                    : `Suhur-Ende sowie Adhan-Zeiten für Fajr, Dhuhr, Asr (Hanafi), Maghrib/Iftar und Ischa für ${label}`;
-            }
+                : `Gespeicherter Ort: ${label} (Hanafi-Fiqh)`);
+            setTextById('generalAdhanTableSubtitle', currentLang === 'fa'
+                ? `نمایش ساعت ختم سحری و نمازهای صبح، پشین، عصر، شام و خفتن برای ${label}`
+                : `Suhur-Ende sowie Fajr, Dhuhr, Asr (Hanafi), Maghrib und Ischa für ${label}`);
+            setTextById('ramadanLocationContextLine', currentLang === 'fa'
+                ? `اوقات جدول ۳۰ روزه رمضان بر اساس موقعیت: ${label}`
+                : `30-Tage-Ramadanplan berechnet für: ${label}`);
         }
 
         function updateCountryPresetButtons() {
@@ -1610,19 +1614,19 @@
             const deBadge = document.getElementById('deActiveBadge');
 
             if (savedLocation.country === 'AF') {
-                afBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-amber-400 text-emerald-950 border-amber-300';
-                deBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-white/10 text-white border-white/20 hover:bg-white/20';
-                afCard.className = 'rounded-3xl bg-white/10 backdrop-blur-md border-2 border-amber-400/70 p-4 sm:p-5 transition';
-                deCard.className = 'rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-4 sm:p-5 transition';
-                afBadge.classList.remove('hidden');
-                deBadge.classList.add('hidden');
+                if (afBtn) afBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-amber-400 text-emerald-950 border-amber-300';
+                if (deBtn) deBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-white/10 text-white border-white/20 hover:bg-white/20';
+                if (afCard) afCard.className = 'rounded-3xl bg-white/10 backdrop-blur-md border-2 border-amber-400/70 p-4 sm:p-5 transition';
+                if (deCard) deCard.className = 'rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-4 sm:p-5 transition';
+                if (afBadge) afBadge.classList.remove('hidden');
+                if (deBadge) deBadge.classList.add('hidden');
             } else {
-                deBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-amber-400 text-emerald-950 border-amber-300';
-                afBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-white/10 text-white border-white/20 hover:bg-white/20';
-                deCard.className = 'rounded-3xl bg-white/10 backdrop-blur-md border-2 border-amber-400/70 p-4 sm:p-5 transition';
-                afCard.className = 'rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-4 sm:p-5 transition';
-                deBadge.classList.remove('hidden');
-                afBadge.classList.add('hidden');
+                if (deBtn) deBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-amber-400 text-emerald-950 border-amber-300';
+                if (afBtn) afBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-white/10 text-white border-white/20 hover:bg-white/20';
+                if (deCard) deCard.className = 'rounded-3xl bg-white/10 backdrop-blur-md border-2 border-amber-400/70 p-4 sm:p-5 transition';
+                if (afCard) afCard.className = 'rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-4 sm:p-5 transition';
+                if (deBadge) deBadge.classList.remove('hidden');
+                if (afBadge) afBadge.classList.add('hidden');
             }
         }
 
@@ -1635,26 +1639,30 @@
                 savedLocation = { country: 'DE', cityId: city.id, nameFa: city.nameFa, nameDe: city.nameDe, offsetMin: city.offsetMin };
             }
             saveLocationState();
+            updateLiveClocks();
             updateLocationBadges();
             updateCountryPresetButtons();
             renderPrayerTimes();
             renderGeneralFivePrayersTable();
             renderRamadanTable();
             showToast(currentLang === 'fa'
-                ? `موقعیت «${getActiveCityDisplayName()}، ${getActiveCountryDisplayName()}» ذخیره شد.`
+                ? `موقعیت «${getActiveCityDisplayName()}، ${getActiveCountryDisplayName()}» ذخیره شد و ساعت و تاریخ و جدول به‌روز شدند.`
                 : `Ort „${getActiveCityDisplayName()}, ${getActiveCountryDisplayName()}“ gespeichert.`);
         }
 
         function openLocationModal() {
             modalActiveCountry = savedLocation.country || 'AF';
-            document.getElementById('cityFilterInput').value = '';
+            const input = document.getElementById('cityFilterInput');
+            if (input) input.value = '';
             updateModalCountryTabs();
             renderModalCityList();
-            document.getElementById('locationModal').classList.remove('hidden');
+            const modal = document.getElementById('locationModal');
+            if (modal) modal.classList.remove('hidden');
         }
 
         function closeLocationModal() {
-            document.getElementById('locationModal').classList.add('hidden');
+            const modal = document.getElementById('locationModal');
+            if (modal) modal.classList.add('hidden');
         }
 
         function setModalCountryTab(code) {
@@ -1666,6 +1674,7 @@
         function updateModalCountryTabs() {
             const tabAf = document.getElementById('modalTabAF');
             const tabDe = document.getElementById('modalTabDE');
+            if (!tabAf || !tabDe) return;
             if (modalActiveCountry === 'AF') {
                 tabAf.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-700 text-white cursor-pointer';
                 tabDe.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
@@ -1676,14 +1685,13 @@
         }
 
         function renderModalCityList() {
-            const query = (document.getElementById('cityFilterInput').value || '').trim().toLowerCase();
+            const query = (document.getElementById('cityFilterInput')?.value || '').trim().toLowerCase();
             const list = modalActiveCountry === 'AF' ? AFGHAN_CITIES : GERMAN_CITIES;
             const filtered = list.filter((c) =>
                 c.nameFa.toLowerCase().includes(query) || c.nameDe.toLowerCase().includes(query)
             );
 
-            const container = document.getElementById('modalCityList');
-            container.innerHTML = filtered.map((city) => {
+            setHtmlById('modalCityList', filtered.map((city) => {
                 const isSelected = savedLocation.country === modalActiveCountry && savedLocation.cityId === city.id;
                 const displayName = currentLang === 'fa' ? `${city.nameFa} (${city.nameDe})` : `${city.nameDe} (${city.nameFa})`;
                 return `
@@ -1698,7 +1706,7 @@
                         </span>
                     </button>
                 `;
-            }).join('');
+            }).join(''));
         }
 
         function chooseCityFromModal(countryCode, cityId) {
@@ -1714,6 +1722,7 @@
                 offsetMin: city.offsetMin
             };
             saveLocationState();
+            updateLiveClocks();
             updateLocationBadges();
             updateCountryPresetButtons();
             renderPrayerTimes();
@@ -1721,13 +1730,13 @@
             renderRamadanTable();
             closeLocationModal();
             showToast(currentLang === 'fa'
-                ? `شهر «${city.nameFa}» به‌صورت دائمی ذخیره شد.`
-                : `Stadt „${city.nameDe}“ dauerhaft gespeichert.`);
+                ? `شهر «${city.nameFa}» ذخیره شد و ساعت، تاریخ و جدول‌ها به‌روز شدند.`
+                : `Stadt „${city.nameDe}“ gespeichert.`);
         }
 
         /* =========================================================================
-           HANAFI PRAYER TIMES, GENERAL 5-PRAYER ADHAN & SUHUR-END TABLE, AND
-           8-COLUMN 30-DAY RAMADAN SCHEDULE (WITHOUT JUZ COLUMN)
+           HANAFI PRAYER TIMES, GENERAL 5-PRAYER & SUHUR-END TABLE, AND
+           30-DAY RAMADAN SCHEDULE (WITHOUT JUZ COLUMN)
            ========================================================================= */
         function minutesToFormattedTime(totalMinutes) {
             const wrapped = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
@@ -1745,14 +1754,15 @@
 
         function computeHanafiPrayersForDay(dayIndexOffset = 0) {
             const base = savedLocation.country === 'AF'
-                ? { fajr: 315, sunrise: 395, dhuhr: 735, asrHanafi: 965, maghrib: 1075, isha: 1185 }
-                : { fajr: 365, sunrise: 455, dhuhr: 755, asrHanafi: 950, maghrib: 1045, isha: 1160 };
+                ? { suhoorEnd: 310, fajr: 315, sunrise: 395, dhuhr: 735, asrHanafi: 965, maghrib: 1075, isha: 1185 }
+                : { suhoorEnd: 360, fajr: 365, sunrise: 455, dhuhr: 755, asrHanafi: 950, maghrib: 1045, isha: 1160 };
 
             const cityShift = savedLocation.offsetMin || 0;
             const dayDrift = Math.round(dayIndexOffset * 0.45);
             const totalShift = cityShift + dayDrift;
 
             return {
+                suhoorEnd: minutesToFormattedTime(base.suhoorEnd + totalShift),
                 fajr: minutesToFormattedTime(base.fajr + totalShift),
                 sunrise: minutesToFormattedTime(base.sunrise + totalShift),
                 dhuhr: minutesToFormattedTime(base.dhuhr + totalShift),
@@ -1765,42 +1775,39 @@
         function renderPrayerTimes() {
             const p = computeHanafiPrayersForDay(0);
             const prayers = [
-                { key: 'fajr', fa: 'صبح صادق / سحر', de: 'Fajr / Suhur', time: p.fajr, icon: '🌅' },
-                { key: 'sunrise', fa: 'طلوع آفتاب', de: 'Sonnenaufgang', time: p.sunrise, icon: '☀️' },
-                { key: 'dhuhr', fa: 'ظهر حنفی', de: 'Dhuhr', time: p.dhuhr, icon: '🌞' },
-                { key: 'asr', fa: 'عصر حنفی (مثل ثانی)', de: 'Asr (Hanafi)', time: p.asr, icon: '🌤️' },
-                { key: 'maghrib', fa: 'مغرب / افطار', de: 'Maghrib / Iftar', time: p.maghrib, icon: '🌇' },
-                { key: 'isha', fa: 'عشاء (خفتن)', de: 'Ischa', time: p.isha, icon: '🌙' }
+                { fa: 'ختم سحری / صبح', de: 'Suhur / Fajr', time: p.suhoorEnd, icon: '🌅' },
+                { fa: 'نماز صبح', de: 'Fajr (Morgengebet)', time: p.fajr, icon: '🌄' },
+                { fa: 'نماز پشین (ظهر)', de: 'Dhuhr (Mittag)', time: p.dhuhr, icon: '🌞' },
+                { fa: 'نماز عصر (حنفی)', de: 'Asr (Hanafi)', time: p.asr, icon: '🌤️' },
+                { fa: 'نماز شام / افطار', de: 'Maghrib / Iftar', time: p.maghrib, icon: '🌇' },
+                { fa: 'نماز خفتن (عشاء)', de: 'Ischa (Nacht)', time: p.isha, icon: '🌙' }
             ];
 
-            document.getElementById('prayerCardsGrid').innerHTML = prayers.map((item) => `
+            setHtmlById('prayerCardsGrid', prayers.map((item) => `
                 <div class="rounded-2xl bg-gradient-to-b from-emerald-50 to-white border border-emerald-200/80 p-3.5 text-center shadow-sm">
                     <div class="text-xl mb-1">${item.icon}</div>
                     <div class="text-xs font-bold text-slate-600">${currentLang === 'fa' ? item.fa : item.de}</div>
                     <div class="text-sm sm:text-base font-extrabold text-emerald-950 mt-1 tabular-nums">${item.time}</div>
                 </div>
-            `).join('');
+            `).join(''));
         }
 
         function renderGeneralFivePrayersTable() {
-            const tbody = document.getElementById('generalFivePrayersTableBody');
-            if (!tbody) return;
             const p = computeHanafiPrayersForDay(0);
-            tbody.innerHTML = `
+            setHtmlById('generalFivePrayersTableBody', `
                 <tr class="bg-white hover:bg-emerald-50/70 transition font-bold">
-                    <td class="py-3 px-2.5 border border-slate-200 text-emerald-900 tabular-nums">${p.fajr}</td>
+                    <td class="py-3 px-2.5 border border-slate-200 text-emerald-900 tabular-nums">${p.suhoorEnd}</td>
                     <td class="py-3 px-2.5 border border-slate-200 text-slate-900 tabular-nums">${p.fajr}</td>
                     <td class="py-3 px-2.5 border border-slate-200 text-slate-900 tabular-nums">${p.dhuhr}</td>
                     <td class="py-3 px-2.5 border border-slate-200 text-slate-900 tabular-nums">${p.asr}</td>
                     <td class="py-3 px-2.5 border border-slate-200 text-amber-800 font-extrabold tabular-nums">${p.maghrib}</td>
                     <td class="py-3 px-2.5 border border-slate-200 text-slate-900 tabular-nums">${p.isha}</td>
                 </tr>
-            `;
+            `);
         }
 
         function renderRamadanTable() {
-            const startGreg = new Date(Date.UTC(2027, 1, 8)); // Feb 8, 2027
-            const tbody = document.getElementById('ramadanTableBody');
+            const startGreg = new Date(Date.UTC(2027, 1, 8));
             const rows = [];
 
             for (let i = 0; i < 30; i++) {
@@ -1831,23 +1838,25 @@
                         <td class="py-2.5 px-2.5 border border-slate-200 font-semibold">${solarStr}</td>
                         <td class="py-2.5 px-2.5 border border-slate-200 font-semibold tabular-nums">${gregStr}</td>
                         <td class="py-2.5 px-2.5 border border-slate-200">${weekdayStr}</td>
-                        <td class="py-2.5 px-2.5 border border-slate-200 font-bold text-emerald-800 tabular-nums">${prayers.fajr}</td>
+                        <td class="py-2.5 px-2.5 border border-slate-200 font-bold text-emerald-800 tabular-nums">${prayers.suhoorEnd}</td>
                         <td class="py-2.5 px-2.5 border border-slate-200 font-semibold tabular-nums">${prayers.fajr}</td>
+                        <td class="py-2.5 px-2.5 border border-slate-200 font-semibold tabular-nums">${prayers.dhuhr}</td>
+                        <td class="py-2.5 px-2.5 border border-slate-200 font-semibold tabular-nums">${prayers.asr}</td>
                         <td class="py-2.5 px-2.5 border border-slate-200 font-extrabold text-amber-800 tabular-nums">${prayers.maghrib}</td>
                         <td class="py-2.5 px-2.5 border border-slate-200 font-semibold tabular-nums">${prayers.isha}</td>
                     </tr>
                 `);
             }
 
-            tbody.innerHTML = rows.join('');
+            setHtmlById('ramadanTableBody', rows.join(''));
         }
 
         /* =========================================================================
-           OVERVIEW SECTION CARDS & SECTION NAVIGATION (STAY / NEXT / RETURN)
+           OVERVIEW SECTION CARDS & SECTION NAVIGATION
            ========================================================================= */
         function renderOverviewSectionCards() {
             const cards = [
-                { id: 'ramadan', icon: '🌙', faTitle: 'تقویم ۳۰ روزه رمضان', deTitle: '30-Tage-Ramadanplan', faDesc: 'جدول عمومی اذان ۵ گانه و تقویم ۸ ستونه از ۱۹ دلو ۱۴۰۵ / ۲۰۲۷/۲/۸', deDesc: 'Adhan-Tabelle & 8-Spalten-Plan ab 19. Dalw 1405 / 2027/2/8' },
+                { id: 'ramadan', icon: '🌙', faTitle: 'تقویم ۳۰ روزه رمضان', deTitle: '30-Tage-Ramadanplan', faDesc: 'جدول عمومی و تقویم ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ / ۲۰۲۷/۲/۸', deDesc: 'Allgemeine Tabelle & 30-Tage-Plan ab 19. Dalw 1405 / 2027/2/8' },
                 { id: 'juz', icon: '📖', faTitle: '۳۰ پاره قرآن با ترجمه', deTitle: 'Alle 30 Juzz & Übersetzung', faDesc: 'تلاوت ترتیبی ۱ تا ۳۰ با صدای قاریان مشهور و ترجمه', deDesc: 'Fortlaufende Rezitation 1–30 mit berühmten Rezitatoren' },
                 { id: 'surahs', icon: '📜', faTitle: '۱۱۴ سوره قرآن کریم', deTitle: 'Alle 114 Suren', faDesc: 'جستجو، متن آیات، ترجمه و پخش با قاریان مشهور', deDesc: 'Suche, Verstext, Übersetzung & Rezitation' },
                 { id: 'kalimas', icon: '🕌', faTitle: 'شش کلمه طیبه (صوتی)', deTitle: 'Sechs Kalimas (Audio)', faDesc: 'پخش صوتی ساده و واضح برای همگان', deDesc: 'Klare Audio-Wiedergabe für alle Zuhörer' },
@@ -1856,7 +1865,7 @@
                 { id: 'tasbih', icon: '📿', faTitle: 'تسبیح‌شمار و نصب', deTitle: 'Tasbih & Installation', faDesc: 'شمارنده ذکر و نصب با یک کلیک در همان مرورگر', deDesc: 'Zähler & 1-Klick-Installation im selben Browser' }
             ];
 
-            document.getElementById('overviewSectionCards').innerHTML = cards.map((c) => `
+            setHtmlById('overviewSectionCards', cards.map((c) => `
                 <button type="button" onclick="navigateToSection('${c.id}')" class="rounded-2xl border border-slate-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/40 p-4 text-start transition shadow-sm cursor-pointer flex flex-col justify-between gap-2">
                     <div class="text-2xl">${c.icon}</div>
                     <div>
@@ -1864,7 +1873,7 @@
                         <div class="text-xs text-slate-600 mt-1">${currentLang === 'fa' ? c.faDesc : c.deDesc}</div>
                     </div>
                 </button>
-            `).join('');
+            `).join(''));
         }
 
         function navigateToSection(sectionId) {
@@ -1902,12 +1911,8 @@
 
         function stayInCurrentPlace(sectionId) {
             const sec = document.getElementById(`section-${sectionId}`);
-            if (sec) {
-                sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-            showToast(currentLang === 'fa'
-                ? 'در همین جایگاه ماندید.'
-                : 'Sie bleiben an dieser Stelle.');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast(currentLang === 'fa' ? 'در همین جایگاه ماندید.' : 'Sie bleiben an dieser Stelle.');
         }
 
         function goToNextSection(currentId) {
@@ -1917,12 +1922,11 @@
         }
 
         function returnToSection(targetSectionId) {
-            const dest = targetSectionId || previousSection || 'overview';
-            navigateToSection(dest);
+            navigateToSection(targetSectionId || previousSection || 'overview');
         }
 
         /* =========================================================================
-           AUDIO STREAM HELPERS (STRICTLY FAMOUS RECITERS FOR JUZ & SURAHS — ZERO AI/TTS)
+           AUDIO PLAYBACK HELPERS (FAMOUS RECITERS FOR JUZ & SURAHS)
            ========================================================================= */
         function stopReciterAudioElement() {
             if (currentAudioElement) {
@@ -1959,8 +1963,7 @@
                 ];
                 if (globalAyahNum && reciter.cdnEdition) {
                     candidateUrls.push(
-                        `https://cdn.islamic.network/quran/audio/128/${reciter.cdnEdition}/${globalAyahNum}.mp3`,
-                        `https://cdn.alislam.ru/quran/audio/128/${reciter.cdnEdition}/${globalAyahNum}.mp3`
+                        `https://cdn.islamic.network/quran/audio/128/${reciter.cdnEdition}/${globalAyahNum}.mp3`
                     );
                 }
 
@@ -1991,9 +1994,7 @@
                     const advance = () => {
                         if (movedOn) return;
                         movedOn = true;
-                        if (currentAudioElement === audio) {
-                            currentAudioElement = null;
-                        }
+                        if (currentAudioElement === audio) currentAudioElement = null;
                         if (attemptIdx < candidateUrls.length && !(juzStopFlag && surahStopFlag)) {
                             tryNextUrl();
                         } else {
@@ -2033,9 +2034,7 @@
         }
 
         /* =========================================================================
-           30-JUZ QURAN SECTION: FULL VERSES PER JUZ, FAMOUS RECITERS ONLY,
-           SEQUENTIAL CONTINUOUS PLAYBACK (1 -> 2 -> ... -> 30), AUTO-SCROLL &
-           PER-JUZ / PER-VERSE STOP & RESTART CONTROLS
+           30-JUZ QURAN SECTION
            ========================================================================= */
         function populateJuzQuickSelect() {
             const sel = document.getElementById('juzQuickSelect');
@@ -2050,9 +2049,7 @@
 
         function onQuickJuzDropdownChange(val) {
             const num = parseInt(val, 10);
-            if (num >= 1 && num <= 30) {
-                onClickJuzCard(num);
-            }
+            if (num >= 1 && num <= 30) onClickJuzCard(num);
         }
 
         function stepToAdjacentJuz(delta) {
@@ -2063,12 +2060,8 @@
         function setJuzLoadingIndicator(isLoading) {
             const badge = document.getElementById('juzLoadingBadge');
             if (!badge) return;
-            if (isLoading) {
-                badge.textContent = currentLang === 'fa' ? '⏳ در حال بارگذاری آیات پاره...' : '⏳ Juzz-Verse werden geladen...';
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
+            badge.textContent = currentLang === 'fa' ? '⏳ در حال بارگذاری آیات پاره...' : '⏳ Juzz-Verse werden geladen...';
+            badge.classList.toggle('hidden', !isLoading);
         }
 
         function changeReciter(reciterKey) {
@@ -2091,19 +2084,13 @@
 
         function toggleAutoScroll() {
             autoScrollEnabled = !autoScrollEnabled;
-            const btn = document.getElementById('toggleAutoScrollBtn');
-            if (btn) {
-                btn.textContent = currentLang === 'fa'
-                    ? `↕️ اسکرول خودکار: ${autoScrollEnabled ? 'روشن' : 'خاموش'}`
-                    : `↕️ Auto-Scroll: ${autoScrollEnabled ? 'An' : 'Aus'}`;
-            }
+            setTextById('toggleAutoScrollBtn', currentLang === 'fa'
+                ? `↕️ اسکرول خودکار: ${autoScrollEnabled ? 'روشن' : 'خاموش'}`
+                : `↕️ Auto-Scroll: ${autoScrollEnabled ? 'An' : 'Aus'}`);
         }
 
         function renderAll30JuzGrid() {
-            const grid = document.getElementById('all30JuzGrid');
-            if (!grid) return;
-
-            grid.innerHTML = JUZ_LIST.map((j) => {
+            setHtmlById('all30JuzGrid', JUZ_LIST.map((j) => {
                 const isSelected = j.juz === activeJuzNumber;
                 const titleText = currentLang === 'fa'
                     ? `پاره ${toPersianDigits(j.juz)}: ${j.nameFa}`
@@ -2122,16 +2109,16 @@
                             <button type="button" onclick="playJuzToEnd(${j.juz})" class="flex-1 py-1 px-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-[11px] font-extrabold cursor-pointer">
                                 ▶ تا آخر
                             </button>
-                            <button type="button" onclick="restartCurrentJuzPlayback(${j.juz})" class="py-1 px-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold cursor-pointer" title="شروع مجدد">
+                            <button type="button" onclick="restartCurrentJuzPlayback(${j.juz})" class="py-1 px-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">
                                 🔄
                             </button>
-                            <button type="button" onclick="stopJuzOnly(${j.juz})" class="py-1 px-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold cursor-pointer" title="ایست">
+                            <button type="button" onclick="stopJuzOnly(${j.juz})" class="py-1 px-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold cursor-pointer">
                                 ⏹
                             </button>
                         </div>
                     </div>
                 `;
-            }).join('');
+            }).join(''));
         }
 
         async function onClickJuzCard(juzNum) {
@@ -2148,7 +2135,7 @@
             playJuzFromStart(juzNum, true);
         }
 
-        function fetchJsonWithTimeout(url, timeoutMs = 6500) {
+        function fetchJsonWithTimeout(url, timeoutMs = 6000) {
             const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
             const timer = setTimeout(() => {
                 if (controller) controller.abort();
@@ -2174,8 +2161,8 @@
                     numberInSurah: meta.startAyah,
                     globalAyahNumber: null,
                     arabic: `بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ — ${meta.nameFa}`,
-                    fa: `آغاز پاره ${toPersianDigits(juzNum)} (${meta.nameFa}) از ${meta.startRef} تا ${meta.endRef}. در صورت قطعی یا کندی اینترنت، اتصال شبکه را بررسی کرده یا مجدداً تلاش کنید.`,
-                    de: `Beginn von Juzz ${juzNum} (${meta.nameDe}) von ${meta.startRef} bis ${meta.endRef}. Bei langsamer Verbindung bitte erneut versuchen.`
+                    fa: `آغاز پاره ${toPersianDigits(juzNum)} (${meta.nameFa}) از ${meta.startRef} تا ${meta.endRef}.`,
+                    de: `Beginn von Juzz ${juzNum} (${meta.nameDe}) von ${meta.startRef} bis ${meta.endRef}.`
                 },
                 {
                     index: 1,
@@ -2210,8 +2197,10 @@
             const meta = JUZ_LIST.find((j) => j.juz === juzNum) || JUZ_LIST[0];
 
             try {
-                const combinedUrl = `https://api.alquran.cloud/v1/juz/${juzNum}/editions/quran-uthmani,fa.makarem,de.bubenheim`;
-                const data = await fetchJsonWithTimeout(combinedUrl, 6500);
+                const data = await fetchJsonWithTimeout(
+                    `https://api.alquran.cloud/v1/juz/${juzNum}/editions/quran-uthmani,fa.makarem,de.bubenheim`,
+                    6000
+                );
                 const editions = data?.data;
                 if (Array.isArray(editions) && editions.length >= 3) {
                     const arAyahs = editions[0]?.ayahs || [];
@@ -2233,37 +2222,7 @@
                         return combined;
                     }
                 }
-            } catch (err) {
-                console.warn('Primary combined Juz endpoint fallback:', err);
-            }
-
-            try {
-                const [arRes, faRes, deRes] = await Promise.all([
-                    fetchJsonWithTimeout(`https://alquran.api.islamic.network/v1/juz/${juzNum}/quran-uthmani`, 6500),
-                    fetchJsonWithTimeout(`https://alquran.api.islamic.network/v1/juz/${juzNum}/fa.makarem`, 6500),
-                    fetchJsonWithTimeout(`https://alquran.api.islamic.network/v1/juz/${juzNum}/de.bubenheim`, 6500)
-                ]);
-                const arAyahs = arRes?.data?.ayahs || [];
-                const faAyahs = faRes?.data?.ayahs || [];
-                const deAyahs = deRes?.data?.ayahs || [];
-                if (arAyahs.length > 0) {
-                    const combined = arAyahs.map((a, idx) => ({
-                        index: idx,
-                        surahNumber: a.surah?.number || meta.startSurah,
-                        surahName: a.surah?.name || '',
-                        numberInSurah: a.numberInSurah || (idx + 1),
-                        globalAyahNumber: a.number || null,
-                        arabic: a.text || '',
-                        fa: faAyahs[idx]?.text || '',
-                        de: deAyahs[idx]?.text || ''
-                    }));
-                    juzVersesCache[juzNum] = combined;
-                    try { localStorage.setItem(storageKey, JSON.stringify(combined)); } catch (e) {}
-                    return combined;
-                }
-            } catch (err2) {
-                console.warn('Secondary Juz mirror fallback:', err2);
-            }
+            } catch (err) {}
 
             const fallback = buildLocalFallbackJuzVerses(juzNum, meta);
             juzVersesCache[juzNum] = fallback;
@@ -2273,22 +2232,16 @@
         function renderActiveJuzVerses(activeVerseIdx = -1) {
             const meta = JUZ_LIST.find((j) => j.juz === activeJuzNumber) || JUZ_LIST[0];
             const verses = juzVersesCache[activeJuzNumber] || [];
-            const heading = document.getElementById('activeJuzVersesHeading');
-            const progress = document.getElementById('activeJuzProgressText');
+
+            setTextById('activeJuzVersesHeading', currentLang === 'fa'
+                ? `آیات کامل پاره ${toPersianDigits(activeJuzNumber)} (${meta.nameFa}) همراه با ترجمه فارسی و آلمانی`
+                : `Vollständige Verse von Juzz ${activeJuzNumber} (${meta.nameDe}) mit FA & DE Übersetzung`);
+
+            setTextById('activeJuzProgressText', currentLang === 'fa'
+                ? `${toPersianDigits(verses.length)} آیه`
+                : `${verses.length} Verse`);
+
             const box = document.getElementById('juzVersesContainer');
-
-            if (heading) {
-                heading.textContent = currentLang === 'fa'
-                    ? `آیات کامل پاره ${toPersianDigits(activeJuzNumber)} (${meta.nameFa}) همراه با ترجمه فارسی و آلمانی`
-                    : `Vollständige Verse von Juzz ${activeJuzNumber} (${meta.nameDe}) mit FA & DE Übersetzung`;
-            }
-
-            if (progress) {
-                progress.textContent = currentLang === 'fa'
-                    ? `${toPersianDigits(verses.length)} آیه`
-                    : `${verses.length} Verse`;
-            }
-
             if (!box) return;
 
             if (!verses.length) {
@@ -2322,35 +2275,26 @@
 
             if (activeVerseIdx >= 0 && autoScrollEnabled) {
                 const rowEl = document.getElementById(`juz-verse-row-${activeVerseIdx}`);
-                if (rowEl) {
-                    rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
+                if (rowEl) rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
 
         function updateJuzStatusBanner(verseLabel = '') {
             const meta = JUZ_LIST.find((j) => j.juz === activeJuzNumber) || JUZ_LIST[0];
             const reciter = RECITERS[currentReciterKey] || RECITERS.afasy;
-            const badge = document.getElementById('juzPlaybackBadge');
-            const title = document.getElementById('juzCurrentTitle');
-            const metaEl = document.getElementById('juzCurrentMeta');
 
-            if (badge) {
-                badge.textContent = isJuzPlaying
-                    ? (currentLang === 'fa' ? 'در حال تلاوت پیوسته' : 'Läuft fortlaufend')
-                    : (currentLang === 'fa' ? 'متوقف / آماده' : 'Gestoppt / Bereit');
-            }
-            if (title) {
-                title.textContent = currentLang === 'fa'
-                    ? `پاره ${toPersianDigits(activeJuzNumber)}: ${meta.nameFa} ${verseLabel ? `• ${verseLabel}` : ''}`
-                    : `Juzz ${activeJuzNumber}: ${meta.nameDe} ${verseLabel ? `• ${verseLabel}` : ''}`;
-            }
-            if (metaEl) {
-                const reciterName = currentLang === 'fa' ? reciter.fa : reciter.de;
-                metaEl.textContent = currentLang === 'fa'
-                    ? `قاری: ${reciterName} • پخش ترتیبی پیوسته (۱ ← ۳۰) از آیه اول تا آیه آخر تا زمان ایست`
-                    : `Rezitator: ${reciterName} • Fortlaufend (1 → 30) vom ersten bis letzten Vers bis zum Stopp`;
-            }
+            setTextById('juzPlaybackBadge', isJuzPlaying
+                ? (currentLang === 'fa' ? 'در حال تلاوت پیوسته' : 'Läuft fortlaufend')
+                : (currentLang === 'fa' ? 'متوقف / آماده' : 'Gestoppt / Bereit'));
+
+            setTextById('juzCurrentTitle', currentLang === 'fa'
+                ? `پاره ${toPersianDigits(activeJuzNumber)}: ${meta.nameFa} ${verseLabel ? `• ${verseLabel}` : ''}`
+                : `Juzz ${activeJuzNumber}: ${meta.nameDe} ${verseLabel ? `• ${verseLabel}` : ''}`);
+
+            const reciterName = currentLang === 'fa' ? reciter.fa : reciter.de;
+            setTextById('juzCurrentMeta', currentLang === 'fa'
+                ? `قاری: ${reciterName} • پخش پیوسته ترتیبی (۱ ← ۳۰) از آیه اول تا آیه آخر تا زمان ایست`
+                : `Rezitator: ${reciterName} • Fortlaufend (1 → 30) vom ersten bis letzten Vers bis zum Stopp`);
         }
 
         function stopContinuousJuzPlayback() {
@@ -2362,14 +2306,7 @@
         }
 
         function stopJuzOnly(juzNum) {
-            if (juzNum === activeJuzNumber) {
-                stopContinuousJuzPlayback();
-            } else {
-                juzStopFlag = true;
-                isJuzPlaying = false;
-                stopReciterAudioElement();
-                updateJuzStatusBanner();
-            }
+            stopContinuousJuzPlayback();
             showToast(currentLang === 'fa'
                 ? `تلاوت پاره ${toPersianDigits(juzNum)} متوقف شد.`
                 : `Rezitation von Juzz ${juzNum} gestoppt.`);
@@ -2424,14 +2361,10 @@
                         : `Vers ${v.numberInSurah}`;
                     updateJuzStatusBanner(verseLabel);
                     renderActiveJuzVerses(i);
-
                     await playFamousReciterVerse(v.surahNumber, v.numberInSurah, currentReciterKey, v.globalAyahNumber);
                 }
 
-                if (juzStopFlag || !continueAcrossJuz) {
-                    break;
-                }
-
+                if (juzStopFlag || !continueAcrossJuz) break;
                 jNum += 1;
                 vStart = 0;
             }
@@ -2442,7 +2375,7 @@
         }
 
         /* =========================================================================
-           ALL 114 SURAHS SECTION (STRICTLY FAMOUS RECITERS' AUDIO ONLY — ZERO TTS)
+           ALL 114 SURAHS SECTION
            ========================================================================= */
         function renderSurahsList() {
             const query = (document.getElementById('surahSearchInput')?.value || '').trim().toLowerCase();
@@ -2452,10 +2385,7 @@
                 en.toLowerCase().includes(query)
             );
 
-            const grid = document.getElementById('surahsGrid');
-            if (!grid) return;
-
-            grid.innerHTML = list.map(([num, arName, enName, ayahCount]) => {
+            setHtmlById('surahsGrid', list.map(([num, arName, enName, ayahCount]) => {
                 const isSelected = num === activeSurahNumber;
                 return `
                     <button type="button" onclick="selectAndOpenSurah(${num})" class="rounded-2xl border p-3.5 text-start transition cursor-pointer flex items-center justify-between gap-2 ${
@@ -2474,7 +2404,7 @@
                         <span class="px-2.5 py-1 rounded-xl bg-emerald-900 text-amber-200 text-xs font-bold">▶</span>
                     </button>
                 `;
-            }).join('');
+            }).join(''));
         }
 
         async function selectAndOpenSurah(surahNum) {
@@ -2491,14 +2421,13 @@
             try {
                 const data = await fetchJsonWithTimeout(
                     `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,fa.makarem,de.bubenheim`,
-                    6500
+                    6000
                 );
                 const editions = data?.data;
                 if (Array.isArray(editions) && editions.length >= 3) {
                     const arAyahs = editions[0]?.ayahs || [];
                     const faAyahs = editions[1]?.ayahs || [];
                     const deAyahs = editions[2]?.ayahs || [];
-
                     const list = arAyahs.map((a, i) => ({
                         numberInSurah: a.numberInSurah,
                         globalAyahNumber: a.number || null,
@@ -2511,9 +2440,7 @@
                         return list;
                     }
                 }
-            } catch (e) {
-                console.warn('Surah fetch fallback:', e);
-            }
+            } catch (e) {}
 
             const meta = ALL_114_SURAHS.find((s) => s[0] === surahNum) || ALL_114_SURAHS[0];
             const fallback = [{
@@ -2529,21 +2456,16 @@
 
         function renderSelectedSurahReader() {
             const meta = ALL_114_SURAHS.find((s) => s[0] === activeSurahNumber) || ALL_114_SURAHS[0];
-            const badge = document.getElementById('activeSurahBadge');
-            const heading = document.getElementById('activeSurahHeading');
-            const box = document.getElementById('activeSurahVersesBox');
+            setTextById('activeSurahBadge', currentLang === 'fa'
+                ? `سوره ${toPersianDigits(meta[0])}: ${meta[1]}`
+                : `Sure ${meta[0]}: ${meta[2]}`);
 
-            if (badge) {
-                badge.textContent = currentLang === 'fa'
-                    ? `سوره ${toPersianDigits(meta[0])}: ${meta[1]}`
-                    : `Sure ${meta[0]}: ${meta[2]}`;
-            }
-            if (heading) {
-                heading.textContent = `${meta[1]} (${meta[2]}) — ${currentLang === 'fa' ? `${toPersianDigits(meta[3])} آیه` : `${meta[3]} Verse`}`;
-            }
+            setTextById('activeSurahHeading', `${meta[1]} (${meta[2]}) — ${currentLang === 'fa' ? `${toPersianDigits(meta[3])} آیه` : `${meta[3]} Verse`}`);
 
             const verses = surahVersesCache[activeSurahNumber] || [];
+            const box = document.getElementById('activeSurahVersesBox');
             if (!box) return;
+
             if (!verses.length) {
                 ensureSurahVersesLoaded(activeSurahNumber).then(() => renderSelectedSurahReader());
                 box.innerHTML = `<p class="text-xs text-emerald-200">${currentLang === 'fa' ? 'در حال بارگذاری متن سوره...' : 'Surentext wird geladen...'}</p>`;
@@ -2590,13 +2512,10 @@
         }
 
         /* =========================================================================
-           SIX KALIMAS (ACCESSIBLE VOICE PLAYBACK FOR ALL USERS)
+           SIX KALIMAS, FIQH, AUDIO KNOWLEDGE & DIGITAL TASBIH
            ========================================================================= */
         function renderKalimasList() {
-            const container = document.getElementById('kalimasList');
-            if (!container) return;
-
-            container.innerHTML = SIX_KALIMAS.map((k) => {
+            setHtmlById('kalimasList', SIX_KALIMAS.map((k) => {
                 const isPlayingThis = activeKalimaId === k.num;
                 return `
                     <div id="kalima-card-${k.num}" class="rounded-3xl border p-4 sm:p-5 transition ${
@@ -2634,26 +2553,20 @@
                         </p>
                     </div>
                 `;
-            }).join('');
+            }).join(''));
         }
 
         function toggleKalimaRepeat() {
             kalimaRepeatEnabled = !kalimaRepeatEnabled;
-            const btn = document.getElementById('kalimaRepeatBtn');
-            if (btn) {
-                btn.textContent = currentLang === 'fa'
-                    ? `🔁 تکرار: ${kalimaRepeatEnabled ? 'روشن' : 'خاموش'}`
-                    : `🔁 Wiederholen: ${kalimaRepeatEnabled ? 'An' : 'Aus'}`;
-            }
+            setTextById('kalimaRepeatBtn', currentLang === 'fa'
+                ? `🔁 تکرار: ${kalimaRepeatEnabled ? 'روشن' : 'خاموش'}`
+                : `🔁 Wiederholen: ${kalimaRepeatEnabled ? 'An' : 'Aus'}`);
         }
 
         function stopKalimaAudio() {
             activeKalimaId = null;
             kalimaRepeatEnabled = false;
-            const btn = document.getElementById('kalimaRepeatBtn');
-            if (btn) {
-                btn.textContent = currentLang === 'fa' ? '🔁 تکرار: خاموش' : '🔁 Wiederholen: Aus';
-            }
+            setTextById('kalimaRepeatBtn', currentLang === 'fa' ? '🔁 تکرار: خاموش' : '🔁 Wiederholen: Aus');
             stopSpeechSynthesisIfRunning();
             renderKalimasList();
         }
@@ -2687,14 +2600,8 @@
             }
         }
 
-        /* =========================================================================
-           HANAFI TAHARAH & SALAH CARDS + AUDIO ISLAMIC KNOWLEDGE & MASNOON DUAS
-           ========================================================================= */
         function renderFiqhCards() {
-            const container = document.getElementById('fiqhCardsGrid');
-            if (!container) return;
-
-            container.innerHTML = HANAFI_FIQH_ITEMS.map((item) => `
+            setHtmlById('fiqhCardsGrid', HANAFI_FIQH_ITEMS.map((item) => `
                 <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 space-y-2.5 shadow-sm">
                     <h3 class="text-sm sm:text-base font-extrabold text-emerald-950">
                         ${currentLang === 'fa' ? item.titleFa : item.titleDe}
@@ -2702,14 +2609,11 @@
                     <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">🇮🇷 ${item.fa}</p>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" dir="ltr">🇩🇪 ${item.de}</p>
                 </div>
-            `).join('');
+            `).join(''));
         }
 
         function renderKnowledgeCards() {
-            const container = document.getElementById('knowledgeCardsGrid');
-            if (!container) return;
-
-            container.innerHTML = KNOWLEDGE_DUA_ITEMS.map((item, idx) => {
+            setHtmlById('knowledgeCardsGrid', KNOWLEDGE_DUA_ITEMS.map((item, idx) => {
                 const id = idx + 1;
                 const isPlaying = activeKnowledgeId === id;
                 return `
@@ -2729,7 +2633,7 @@
                         <p class="text-xs sm:text-sm ${isPlaying ? 'text-emerald-200/90' : 'text-slate-600'}" dir="ltr">🇩🇪 ${item.de}</p>
                     </div>
                 `;
-            }).join('');
+            }).join(''));
         }
 
         function playKnowledgeAudio(id) {
@@ -2760,34 +2664,21 @@
             renderKnowledgeCards();
         }
 
-        /* =========================================================================
-           DIGITAL TASBIH COUNTER, DYNAMIC PWA MANIFEST/SW & ONE-CLICK INSTALL
-           ========================================================================= */
         function updateTasbihPhraseDisplay() {
             const sel = document.getElementById('tasbihPhraseSelect');
-            const phraseEl = document.getElementById('tasbihArabicPhrase');
-            const countEl = document.getElementById('tasbihCountDisplay');
-            if (sel && phraseEl) {
-                phraseEl.textContent = sel.value;
-            }
-            if (countEl) {
-                countEl.textContent = toPersianDigits(tasbihCount);
-            }
+            if (sel) setTextById('tasbihArabicPhrase', sel.value);
+            setTextById('tasbihCountDisplay', toPersianDigits(tasbihCount));
         }
 
         function incrementTasbih() {
             tasbihCount += 1;
-            try {
-                localStorage.setItem(STORAGE_KEYS.TASBIH, String(tasbihCount));
-            } catch (e) {}
+            try { localStorage.setItem(STORAGE_KEYS.TASBIH, String(tasbihCount)); } catch (e) {}
             updateTasbihPhraseDisplay();
         }
 
         function resetTasbih() {
             tasbihCount = 0;
-            try {
-                localStorage.setItem(STORAGE_KEYS.TASBIH, '0');
-            } catch (e) {}
+            try { localStorage.setItem(STORAGE_KEYS.TASBIH, '0'); } catch (e) {}
             updateTasbihPhraseDisplay();
         }
 
@@ -2803,9 +2694,7 @@
                     display: 'standalone',
                     background_color: '#052e24',
                     theme_color: '#052e24',
-                    icons: [
-                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }
-                    ]
+                    icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }]
                 };
                 const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
                 const manifestHref = URL.createObjectURL(manifestBlob);
@@ -2851,27 +2740,20 @@
             const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
             showToast(isIos
                 ? (currentLang === 'fa'
-                    ? 'در آیفون/آیپد (Safari): دکمه Share را بزنید و گزینه «Add to Home Screen» را انتخاب کنید تا در همین مرورگر روی صفحه اصلی نصب شود.'
-                    : 'Auf iPhone/iPad (Safari): Tippen Sie auf Teilen und wählen Sie „Zum Home-Bildschirm“.')
+                    ? 'در آیفون/آیپد (Safari): دکمه Share را بزنید و گزینه «Add to Home Screen» را انتخاب کنید.'
+                    : 'Auf iPhone/iPad (Safari): Teilen-Symbol → „Zum Home-Bildschirm“ wählen.')
                 : (currentLang === 'fa'
                     ? 'برای نصب با یک کلیک در همین مرورگر، از منوی مرورگر گزینه «Install app / Add to Home screen» را بزنید.'
                     : 'Wählen Sie im Menü dieses Browsers „App installieren“ oder „Zum Startbildschirm hinzufügen“.'));
         }
 
-        /* =========================================================================
-           TOAST HELPER & BOOTSTRAP
-           ========================================================================= */
         let toastTimeout = null;
         function showToast(message) {
             const container = document.getElementById('statusToastContainer');
-            const text = document.getElementById('statusToastText');
-            if (!container || !text) return;
-            text.textContent = message;
-            container.classList.remove('hidden');
+            setTextById('statusToastText', message);
+            if (container) container.classList.remove('hidden');
             if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                hideToast();
-            }, 4500);
+            toastTimeout = setTimeout(() => hideToast(), 4500);
         }
 
         function hideToast() {
