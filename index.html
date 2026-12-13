@@ -165,7 +165,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white" dir="rtl" data-version="v32">
+<body class="min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white" dir="rtl" data-version="v38">
 
     <!-- 1. Top Brand & Controls Bar + 8 Navigation Tabs -->
     <header class="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md text-white border-b border-amber-400/30 shadow-lg">
@@ -248,26 +248,38 @@
 
     <!-- 2. Prominent One-Click Phone Installation Banner Shown Immediately to Every Visitor -->
     <div id="visitorInstallBanner" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
-        <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white border-2 border-amber-400/80 px-4 py-3.5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold">📲 PWA</span>
-                    <span id="visitorInstallBadgeState" class="px-2.5 py-0.5 rounded-full bg-emerald-800 border border-amber-300/40 text-amber-200 text-[11px] font-bold">
-                        آماده نصب روی صفحه گوشی
-                    </span>
-                    <span class="text-xs sm:text-sm font-extrabold text-amber-200" data-i18n="visitorInstallTitle">
-                        نصب برنامه روی گوشی تنها با یک کلیک در همین مرورگر
-                    </span>
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white border-2 border-amber-400/80 px-4 py-3.5 shadow-lg space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold">📲 PWA</span>
+                        <span id="visitorInstallBadgeState" class="px-2.5 py-0.5 rounded-full bg-emerald-800 border border-amber-300/40 text-amber-200 text-[11px] font-bold">
+                            آماده نصب روی صفحه گوشی
+                        </span>
+                        <span class="text-xs sm:text-sm font-extrabold text-amber-200" data-i18n="visitorInstallTitle">
+                            نصب برنامه روی گوشی تنها با یک کلیک در همین مرورگر
+                        </span>
+                    </div>
+                    <p id="installGuideStatusText" class="text-[11px] sm:text-xs text-emerald-100/95 leading-relaxed" data-i18n="visitorInstallDesc">
+                        روی دکمه «نصب با یک کلیک» کلیک کنید تا برنامه مستقیماً در همین مرورگر روی صفحه اصلی گوشی نصب شود (اندروید: نصب مستقیم یا منوی مرورگر ← Install app؛ آیفون Safari: Share ← Add to Home Screen).
+                    </p>
                 </div>
-                <p id="installGuideStatusText" class="text-[11px] sm:text-xs text-emerald-100/95 leading-relaxed" data-i18n="visitorInstallDesc">
-                    روی دکمه «نصب با یک کلیک» کلیک کنید تا برنامه مستقیماً در همین مرورگر روی صفحه اصلی گوشی نصب شود (اندروید: نصب مستقیم یا منوی مرورگر ← Install app؛ آیفون Safari: Share ← Add to Home Screen).
-                </p>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="oneClickInstallActionBtn" onclick="handleDirectInstall()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-xs sm:text-sm font-extrabold shadow-md cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5">
+                        <span>📲</span>
+                        <span data-i18n="oneClickInstallBtn">نصب با یک کلیک</span>
+                    </button>
+                </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" id="oneClickInstallActionBtn" onclick="handleDirectInstall()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-xs sm:text-sm font-extrabold shadow-md cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5">
-                    <span>📲</span>
-                    <span data-i18n="oneClickInstallBtn">نصب با یک کلیک</span>
-                </button>
+
+            <!-- Instant On-Screen Device & Browser Installation Steps -->
+            <div id="inlineInstallStepsPanel" class="rounded-xl bg-emerald-950/80 border border-amber-300/30 px-3.5 py-2.5 text-[11px] sm:text-xs text-emerald-100 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                <div id="inlineDeviceInstructionText" class="leading-relaxed">
+                    <strong>🤖 اندروید / Chrome / Edge:</strong> روی «نصب با یک کلیک» بزنید یا از منوی سه‌نقطه مرورگر گزینه «Install app / Add to Home screen» را انتخاب کنید. • <strong>🍎 آیفون / iPad (Safari):</strong> روی «اشتراک‌گذاری (Share)» و سپس «Add to Home Screen» بزنید.
+                </div>
+                <span id="standaloneStatusPill" class="px-2.5 py-1 rounded-lg bg-emerald-900 border border-amber-400/40 text-amber-200 font-bold text-[11px] shrink-0">
+                    حالت مرورگر / آماده افزودن به صفحه اصلی
+                </span>
             </div>
         </div>
     </div>
@@ -394,7 +406,7 @@
             </div>
         </section>
 
-        <!-- 5. SECTION 2: GENERAL 5-PRAYER & SUHUR-END TABLE + 30-DAY RAMADAN SCHEDULE -->
+        <!-- 5. SECTION 2: GENERAL 5-PRAYER & SUHUR-END TABLE + 30-DAY RAMADAN SCHEDULE (WITHOUT JUZ COLUMN) -->
         <section id="section-ramadan" class="app-section hidden space-y-6">
             <!-- Quick Region & City Switcher Bar Directly Above Schedule Tables -->
             <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border-2 border-amber-400/50 bg-emerald-50/40 no-print">
@@ -709,16 +721,24 @@
             </div>
         </section>
 
-        <!-- 9. SECTION 6: HANAFI FIQH (TAHARAT & SALAH) -->
+        <!-- 9. SECTION 6: HANAFI FIQH (TAHARAT & SALAH) WITH INTERACTIVE STEP SELECTION -->
         <section id="section-fiqh" class="app-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
-                <div class="border-b border-slate-200 pb-4">
-                    <h2 class="text-lg sm:text-2xl font-extrabold text-emerald-950" data-i18n="fiqhTitle">
-                        💧 احکام طهارت (وضو، غسل، تیمم) و نماز مطابق مذهب حنفی
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="fiqhDesc">
-                        آموزش خلاصه و کاربردی فرائض، سنن و ترتیب طهارت و نماز پنج‌گانه در مذهب امام اعظم ابوحنیفه رحمه‌الله.
-                    </p>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-2xl font-extrabold text-emerald-950" data-i18n="fiqhTitle">
+                            💧 احکام طهارت (وضو، غسل، تیمم) و نماز مطابق مذهب حنفی
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="fiqhDesc">
+                            آموزش خلاصه و کاربردی فرائض، سنن و ترتیب طهارت و نماز پنج‌گانه در مذهب امام اعظم ابوحنیفه رحمه‌الله.
+                        </p>
+                    </div>
+                    <div id="fiqhStepTabs" class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="selectFiqhStep(0)" data-fiqh-step="0" class="fiqh-step-btn px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold cursor-pointer transition">۱. فرائض وضو</button>
+                        <button type="button" onclick="selectFiqhStep(1)" data-fiqh-step="1" class="fiqh-step-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">۲. سنن وضو</button>
+                        <button type="button" onclick="selectFiqhStep(2)" data-fiqh-step="2" class="fiqh-step-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">۳. غسل و تیمم</button>
+                        <button type="button" onclick="selectFiqhStep(3)" data-fiqh-step="3" class="fiqh-step-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">۴. نماز حنفی</button>
+                    </div>
                 </div>
 
                 <div id="fiqhCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -792,6 +812,7 @@
                         <button type="button" onclick="selectTasbihDhikr(1)" class="tasbih-dhikr-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer">الحمد لله</button>
                         <button type="button" onclick="selectTasbihDhikr(2)" class="tasbih-dhikr-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer">الله أكبر</button>
                         <button type="button" onclick="selectTasbihDhikr(3)" class="tasbih-dhikr-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer">أستغفر الله</button>
+                        <button type="button" onclick="selectTasbihDhikr(4)" class="tasbih-dhikr-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer">لا إله إلا الله</button>
                     </div>
 
                     <div class="flex items-center justify-center gap-2 flex-wrap">
@@ -897,7 +918,7 @@
     <footer class="bg-emerald-950 text-emerald-100 border-t border-amber-400/30 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div class="font-bold text-amber-300">
-                KING ASAD • موضوعات عمومی و ماه رمضان (v32) — فقه مذهب حنفی
+                KING ASAD • موضوعات عمومی و ماه رمضان (v38) — فقه مذهب حنفی
             </div>
             <div class="text-emerald-200/85 text-center sm:text-end" data-i18n="footerNotice">
                 اوقات شرعی بر اساس مختصات جغرافیایی شهر و معیار حنفی محاسبه می‌شوند؛ برای احتیاط شرعی چند دقیقه دقت فرمایید.
@@ -907,7 +928,7 @@
 
     <script>
         // =====================================================================
-        // 1. GLOBAL ERROR SAFETY & STATE INITIALIZATION
+        // 1. GLOBAL ERROR SAFETY & PERSISTENT STATE (king_asad_v38_state)
         // =====================================================================
         window.addEventListener('error', function (event) {
             console.warn('Caught runtime error safely:', event.message || event);
@@ -917,17 +938,7 @@
             console.warn('Caught unhandled rejection safely:', event.reason || event);
         });
 
-        const STORAGE_KEYS = {
-            LOCATION: 'king_asad_v32_location',
-            LANGUAGE: 'king_asad_v32_lang',
-            SECTION: 'king_asad_v32_section',
-            TASBIH_COUNT: 'king_asad_v32_tasbih_count',
-            TASBIH_TARGET: 'king_asad_v32_tasbih_target',
-            JUZ_NUM: 'king_asad_v32_juz_num',
-            JUZ_RECITER: 'king_asad_v32_juz_reciter',
-            SURAH_NUM: 'king_asad_v32_surah_num'
-        };
-
+        const STATE_STORAGE_KEY = 'king_asad_v38_state';
         const SECTION_ORDER = ['overview', 'ramadan', 'juz', 'surahs', 'kalimas', 'fiqh', 'knowledge', 'tasbih'];
 
         const AFGHANISTAN_CITIES = [
@@ -1034,7 +1045,7 @@
             [21,'الانبیاء','Al-Anbiya','مکی',112],[22,'الحج','Al-Hajj','مدنی',78],[23,'المؤمنون','Al-Mu\'minun','مکی',118],[24,'النور','An-Nur','مدنی',64],[25,'الفرقان','Al-Furqan','مکی',77],[26,'الشعراء','Ash-Shu\'ara','مکی',227],[27,'النمل','An-Naml','مکی',93],[28,'القصص','Al-Qasas','مکی',88],[29,'العنکبوت','Al-\'Ankabut','مکی',69],[30,'الروم','Ar-Rum','مکی',60],
             [31,'لقمان','Luqman','مکی',34],[32,'السجده','As-Sajdah','مکی',30],[33,'الاحزاب','Al-Ahzab','مدنی',73],[34,'سبأ','Saba','مکی',54],[35,'فاطر','Fatir','مکی',45],[36,'یس','Ya-Sin','مکی',83],[37,'الصافات','As-Saffat','مکی',182],[38,'ص','Sad','مکی',88],[39,'الزمر','Az-Zumar','مکی',75],[40,'غافر','Ghafir','مکی',85],
             [41,'فصلت','Fussilat','مکی',54],[42,'الشوری','Ash-Shura','مکی',53],[43,'الزخرف','Az-Zukhruf','مکی',89],[44,'الدخان','Ad-Dukhan','مکی',59],[45,'الجاثیه','Al-Jathiyah','مکی',37],[46,'الاحقاف','Al-Ahqaf','مکی',35],[47,'محمد','Muhammad','مدنی',38],[48,'الفتح','Al-Fath','مدنی',29],[49,'الحجرات','Al-Hujurat','مدنی',18],[50,'ق','Qaf','مکی',45],
-            [51,'الذاریات','Adh-Dhariyat','مکی',60],[52,'الطور','At-Tur','مکی',49],[53,'النجم','An-Najm','مکی',62],[54,'القمر','Al-Qamar','مکی',55],[55,'الرحمن','Ar-Rahman','مدنی',78],[56,'الواقعه','Al-Waqi\'ah','مکی',96],[57,'الحدید','Al-Hadid','مدنی',29],[58,'المجادله','Al-Mujadilah','مدنی',22],[59,'الحشر','Al-Hashr','مدنی',24],[60,'الممتحنه','Al-Mumtahanah','مدنی',13],
+            [51,'الذاریات','Adh-Dhariyat','مکی',60],[52,'الطور','At-Tur','مکی',49],[53,'النجم','An-Najm','مکی',62],[54,'القمر','Al-Qamar','مکی',55],[55,'الرحمن','Ar-Rahman','مدنی',78],[56,'الواقعه','Al-Waqi\'ah','مکی',96],[57,'الحدید','Al-Hadid','مکی',29],[58,'المجادله','Al-Mujadilah','مکی',22],[59,'الحشر','Al-Hashr','مکی',24],[60,'الممتحنه','Al-Mumtahanah','مکی',13],
             [61,'الصف','As-Saf','مدنی',14],[62,'الجمعه','Al-Jumu\'ah','مدنی',11],[63,'المنافقون','Al-Munafiqun','مدنی',11],[64,'التغابن','At-Taghabun','مدنی',18],[65,'الطلاق','At-Talaq','مدنی',12],[66,'التحریم','At-Tahrim','مدنی',12],[67,'الملک','Al-Mulk','مکی',30],[68,'القلم','Al-Qalam','مکی',52],[69,'الحاقه','Al-Haqqah','مکی',52],[70,'المعارج','Al-Ma\'arij','مکی',44],
             [71,'نوح','Nuh','مکی',28],[72,'الجن','Al-Jinn','مکی',28],[73,'المزمل','Al-Muzzammil','مکی',20],[74,'المدثر','Al-Muddaththir','مکی',56],[75,'القیامه','Al-Qiyamah','مکی',40],[76,'الانسان','Al-Insan','مدنی',31],[77,'المرسلات','Al-Mursalat','مکی',50],[78,'النبا','An-Naba','مکی',40],[79,'النازعات','An-Nazi\'at','مکی',46],[80,'عبس','\'Abasa','مکی',42],
             [81,'التکویر','At-Takwir','مکی',29],[82,'الانفطار','Al-Infitar','مکی',19],[83,'المطففین','Al-Mutaffifin','مکی',36],[84,'الانشقاق','Al-Inshiqaq','مکی',25],[85,'البروج','Al-Buruj','مکی',22],[86,'الطارق','At-Tariq','مکی',17],[87,'الاعلی','Al-A\'la','مکی',19],[88,'الغاشیه','Al-Ghashiyah','مکی',26],[89,'الفجر','Al-Fajr','مکی',30],[90,'البلد','Al-Balad','مکی',20],
@@ -1125,24 +1136,32 @@
         // Hanafi Fiqh cards
         const HANAFI_FIQH_CARDS = [
             {
+                stepBadgeFa: 'مرحله ۱ • فرائض چهارگانه',
+                stepBadgeDe: 'Schritt 1 • 4 Fard-Pflichten',
                 titleFa: 'فرائض چهارگانه وضو (مذهب حنفی)',
                 titleDe: 'Die 4 Pflichten (Fard) des Wudu (Hanafitisch)',
                 bodyFa: '۱. شستن کامل صورت از رویش موی پیشانی تا زیر زنخ و از نرمه یک گوش تا نرمه گوش دیگر. ۲. شستن هر دو دست همراه با آرنج. ۳. مسح یک‌چهارم سر. ۴. شستن هر دو پا همراه با بجلک‌ها (قوزک‌ها).',
                 bodyDe: '1. Waschen des gesamten Gesichts. 2. Waschen beider Arme einschließlich der Ellenbogen. 3. Streichen (Masch) über mindestens ein Viertel des Kopfes. 4. Waschen beider Füße einschließlich der Knöchel.'
             },
             {
+                stepBadgeFa: 'مرحله ۲ • سنن و ترتیب',
+                stepBadgeDe: 'Schritt 2 • Sunnas & Reihenfolge',
                 titleFa: 'ترتیب و سنت‌های مهم وضو',
                 titleDe: 'Reihenfolge & wichtige Sunnas des Wudu',
                 bodyFa: 'نیت و گفتن «بسم الله»، شستن دست‌ها تا مچ، خلال انگشتان، مضمضه (آب در دهان گرداندن) و استنشاق (آب در بینی کشیدن)، مسح گوش‌ها و گردن با آب تازه و رعایت ترتیب.',
                 bodyDe: 'Niyyah und Bismillah, Waschen der Hände bis zu den Handgelenken, Ausspülen von Mund und Nase, Durchkämmen der Finger, Masch der Ohren und Einhaltung der Reihenfolge.'
             },
             {
+                stepBadgeFa: 'مرحله ۳ • غسل و تیمم',
+                stepBadgeDe: 'Schritt 3 • Ghusl & Tayammum',
                 titleFa: 'فرائض غسل و تیمم در مذهب حنفی',
                 titleDe: 'Pflichten von Ghusl & Tayammum (Hanafitisch)',
                 bodyFa: 'در غسل: مضمضه، استنشاق و رساندن آب به تمام بدن بدون باقی ماندن جای خشک. در تیمم (هنگام نبود آب یا عذر شرعی): نیت، زدن دو دست بر خاک پاک و مسح صورت و سپس مسح دو دست تا آرنج.',
                 bodyDe: 'Beim Ghusl: Mund ausspülen, Nase spülen und den gesamten Körper gründlich waschen. Beim Tayammum (bei Wassermangel/Krankheit): Niyyah, Berühren reiner Erde, Abstreichen des Gesichts und der Arme bis zu den Ellenbogen.'
             },
             {
+                stepBadgeFa: 'مرحله ۴ • ارکان نماز حنفی',
+                stepBadgeDe: 'Schritt 4 • Gebet nach Hanafi',
                 titleFa: 'ارکان و ویژگی‌های نماز حنفی',
                 titleDe: 'Säulen & Merkmale des Gebets (Hanafitisch)',
                 bodyFa: 'تكبيره الاحرام، قیام، قرائت قرآن، رکوع، سجده و قعده آخره به اندازه التشهد. در مذهب حنفی وقت نماز عصر پس از رسیدن سایه هر شیء به دو برابر طول اصلی آن (مثل ثانی) آغاز می‌شود.',
@@ -1190,7 +1209,8 @@
             { ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', fa: 'سبحان الله و بحمده', de: 'Subhanallahi wa bihamdihi' },
             { ar: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', fa: 'الحمد لله رب العالمین', de: 'Alhamdulillah' },
             { ar: 'اللَّهُ أَكْبَرُ كَبِيرًا', fa: 'الله اکبر', de: 'Allahu Akbar' },
-            { ar: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', fa: 'أستغفر الله', de: 'Astaghfirullah' }
+            { ar: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', fa: 'أستغفر الله', de: 'Astaghfirullah' },
+            { ar: 'لَا إِلَٰهَ إِلَّا اللَّهُ', fa: 'لا إله إلا الله', de: 'La ilaha illallah' }
         ];
 
         // UI dictionary (FA & DE)
@@ -1394,6 +1414,7 @@
         let tasbihCount = 0;
         let tasbihTarget = 33;
         let tasbihDhikrIndex = 0;
+        let selectedFiqhStep = -1; // -1 shows all 4 cards; 0..3 highlights/focuses selected step
 
         // Juz & Audio playback state
         let currentJuzNumber = 1;
@@ -1408,20 +1429,45 @@
         let audioCtx = null;
 
         // =====================================================================
-        // 2. SAFE STORAGE, TOAST & FALLBACK AUDIO ENGINE
+        // 2. CONSOLIDATED STATE PERSISTENCE, TOAST & FALLBACK AUDIO ENGINE
         // =====================================================================
-        function safeGetStorage(key, fallback = null) {
+        function loadSavedState() {
+            const defaults = {
+                locationId: 'af-1',
+                lang: 'fa',
+                section: 'overview',
+                tasbihCount: 0,
+                tasbihTarget: 33,
+                tasbihDhikrIndex: 0,
+                juzNumber: 1,
+                juzReciter: 'ar.alafasy',
+                surahNumber: 1
+            };
             try {
-                const v = localStorage.getItem(key);
-                return v !== null ? v : fallback;
+                const raw = localStorage.getItem(STATE_STORAGE_KEY);
+                if (!raw) return defaults;
+                const parsed = JSON.parse(raw);
+                return Object.assign({}, defaults, parsed && typeof parsed === 'object' ? parsed : {});
             } catch (e) {
-                return fallback;
+                return defaults;
             }
         }
 
-        function safeSetStorage(key, value) {
+        function saveAppState(patch = {}) {
             try {
-                localStorage.setItem(key, String(value));
+                const current = loadSavedState();
+                const nextState = Object.assign({}, current, {
+                    locationId: activeLocation ? activeLocation.id : current.locationId,
+                    lang: currentLang,
+                    section: currentSection,
+                    tasbihCount,
+                    tasbihTarget,
+                    tasbihDhikrIndex,
+                    juzNumber: currentJuzNumber,
+                    juzReciter: currentJuzReciter,
+                    surahNumber: currentSurahNumber
+                }, patch);
+                localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(nextState));
             } catch (e) {
                 // Ignore storage quota or private-mode restriction
             }
@@ -1841,7 +1887,7 @@
                 `;
             }
 
-            // 30-day Ramadan schedule (19 Dalw 1405 / Feb 8, 2027 -> 18 Hut 1405 / Mar 9, 2027)
+            // 30-day Ramadan schedule (19 Dalw 1405 / Feb 8, 2027 -> 18 Hoot 1405 / Mar 9, 2027)
             const ramadanCtx = document.getElementById('ramadanLocationContextLine');
             if (ramadanCtx) {
                 const modeLabel = activeLocation.country === 'AF'
@@ -1964,7 +2010,7 @@
         function applyLocation(city, notify = false) {
             if (!city) return;
             activeLocation = city;
-            safeSetStorage(STORAGE_KEYS.LOCATION, JSON.stringify(city));
+            saveAppState({ locationId: city.id });
             updateLiveClocks();
             renderPrayerTimesAndRamadan();
             updateCountryPresetButtons();
@@ -2059,7 +2105,7 @@
                 previousSection = currentSection;
             }
             currentSection = sectionId;
-            safeSetStorage(STORAGE_KEYS.SECTION, sectionId);
+            saveAppState({ section: sectionId });
 
             document.querySelectorAll('.app-section').forEach((sec) => {
                 sec.classList.toggle('hidden', sec.id !== `section-${sectionId}`);
@@ -2214,8 +2260,8 @@
                 const timer = setTimeout(() => controller.abort(), 3200);
                 const [arRes, faRes, deRes] = await Promise.all([
                     fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/quran-uthmani`, { signal: controller.signal }),
-                    fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/fa.makarem`, { signal: controller.signal }),
-                    fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/de.bubenheim`, { signal: controller.signal })
+                    fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/fa.fooladvand`, { signal: controller.signal }),
+                    fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/de.aburida`, { signal: controller.signal })
                 ]);
                 clearTimeout(timer);
 
@@ -2255,7 +2301,7 @@
             const bounded = Math.max(1, Math.min(30, Number(juzNum) || 1));
             currentJuzNumber = bounded;
             activeJuzVerseIndex = 0;
-            safeSetStorage(STORAGE_KEYS.JUZ_NUM, bounded);
+            saveAppState({ juzNumber: bounded });
             updateJuzActiveButtons();
 
             const meta = JUZ_METADATA.find((m) => m.juz === bounded) || JUZ_METADATA[0];
@@ -2329,7 +2375,7 @@
 
         function changeJuzReciter(reciterCode) {
             currentJuzReciter = reciterCode || 'ar.alafasy';
-            safeSetStorage(STORAGE_KEYS.JUZ_RECITER, currentJuzReciter);
+            saveAppState({ juzReciter: currentJuzReciter });
             if (isSequentialJuzPlaying) {
                 playJuzVerseAt(currentJuzNumber, activeJuzVerseIndex, true);
             }
@@ -2413,7 +2459,7 @@
         function selectSurah(surahNum) {
             const info = ALL_114_SURAHS.find((s) => s[0] === surahNum) || ALL_114_SURAHS[0];
             currentSurahNumber = info[0];
-            safeSetStorage(STORAGE_KEYS.SURAH_NUM, currentSurahNumber);
+            saveAppState({ surahNumber: currentSurahNumber });
 
             const heading = document.getElementById('activeSurahHeading');
             const infoEl = document.getElementById('activeSurahInfo');
@@ -2561,16 +2607,40 @@
         // =====================================================================
         // 9. HANAFI FIQH, AUDIO DUAS & DIGITAL TASBIH
         // =====================================================================
+        function selectFiqhStep(stepIdx) {
+            selectedFiqhStep = (selectedFiqhStep === stepIdx) ? -1 : stepIdx;
+            document.querySelectorAll('.fiqh-step-btn').forEach((btn) => {
+                const idx = Number(btn.getAttribute('data-fiqh-step'));
+                const isSelected = idx === selectedFiqhStep;
+                btn.className = `fiqh-step-btn px-3 py-1.5 rounded-xl text-xs cursor-pointer transition ${
+                    isSelected
+                        ? 'bg-emerald-700 text-white font-extrabold shadow-sm'
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold'
+                }`;
+            });
+            renderFiqhAndDuas();
+        }
+
         function renderFiqhAndDuas() {
             const fiqhGrid = document.getElementById('fiqhCardsGrid');
             if (fiqhGrid) {
-                fiqhGrid.innerHTML = HANAFI_FIQH_CARDS.map((card) => `
-                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-2.5">
-                        <h3 class="text-base font-extrabold text-emerald-950">${currentLang === 'fa' ? card.titleFa : card.titleDe}</h3>
-                        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">🇮🇷 ${card.bodyFa}</p>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" dir="ltr">🇩🇪 ${card.bodyDe}</p>
-                    </div>
-                `).join('');
+                fiqhGrid.innerHTML = HANAFI_FIQH_CARDS.map((card, idx) => {
+                    const isFocused = idx === selectedFiqhStep;
+                    return `
+                        <div onclick="selectFiqhStep(${idx})" class="rounded-2xl border p-4 sm:p-5 space-y-2.5 transition cursor-pointer ${
+                            isFocused
+                                ? 'bg-emerald-50 border-2 border-emerald-600 shadow-md'
+                                : 'bg-slate-50 hover:bg-white border-slate-200'
+                        }">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-base font-extrabold text-emerald-950">${currentLang === 'fa' ? card.titleFa : card.titleDe}</h3>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 shrink-0">${currentLang === 'fa' ? card.stepBadgeFa : card.stepBadgeDe}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">🇮🇷 ${card.bodyFa}</p>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" dir="ltr">🇩🇪 ${card.bodyDe}</p>
+                        </div>
+                    `;
+                }).join('');
             }
 
             const duasGrid = document.getElementById('duasGrid');
@@ -2616,7 +2686,7 @@
 
         function incrementTasbih() {
             tasbihCount += 1;
-            safeSetStorage(STORAGE_KEYS.TASBIH_COUNT, tasbihCount);
+            saveAppState({ tasbihCount });
             playGentleChime(659.25, 0.08);
             try {
                 if (navigator.vibrate) navigator.vibrate(25);
@@ -2632,13 +2702,13 @@
 
         function resetTasbih() {
             tasbihCount = 0;
-            safeSetStorage(STORAGE_KEYS.TASBIH_COUNT, 0);
+            saveAppState({ tasbihCount: 0 });
             updateTasbihUI();
         }
 
         function setTasbihTarget(targetVal) {
             tasbihTarget = Number(targetVal) || 0;
-            safeSetStorage(STORAGE_KEYS.TASBIH_TARGET, tasbihTarget);
+            saveAppState({ tasbihTarget });
             document.querySelectorAll('.tasbih-target-btn').forEach((btn) => {
                 const active = Number(btn.getAttribute('data-target')) === tasbihTarget;
                 btn.className = `tasbih-target-btn px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
@@ -2650,6 +2720,7 @@
 
         function selectTasbihDhikr(idx) {
             tasbihDhikrIndex = Math.max(0, Math.min(TASBIH_DHIKRS.length - 1, idx));
+            saveAppState({ tasbihDhikrIndex });
             document.querySelectorAll('.tasbih-dhikr-btn').forEach((btn, i) => {
                 btn.className = `tasbih-dhikr-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                     i === tasbihDhikrIndex ? 'bg-amber-100 text-amber-950 border border-amber-400' : 'bg-slate-100 text-slate-800'
@@ -2663,7 +2734,7 @@
         // =====================================================================
         function setLanguage(lang) {
             currentLang = lang === 'de' ? 'de' : 'fa';
-            safeSetStorage(STORAGE_KEYS.LANGUAGE, currentLang);
+            saveAppState({ lang: currentLang });
 
             document.documentElement.lang = currentLang;
             document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
@@ -2709,18 +2780,76 @@
 
         function refreshInstallStatusBadge() {
             const badge = document.getElementById('visitorInstallBadgeState');
-            if (!badge) return;
-            if (isAppStandaloneMode()) {
-                badge.textContent = currentLang === 'fa' ? 'نصب‌شده روی گوشی' : 'Auf dem Gerät installiert';
-            } else if (deferredInstallPrompt) {
-                badge.textContent = currentLang === 'fa' ? 'نصب مستقیم آماده است' : 'Direktinstallation bereit';
-            } else {
-                badge.textContent = currentLang === 'fa' ? 'آماده نصب روی صفحه گوشی' : 'Bereit zum Installieren';
+            const pill = document.getElementById('standaloneStatusPill');
+            const instrEl = document.getElementById('inlineDeviceInstructionText');
+            const standalone = isAppStandaloneMode();
+
+            if (badge) {
+                if (standalone) {
+                    badge.textContent = currentLang === 'fa' ? 'نصب‌شده روی گوشی' : 'Auf dem Gerät installiert';
+                } else if (deferredInstallPrompt) {
+                    badge.textContent = currentLang === 'fa' ? 'نصب مستقیم آماده است' : 'Direktinstallation bereit';
+                } else {
+                    badge.textContent = currentLang === 'fa' ? 'آماده نصب روی صفحه گوشی' : 'Bereit zum Installieren';
+                }
+            }
+
+            if (pill) {
+                pill.textContent = standalone
+                    ? (currentLang === 'fa' ? '✅ اجرا در حالت برنامه نصب‌شده (Standalone)' : '✅ Installierter App-Modus aktiv')
+                    : (currentLang === 'fa' ? 'حالت مرورگر / آماده افزودن به صفحه اصلی' : 'Browsermodus / Startbildschirm bereit');
+            }
+
+            if (instrEl) {
+                const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+                if (currentLang === 'fa') {
+                    instrEl.innerHTML = isIos
+                        ? '<strong>🍎 آیفون / iPad (Safari):</strong> روی دکمه <strong>اشتراک‌گذاری (Share)</strong> در پایین/بالای Safari و سپس <strong>«Add to Home Screen»</strong> بزنید تا روی صفحه گوشی نشان داده شود.'
+                        : '<strong>🤖 اندروید / Chrome / Edge:</strong> روی <strong>«نصب با یک کلیک»</strong> بزنید یا از منوی سه‌نقطه مرورگر گزینه <strong>«Install app / Add to Home screen»</strong> را انتخاب کنید. • <strong>🍎 آیفون:</strong> Share ← Add to Home Screen.';
+                } else {
+                    instrEl.innerHTML = isIos
+                        ? '<strong>🍎 iPhone / iPad (Safari):</strong> Tippen Sie auf <strong>Teilen</strong> und wählen Sie <strong>„Zum Home-Bildschirm“</strong>, damit das App-Symbol auf dem Bildschirm erscheint.'
+                        : '<strong>🤖 Android / Chrome / Edge:</strong> Klicken Sie auf <strong>„Mit 1 Klick installieren“</strong> oder wählen Sie im Browsermenü <strong>„App installieren / Zum Startbildschirm hinzufügen“</strong>. • <strong>🍎 iPhone:</strong> Teilen ← Zum Home-Bildschirm.';
+                }
+            }
+        }
+
+        function createPwaIconDataUri(size) {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return '';
+                ctx.fillStyle = '#052e24';
+                ctx.fillRect(0, 0, size, size);
+                ctx.strokeStyle = '#d4af37';
+                ctx.lineWidth = Math.max(4, Math.round(size * 0.05));
+                ctx.strokeRect(
+                    Math.round(size * 0.08),
+                    Math.round(size * 0.08),
+                    Math.round(size * 0.84),
+                    Math.round(size * 0.84)
+                );
+                ctx.fillStyle = '#d4af37';
+                ctx.font = `bold ${Math.round(size * 0.34)}px Inter, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('KA', size / 2, size / 2 + Math.round(size * 0.02));
+                return canvas.toDataURL('image/png');
+            } catch (e) {
+                return '';
             }
         }
 
         function registerDynamicPwaSupport() {
             try {
+                const icon192 = createPwaIconDataUri(192);
+                const icon512 = createPwaIconDataUri(512);
+                const icons = [];
+                if (icon192) icons.push({ src: icon192, sizes: '192x192', type: 'image/png' });
+                if (icon512) icons.push({ src: icon512, sizes: '512x512', type: 'image/png' });
+
                 const manifestObj = {
                     name: 'موضوعات عمومی و ماه رمضان | KING ASAD',
                     short_name: 'موضوعات و رمضان',
@@ -2728,18 +2857,7 @@
                     display: 'standalone',
                     background_color: '#052e24',
                     theme_color: '#052e24',
-                    icons: [
-                        {
-                            src: 'https://placehold.co/192x192/052e24/d4af37?text=KA',
-                            sizes: '192x192',
-                            type: 'image/png'
-                        },
-                        {
-                            src: 'https://placehold.co/512x512/052e24/d4af37?text=KA',
-                            sizes: '512x512',
-                            type: 'image/png'
-                        }
-                    ]
+                    icons
                 };
                 const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
                 const manifestUrl = URL.createObjectURL(manifestBlob);
@@ -2830,32 +2948,18 @@
         function initApp() {
             registerDynamicPwaSupport();
 
-            try {
-                const savedLocRaw = safeGetStorage(STORAGE_KEYS.LOCATION);
-                if (savedLocRaw) {
-                    const parsedLoc = JSON.parse(savedLocRaw);
-                    if (parsedLoc && parsedLoc.id) {
-                        const match = ALL_CITIES.find((c) => c.id === parsedLoc.id) || parsedLoc;
-                        activeLocation = match;
-                    }
-                }
-            } catch (e) {
-                activeLocation = AFGHANISTAN_CITIES[0];
-            }
+            const savedState = loadSavedState();
+            const matchedCity = ALL_CITIES.find((c) => c.id === savedState.locationId);
+            activeLocation = matchedCity || AFGHANISTAN_CITIES[0];
 
-            const savedLang = safeGetStorage(STORAGE_KEYS.LANGUAGE, 'fa');
-            const savedSection = safeGetStorage(STORAGE_KEYS.SECTION, 'overview');
-            const savedTasbih = Number(safeGetStorage(STORAGE_KEYS.TASBIH_COUNT, '0')) || 0;
-            const savedTarget = Number(safeGetStorage(STORAGE_KEYS.TASBIH_TARGET, '33')) || 33;
-            const savedJuz = Number(safeGetStorage(STORAGE_KEYS.JUZ_NUM, '1')) || 1;
-            const savedReciter = safeGetStorage(STORAGE_KEYS.JUZ_RECITER, 'ar.alafasy') || 'ar.alafasy';
-            const savedSurah = Number(safeGetStorage(STORAGE_KEYS.SURAH_NUM, '1')) || 1;
-
-            tasbihCount = savedTasbih;
-            tasbihTarget = savedTarget;
-            currentJuzNumber = Math.max(1, Math.min(30, savedJuz));
-            currentJuzReciter = savedReciter;
-            currentSurahNumber = Math.max(1, Math.min(114, savedSurah));
+            currentLang = savedState.lang === 'de' ? 'de' : 'fa';
+            currentSection = SECTION_ORDER.includes(savedState.section) ? savedState.section : 'overview';
+            tasbihCount = Math.max(0, Number(savedState.tasbihCount) || 0);
+            tasbihTarget = Math.max(0, Number(savedState.tasbihTarget) || 33);
+            tasbihDhikrIndex = Math.max(0, Math.min(TASBIH_DHIKRS.length - 1, Number(savedState.tasbihDhikrIndex) || 0));
+            currentJuzNumber = Math.max(1, Math.min(30, Number(savedState.juzNumber) || 1));
+            currentJuzReciter = savedState.juzReciter || 'ar.alafasy';
+            currentSurahNumber = Math.max(1, Math.min(114, Number(savedState.surahNumber) || 1));
 
             const reciterSelect = document.getElementById('juzReciterSelect');
             if (reciterSelect) reciterSelect.value = currentJuzReciter;
@@ -2867,9 +2971,11 @@
                 });
             });
 
-            setLanguage(savedLang);
+            setLanguage(currentLang);
+            setTasbihTarget(tasbihTarget);
+            selectTasbihDhikr(tasbihDhikrIndex);
             selectSurah(currentSurahNumber);
-            switchSection(savedSection, false);
+            switchSection(currentSection, false);
             updateLiveClocks();
             setInterval(updateLiveClocks, 1000);
         }
