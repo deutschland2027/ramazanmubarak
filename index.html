@@ -109,7 +109,7 @@
                 </div>
             </div>
 
-            <!-- Action Controls: Location Pill, Language Switcher (FA/DE), Direct PWA Install -->
+            <!-- Action Controls: Location Pill, Language Switcher (FA/DE), One-Click PWA Install -->
             <div class="flex items-center gap-2 flex-wrap">
                 <button type="button" id="headerLocationBtn" onclick="openLocationModal()" class="px-3 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 border border-emerald-600/60 text-xs font-semibold text-emerald-100 flex items-center gap-1.5 transition cursor-pointer">
                     <span>📍</span>
@@ -125,7 +125,7 @@
                     </button>
                 </div>
 
-                <button type="button" id="installAppBtn" onclick="handleDirectInstall()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-xs font-extrabold shadow-md flex items-center gap-1.5 transition cursor-pointer">
+                <button type="button" id="installAppBtn" onclick="handleDirectInstall()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-xs font-extrabold shadow-md flex items-center gap-1.5 transition cursor-pointer">
                     <span>📲</span>
                     <span data-i18n="installBtn">نصب در گوشی</span>
                 </button>
@@ -171,26 +171,24 @@
         </div>
     </div>
 
-    <!-- Always-Visible Phone Installation Prompt Banner for Every Visitor -->
+    <!-- One-Click Phone Installation Banner Shown Immediately to Every Visitor on Mobile & Desktop -->
     <div id="visitorInstallBanner" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
-        <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white border border-amber-400/55 px-4 py-3 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white border-2 border-amber-400/75 px-4 py-3.5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold">📲 PWA</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold">📲 PWA • یک کلیک</span>
                     <span class="text-xs sm:text-sm font-extrabold text-amber-200" data-i18n="visitorInstallTitle">
-                        نصب برنامه روی گوشی در همین مرورگر
+                        نصب برنامه روی گوشی تنها با یک کلیک در همین مرورگر
                     </span>
                 </div>
-                <p class="text-[11px] sm:text-xs text-emerald-100/95 leading-relaxed" data-i18n="visitorInstallDesc">
-                    هر بازدیدکننده می‌تواند این برنامه را در همان مرورگر روی صفحه اصلی گوشی نصب کند — اندروید: دکمه نصب یا منوی مرورگر ← Install app؛ آیفون (Safari): دکمه Share ← Add to Home Screen.
+                <p id="installGuideStatusText" class="text-[11px] sm:text-xs text-emerald-100/95 leading-relaxed" data-i18n="visitorInstallDesc">
+                    روی دکمه «نصب در گوشی» کلیک کنید تا برنامه مستقیماً در همین مرورگر روی صفحه اصلی گوشی نصب شود (اندروید: نصب مستقیم یا منوی مرورگر ← Install app؛ آیفون Safari: Share ← Add to Home Screen).
                 </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="handleDirectInstall()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-xs font-extrabold shadow cursor-pointer transition">
-                    📲 <span data-i18n="installBtn">نصب در گوشی</span>
-                </button>
-                <button type="button" onclick="dismissVisitorInstallBanner()" class="px-2.5 py-2 rounded-xl bg-emerald-800/90 hover:bg-emerald-700 text-emerald-100 text-xs font-bold cursor-pointer transition" title="بستن موقت">
-                    ✕
+                <button type="button" onclick="handleDirectInstall()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-xs sm:text-sm font-extrabold shadow-md cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5">
+                    <span>📲</span>
+                    <span data-i18n="oneClickInstallBtn">نصب با یک کلیک</span>
                 </button>
             </div>
         </div>
@@ -209,7 +207,7 @@
                         موضوعات عمومی اسلامی و تقویم جامع ماه رمضان
                     </h1>
                     <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed" data-i18n="heroDesc">
-                        نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.
+                        نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول عمومی ختم سحری و اذان نمازهای پنج‌گانه همراه با جدول ۸ ستونه ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.
                     </p>
 
                     <div class="pt-1 flex flex-wrap items-center gap-2">
@@ -317,8 +315,42 @@
             </div>
         </section>
 
-        <!-- SECTION 2: 30-DAY RAMADAN SCHEDULE (8 COLUMNS WITHOUT JUZ COLUMN) -->
+        <!-- SECTION 2: GENERAL 5-PRAYER ADHAN & SUHUR-END TABLE + 8-COLUMN 30-DAY RAMADAN SCHEDULE (WITHOUT JUZ COLUMN) -->
         <section id="section-ramadan" class="app-section hidden space-y-6">
+            <!-- General Daily 5-Prayer Adhan & Suhur-End Schedule Table -->
+            <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950" data-i18n="generalAdhanTableTitle">
+                            🕌 جدول عمومی ختم سحری و اوقات اذان نمازهای پنج‌گانه (مذهب حنفی)
+                        </h2>
+                        <p id="generalAdhanTableSubtitle" class="text-xs sm:text-sm text-slate-600 mt-1">
+                            نمایش ساعت ختم سحری و اوقات اذان فجر، ظهر، عصر (حنفی)، مغرب/افطار و عشاء برای شهر انتخاب‌شده
+                        </p>
+                    </div>
+                    <button type="button" onclick="openLocationModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer transition" data-i18n="selectCityBtn">
+                        تغییر شهر
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-slate-200">
+                    <table class="w-full text-xs sm:text-sm border-collapse min-w-[760px]">
+                        <thead>
+                            <tr class="bg-emerald-900 text-amber-200 font-extrabold">
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colGeneralSuhoorEnd">ختم سحری</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanFajr">اذان فجر (صبح صادق)</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanDhuhr">اذان ظهر</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanAsr">اذان عصر (حنفی)</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanMaghrib">اذان مغرب / افطار</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colAdhanIsha">اذان عشاء (خفتن)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="generalFivePrayersTableBody" class="divide-y divide-slate-200 text-center"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 8-Column 30-Day Ramadan Schedule (Without Juz Column) -->
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
                     <div>
@@ -654,7 +686,7 @@
             </div>
         </section>
 
-        <!-- SECTION 8: DIGITAL TASBIH COUNTER & DIRECT SAME-BROWSER PWA INSTALL -->
+        <!-- SECTION 8: DIGITAL TASBIH COUNTER & ONE-CLICK SAME-BROWSER PWA INSTALL -->
         <section id="section-tasbih" class="app-section hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center space-y-4">
@@ -687,17 +719,17 @@
 
                 <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <h3 class="text-lg sm:text-xl font-extrabold text-emerald-950" data-i18n="pwaCardTitle">
-                        📲 نصب مستقیم برنامه در همین مرورگر
+                        📲 نصب برنامه روی گوشی با یک کلیک در همین مرورگر
                     </h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="pwaCardDesc">
-                        این وب‌اپلیکیشن به صورت PWA ساخته شده تا در همان مرورگر و بدون انتقال به مرورگر یا آدرس بیرونی روی صفحه اصلی گوشی شما نصب شود.
+                        این وب‌اپلیکیشن به صورت PWA ساخته شده تا تنها با یک کلیک و در همان مرورگر (بدون انتقال به مرورگر دیگر) روی صفحه اصلی گوشی نصب شود.
                     </p>
-                    <button type="button" onclick="handleDirectInstall()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-sm font-extrabold shadow-md cursor-pointer transition" data-i18n="installNowFullBtn">
-                        📲 نصب مستقیم در همین مرورگر
+                    <button type="button" onclick="handleDirectInstall()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-sm font-extrabold shadow-md cursor-pointer transition active:scale-95" data-i18n="installNowFullBtn">
+                        📲 نصب با یک کلیک در همین مرورگر
                     </button>
                     <div id="pwaInstallInstructions" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-950 leading-relaxed space-y-1.5">
                         <p class="font-bold" data-i18n="pwaGuideHeading">راهنمای سریع نصب در همان مرورگر:</p>
-                        <p data-i18n="pwaGuideAndroid">• اندروید (Chrome / Brave / Edge): دکمه «نصب در گوشی» یا منوی سه نقطه (⋮) ← Install app / Add to Home screen را بزنید.</p>
+                        <p data-i18n="pwaGuideAndroid">• اندروید (Chrome / Brave / Edge): دکمه «نصب با یک کلیک» را بزنید یا از منوی سه نقطه (⋮) گزینه Install app / Add to Home screen را انتخاب کنید.</p>
                         <p data-i18n="pwaGuideIos">• آیفون / آیپد (Safari): دکمه Share (مربع با فلش بالا) ← Add to Home Screen را انتخاب کنید.</p>
                     </div>
                 </div>
@@ -761,6 +793,9 @@
                 </p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="handleDirectInstall()" class="px-3 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold cursor-pointer">
+                    📲 <span data-i18n="oneClickInstallBtn">نصب با یک کلیک</span>
+                </button>
                 <span class="px-3 py-1 rounded-xl bg-emerald-900 border border-emerald-700 text-amber-200 font-bold">KING ASAD</span>
                 <button type="button" onclick="openLocationModal()" class="px-3 py-1 rounded-xl bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-white font-semibold cursor-pointer">
                     📍 <span id="footerLocationText">کابل، افغانستان</span>
@@ -1072,8 +1107,9 @@
                 siteTitle: 'موضوعات عمومی و ماه رمضان',
                 madhhabSubtitle: 'مطابق فقه اهل سنت و جماعت — مذهب حنفی',
                 installBtn: 'نصب در گوشی',
-                visitorInstallTitle: 'نصب برنامه روی گوشی در همین مرورگر',
-                visitorInstallDesc: 'هر بازدیدکننده می‌تواند این برنامه را در همان مرورگر روی صفحه اصلی گوشی نصب کند — اندروید: دکمه نصب یا منوی مرورگر ← Install app؛ آیفون (Safari): دکمه Share ← Add to Home Screen.',
+                oneClickInstallBtn: 'نصب با یک کلیک',
+                visitorInstallTitle: 'نصب برنامه روی گوشی تنها با یک کلیک در همین مرورگر',
+                visitorInstallDesc: 'روی دکمه «نصب با یک کلیک» کلیک کنید تا برنامه مستقیماً در همین مرورگر روی صفحه اصلی گوشی نصب شود (اندروید: نصب مستقیم یا منوی مرورگر ← Install app؛ آیفون Safari: Share ← Add to Home Screen).',
                 navOverview: '🏠 نمای کلی و اوقات شرعی',
                 navRamadan: '🌙 تقویم ۳۰ روزه رمضان',
                 navJuz: '📖 ۳۰ پاره قرآن با ترجمه',
@@ -1084,7 +1120,7 @@
                 navTasbih: '📿 تسبیح‌شمار و نصب',
                 heroBadge: 'سازنده: KING ASAD • فقه مذهب حنفی • ذخیره دائمی موقعیت',
                 heroTitle: 'موضوعات عمومی اسلامی و تقویم جامع ماه رمضان',
-                heroDesc: 'نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.',
+                heroDesc: 'نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول عمومی ختم سحری و اذان نمازهای پنج‌گانه همراه با جدول ۸ ستونه ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.',
                 afghanistanBtn: 'افغانستان (۲۰ ولایت/شهر)',
                 germanyBtn: 'آلمان / اروپا (۷۹ شهر بزرگ)',
                 changeCityBtn: '🏙️ انتخاب / تغییر شهر',
@@ -1107,6 +1143,13 @@
                 nextSectionKnowledgeBtn: 'بخش بعدی: معلومات صوتی و ادعیه ⬅️',
                 nextSectionTasbihBtn: 'بخش بعدی: تسبیح‌شمار و نصب ⬅️',
                 nextSectionOverviewBtn: 'بخش بعدی: نمای کلی و اوقات شرعی ⬅️',
+                generalAdhanTableTitle: '🕌 جدول عمومی ختم سحری و اوقات اذان نمازهای پنج‌گانه (مذهب حنفی)',
+                colGeneralSuhoorEnd: 'ختم سحری',
+                colAdhanFajr: 'اذان فجر (صبح صادق)',
+                colAdhanDhuhr: 'اذان ظهر',
+                colAdhanAsr: 'اذان عصر (حنفی)',
+                colAdhanMaghrib: 'اذان مغرب / افطار',
+                colAdhanIsha: 'اذان عشاء (خفتن)',
                 ramadanTitle: '🌙 جدول کامل ۳۰ روزه ماه مبارک رمضان (مذهب حنفی)',
                 ramadanSubtitle: 'آغاز رسمی: ۱۹ دلو ۱۴۰۵ هجری شمسی (افغانستان) / ۸ فبروری ۲۰۲۷ — ۲۰۲۷/۲/۸ (اروپا و آلمان) تا ۱۸ حوت ۱۴۰۵ / ۹ مارچ ۲۰۲۷ — ۲۰۲۷/۳/۹',
                 colRamadanDay: 'روز رمضان',
@@ -1136,11 +1179,11 @@
                 tasbihTitle: '📿 تسبیح‌شمار دیجیتال هوشمند',
                 tapToCount: 'لمس کنید / Tippen',
                 resetTasbihBtn: '🔄 صفر کردن شمارنده',
-                pwaCardTitle: '📲 نصب مستقیم برنامه در همین مرورگر',
-                pwaCardDesc: 'این وب‌اپلیکیشن به صورت PWA ساخته شده تا در همان مرورگر و بدون انتقال به مرورگر یا آدرس بیرونی روی صفحه اصلی گوشی شما نصب شود.',
-                installNowFullBtn: '📲 نصب مستقیم در همین مرورگر',
+                pwaCardTitle: '📲 نصب برنامه روی گوشی با یک کلیک در همین مرورگر',
+                pwaCardDesc: 'این وب‌اپلیکیشن به صورت PWA ساخته شده تا تنها با یک کلیک و در همان مرورگر (بدون انتقال به مرورگر دیگر) روی صفحه اصلی گوشی نصب شود.',
+                installNowFullBtn: '📲 نصب با یک کلیک در همین مرورگر',
                 pwaGuideHeading: 'راهنمای سریع نصب در همان مرورگر:',
-                pwaGuideAndroid: '• اندروید (Chrome / Brave / Edge): دکمه «نصب در گوشی» یا منوی سه نقطه (⋮) ← Install app / Add to Home screen را بزنید.',
+                pwaGuideAndroid: '• اندروید (Chrome / Brave / Edge): دکمه «نصب با یک کلیک» را بزنید یا از منوی سه نقطه (⋮) گزینه Install app / Add to Home screen را انتخاب کنید.',
                 pwaGuideIos: '• آیفون / آیپد (Safari): دکمه Share (مربع با فلش بالا) ← Add to Home Screen را انتخاب کنید.',
                 modalLocationTitle: '📍 انتخاب شهر و ذخیره دائمی موقعیت',
                 modalLocationDesc: '۲۰ ولایت/شهر افغانستان و ۷۹ شهر بزرگ آلمان (Großstädte) — ذخیره خودکار در حافظه مرورگر',
@@ -1150,8 +1193,9 @@
                 siteTitle: 'Allgemeine Themen & Ramadan',
                 madhhabSubtitle: 'Nach sunnitischer Hanafi-Rechtsschule (مذهب حنفی)',
                 installBtn: 'App installieren',
-                visitorInstallTitle: 'App direkt im selben Browser auf dem Handy installieren',
-                visitorInstallDesc: 'Jeder Besucher kann diese App direkt im selben Browser zum Startbildschirm hinzufügen — Android: Button oder Menü ← App installieren; iPhone (Safari): Teilen ← Zum Home-Bildschirm.',
+                oneClickInstallBtn: 'Mit 1 Klick installieren',
+                visitorInstallTitle: 'App mit nur einem Klick direkt im selben Browser installieren',
+                visitorInstallDesc: 'Klicken Sie auf „Mit 1 Klick installieren“, um die App direkt im selben Browser auf dem Startbildschirm zu speichern (Android: direkt oder Browser-Menü ← App installieren; iPhone Safari: Teilen ← Zum Home-Bildschirm).',
                 navOverview: '🏠 Übersicht & Gebetszeiten',
                 navRamadan: '🌙 30-Tage-Ramadanplan',
                 navJuz: '📖 Alle 30 Juzz & Übersetzung',
@@ -1162,7 +1206,7 @@
                 navTasbih: '📿 Tasbih & Installation',
                 heroBadge: 'Erstellt von: KING ASAD • Hanafi-Fiqh • Dauerhafte Ortsspeicherung',
                 heroTitle: 'Allgemeine Islamische Themen & Vollständiger Ramadan-Kalender',
-                heroDesc: 'Live-Uhrzeit & Datum für Afghanistan (12h mit Monaten Hamal bis Hut) und Europa/Deutschland (24h), Hanafi-Gebetszeiten für 20 Provinzen Afghanistans und 79 deutsche Großstädte, 30-Tage-Ramadantabelle vom 19. Dalw 1405 / 2027/2/8 bis 18. Hut 1405 / 2027/3/9, fortlaufende 30-Juzz-Rezitation mit berühmten Rezitatoren und Übersetzung sowie barrierefreies Sechs-Kalimas-Audio.',
+                heroDesc: 'Live-Uhrzeit & Datum für Afghanistan (12h mit Monaten Hamal bis Hut) und Europa/Deutschland (24h), Hanafi-Gebetszeiten für 20 Provinzen Afghanistans und 79 deutsche Großstädte, allgemeine Tabelle für Suhur-Ende und 5 tägliche Gebetsrufe (Adhan) neben der 8-Spalten-Ramadantabelle vom 19. Dalw 1405 / 2027/2/8 bis 18. Hut 1405 / 2027/3/9, fortlaufende 30-Juzz-Rezitation mit berühmten Rezitatoren und Übersetzung sowie barrierefreies Sechs-Kalimas-Audio.',
                 afghanistanBtn: 'Afghanistan (20 Provinzen/Städte)',
                 germanyBtn: 'Deutschland / Europa (79 Großstädte)',
                 changeCityBtn: '🏙️ Stadt wählen / ändern',
@@ -1185,6 +1229,13 @@
                 nextSectionKnowledgeBtn: 'Nächster Bereich: Audio-Wissen & Bittgebete ➡️',
                 nextSectionTasbihBtn: 'Nächster Bereich: Tasbih & Installation ➡️',
                 nextSectionOverviewBtn: 'Nächster Bereich: Übersicht & Gebetszeiten ➡️',
+                generalAdhanTableTitle: '🕌 Allgemeine Tabelle: Suhur-Ende & 5 Tägliche Gebetsrufe (Adhan — Hanafi)',
+                colGeneralSuhoorEnd: 'Suhur-Ende',
+                colAdhanFajr: 'Fajr-Adhan',
+                colAdhanDhuhr: 'Dhuhr-Adhan',
+                colAdhanAsr: 'Asr-Adhan (Hanafi)',
+                colAdhanMaghrib: 'Maghrib / Iftar-Adhan',
+                colAdhanIsha: 'Ischa-Adhan',
                 ramadanTitle: '🌙 Vollständiger 30-Tage-Ramadanplan (Hanafi-Fiqh)',
                 ramadanSubtitle: 'Offizieller Beginn: 19. Dalw 1405 SH (Afghanistan) / 8. Februar 2027 — 2027/2/8 (Europa & Deutschland) bis 18. Hut 1405 SH / 9. März 2027 — 2027/3/9',
                 colRamadanDay: 'Ramadan-Tag',
@@ -1214,11 +1265,11 @@
                 tasbihTitle: '📿 Digitaler Tasbih-Zähler',
                 tapToCount: 'Tippen zum Zählen',
                 resetTasbihBtn: '🔄 Zähler zurücksetzen',
-                pwaCardTitle: '📲 Direkte Installation im selben Browser',
-                pwaCardDesc: 'Diese PWA lässt sich direkt im selben Browser ohne Weiterleitung an einen anderen Browser auf dem Startbildschirm installieren.',
-                installNowFullBtn: '📲 Jetzt im selben Browser installieren',
+                pwaCardTitle: '📲 App mit 1 Klick im selben Browser installieren',
+                pwaCardDesc: 'Diese PWA lässt sich mit einem Klick direkt im selben Browser ohne Weiterleitung auf dem Startbildschirm installieren.',
+                installNowFullBtn: '📲 Mit 1 Klick im selben Browser installieren',
                 pwaGuideHeading: 'Schnellanleitung im selben Browser:',
-                pwaGuideAndroid: '• Android (Chrome / Brave / Edge): „App installieren“ oder Menü (⋮) → App installieren / Zum Startbildschirm hinzufügen.',
+                pwaGuideAndroid: '• Android (Chrome / Brave / Edge): „Mit 1 Klick installieren“ tippen oder im Menü (⋮) „App installieren / Zum Startbildschirm hinzufügen“ wählen.',
                 pwaGuideIos: '• iPhone / iPad (Safari): Teilen-Symbol → Zum Home-Bildschirm.',
                 modalLocationTitle: '📍 Stadt wählen & dauerhaft speichern',
                 modalLocationDesc: '20 Provinzen/Städte in Afghanistan & 79 deutsche Großstädte — automatisch im Browser gespeichert',
@@ -1349,6 +1400,7 @@
             updateCountryPresetButtons();
             renderPrayerTimes();
             renderOverviewSectionCards();
+            renderGeneralFivePrayersTable();
             renderRamadanTable();
             populateJuzQuickSelect();
             renderAll30JuzGrid();
@@ -1541,6 +1593,12 @@
             document.getElementById('activeLocationDetail').textContent = currentLang === 'fa'
                 ? `موقعیت ذخیره‌شده: ${label} (فقه حنفی — عصر مثل ثانی)`
                 : `Gespeicherter Ort: ${label} (Hanafi-Fiqh)`;
+            const sub = document.getElementById('generalAdhanTableSubtitle');
+            if (sub) {
+                sub.textContent = currentLang === 'fa'
+                    ? `نمایش ساعت ختم سحری و اوقات اذان فجر، ظهر، عصر (حنفی)، مغرب/افطار و عشاء برای ${label}`
+                    : `Suhur-Ende sowie Adhan-Zeiten für Fajr, Dhuhr, Asr (Hanafi), Maghrib/Iftar und Ischa für ${label}`;
+            }
         }
 
         function updateCountryPresetButtons() {
@@ -1580,6 +1638,7 @@
             updateLocationBadges();
             updateCountryPresetButtons();
             renderPrayerTimes();
+            renderGeneralFivePrayersTable();
             renderRamadanTable();
             showToast(currentLang === 'fa'
                 ? `موقعیت «${getActiveCityDisplayName()}، ${getActiveCountryDisplayName()}» ذخیره شد.`
@@ -1658,6 +1717,7 @@
             updateLocationBadges();
             updateCountryPresetButtons();
             renderPrayerTimes();
+            renderGeneralFivePrayersTable();
             renderRamadanTable();
             closeLocationModal();
             showToast(currentLang === 'fa'
@@ -1666,7 +1726,8 @@
         }
 
         /* =========================================================================
-           HANAFI PRAYER TIMES & 30-DAY RAMADAN SCHEDULE (8 COLUMNS, NO JUZ COLUMN)
+           HANAFI PRAYER TIMES, GENERAL 5-PRAYER ADHAN & SUHUR-END TABLE, AND
+           8-COLUMN 30-DAY RAMADAN SCHEDULE (WITHOUT JUZ COLUMN)
            ========================================================================= */
         function minutesToFormattedTime(totalMinutes) {
             const wrapped = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
@@ -1721,6 +1782,22 @@
             `).join('');
         }
 
+        function renderGeneralFivePrayersTable() {
+            const tbody = document.getElementById('generalFivePrayersTableBody');
+            if (!tbody) return;
+            const p = computeHanafiPrayersForDay(0);
+            tbody.innerHTML = `
+                <tr class="bg-white hover:bg-emerald-50/70 transition font-bold">
+                    <td class="py-3 px-2.5 border border-slate-200 text-emerald-900 tabular-nums">${p.fajr}</td>
+                    <td class="py-3 px-2.5 border border-slate-200 text-slate-900 tabular-nums">${p.fajr}</td>
+                    <td class="py-3 px-2.5 border border-slate-200 text-slate-900 tabular-nums">${p.dhuhr}</td>
+                    <td class="py-3 px-2.5 border border-slate-200 text-slate-900 tabular-nums">${p.asr}</td>
+                    <td class="py-3 px-2.5 border border-slate-200 text-amber-800 font-extrabold tabular-nums">${p.maghrib}</td>
+                    <td class="py-3 px-2.5 border border-slate-200 text-slate-900 tabular-nums">${p.isha}</td>
+                </tr>
+            `;
+        }
+
         function renderRamadanTable() {
             const startGreg = new Date(Date.UTC(2027, 1, 8)); // Feb 8, 2027
             const tbody = document.getElementById('ramadanTableBody');
@@ -1770,13 +1847,13 @@
            ========================================================================= */
         function renderOverviewSectionCards() {
             const cards = [
-                { id: 'ramadan', icon: '🌙', faTitle: 'تقویم ۳۰ روزه رمضان', deTitle: '30-Tage-Ramadanplan', faDesc: 'جدول ۸ ستونه از ۱۹ دلو ۱۴۰۵ / ۲۰۲۷/۲/۸', deDesc: '8-Spalten-Plan ab 19. Dalw 1405 / 2027/2/8' },
+                { id: 'ramadan', icon: '🌙', faTitle: 'تقویم ۳۰ روزه رمضان', deTitle: '30-Tage-Ramadanplan', faDesc: 'جدول عمومی اذان ۵ گانه و تقویم ۸ ستونه از ۱۹ دلو ۱۴۰۵ / ۲۰۲۷/۲/۸', deDesc: 'Adhan-Tabelle & 8-Spalten-Plan ab 19. Dalw 1405 / 2027/2/8' },
                 { id: 'juz', icon: '📖', faTitle: '۳۰ پاره قرآن با ترجمه', deTitle: 'Alle 30 Juzz & Übersetzung', faDesc: 'تلاوت ترتیبی ۱ تا ۳۰ با صدای قاریان مشهور و ترجمه', deDesc: 'Fortlaufende Rezitation 1–30 mit berühmten Rezitatoren' },
                 { id: 'surahs', icon: '📜', faTitle: '۱۱۴ سوره قرآن کریم', deTitle: 'Alle 114 Suren', faDesc: 'جستجو، متن آیات، ترجمه و پخش با قاریان مشهور', deDesc: 'Suche, Verstext, Übersetzung & Rezitation' },
                 { id: 'kalimas', icon: '🕌', faTitle: 'شش کلمه طیبه (صوتی)', deTitle: 'Sechs Kalimas (Audio)', faDesc: 'پخش صوتی ساده و واضح برای همگان', deDesc: 'Klare Audio-Wiedergabe für alle Zuhörer' },
                 { id: 'fiqh', icon: '💧', faTitle: 'طهارت و نماز حنفی', deTitle: 'Tahara & Gebet (Hanafi)', faDesc: 'احکام وضو، مسح و نماز طبق مذهب حنفی', deDesc: 'Wudu, Masah & Gebet nach Hanafi-Rechtsschule' },
                 { id: 'knowledge', icon: '🎧', faTitle: 'معلومات صوتی و ادعیه', deTitle: 'Audio-Wissen & Bittgebete', faDesc: 'ادعیه سحری، افطار، قدر و معلومات دینی', deDesc: 'Suhur-, Iftar-, Qadr-Bittgebete & Wissen' },
-                { id: 'tasbih', icon: '📿', faTitle: 'تسبیح‌شمار و نصب', deTitle: 'Tasbih & Installation', faDesc: 'شمارنده ذکر و نصب مستقیم در همان مرورگر', deDesc: 'Zähler & direkte Installation im selben Browser' }
+                { id: 'tasbih', icon: '📿', faTitle: 'تسبیح‌شمار و نصب', deTitle: 'Tasbih & Installation', faDesc: 'شمارنده ذکر و نصب با یک کلیک در همان مرورگر', deDesc: 'Zähler & 1-Klick-Installation im selben Browser' }
             ];
 
             document.getElementById('overviewSectionCards').innerHTML = cards.map((c) => `
@@ -2684,7 +2761,7 @@
         }
 
         /* =========================================================================
-           DIGITAL TASBIH COUNTER & DIRECT SAME-BROWSER PWA INSTALLATION
+           DIGITAL TASBIH COUNTER, DYNAMIC PWA MANIFEST/SW & ONE-CLICK INSTALL
            ========================================================================= */
         function updateTasbihPhraseDisplay() {
             const sel = document.getElementById('tasbihPhraseSelect');
@@ -2714,17 +2791,47 @@
             updateTasbihPhraseDisplay();
         }
 
+        function setupDynamicPwaManifestAndWorker() {
+            try {
+                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#052e24"/><text x="96" y="114" font-size="68" font-family="sans-serif" font-weight="bold" fill="#facc15" text-anchor="middle">KA</text></svg>`;
+                const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
+                const manifestObj = {
+                    name: 'موضوعات عمومی و ماه رمضان — KING ASAD',
+                    short_name: 'رمضان | KING ASAD',
+                    start_url: './',
+                    scope: './',
+                    display: 'standalone',
+                    background_color: '#052e24',
+                    theme_color: '#052e24',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestHref = URL.createObjectURL(manifestBlob);
+                let link = document.querySelector('link[rel="manifest"]');
+                if (!link) {
+                    link = document.createElement('link');
+                    link.rel = 'manifest';
+                    document.head.appendChild(link);
+                }
+                link.href = manifestHref;
+
+                if ('serviceWorker' in navigator && window.isSecureContext) {
+                    const swCode = `self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));`;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (e) {}
+        }
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
             const banner = document.getElementById('visitorInstallBanner');
             if (banner) banner.classList.remove('hidden');
         });
-
-        function dismissVisitorInstallBanner() {
-            const banner = document.getElementById('visitorInstallBanner');
-            if (banner) banner.classList.add('hidden');
-        }
 
         async function handleDirectInstall() {
             if (deferredInstallPrompt) {
@@ -2740,9 +2847,15 @@
                     }
                 } catch (err) {}
             }
-            showToast(currentLang === 'fa'
-                ? 'برای نصب مستقیم در همین مرورگر، از منوی مرورگر گزینه «Install app / Add to Home screen» را انتخاب کنید.'
-                : 'Wählen Sie im Menü dieses Browsers „App installieren“ oder „Zum Startbildschirm hinzufügen“.');
+
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+            showToast(isIos
+                ? (currentLang === 'fa'
+                    ? 'در آیفون/آیپد (Safari): دکمه Share را بزنید و گزینه «Add to Home Screen» را انتخاب کنید تا در همین مرورگر روی صفحه اصلی نصب شود.'
+                    : 'Auf iPhone/iPad (Safari): Tippen Sie auf Teilen und wählen Sie „Zum Home-Bildschirm“.')
+                : (currentLang === 'fa'
+                    ? 'برای نصب با یک کلیک در همین مرورگر، از منوی مرورگر گزینه «Install app / Add to Home screen» را بزنید.'
+                    : 'Wählen Sie im Menü dieses Browsers „App installieren“ oder „Zum Startbildschirm hinzufügen“.'));
         }
 
         /* =========================================================================
@@ -2758,7 +2871,7 @@
             if (toastTimeout) clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 hideToast();
-            }, 4200);
+            }, 4500);
         }
 
         function hideToast() {
@@ -2768,6 +2881,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             loadPersistentState();
+            setupDynamicPwaManifestAndWorker();
 
             document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
                 btn.addEventListener('click', () => {
