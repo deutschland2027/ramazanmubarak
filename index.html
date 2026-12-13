@@ -569,8 +569,44 @@
             box-shadow: var(--shadow-soft);
         }
 
+        /* نوار برگشت و خروج از بخش با حفظ جایگاه اسکرول */
+        .section-exit-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .return-trail-bar {
+            position: fixed;
+            bottom: 4.75rem;
+            inset-inline-end: 1rem;
+            z-index: 45;
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            max-width: min(92vw, 560px);
+            padding: 8px 12px;
+            border-radius: 16px;
+            background: var(--emerald-deep);
+            color: #fffdf7;
+            border: 1.5px solid var(--gold-main);
+            box-shadow: var(--shadow-soft);
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .return-trail-bar.visible {
+            display: flex;
+        }
+
         @media print {
-            .no-print, .site-header, .quran-modal, #toast-banner, #mobile-install-banner, #install-guide-modal {
+            .no-print, .site-header, .quran-modal, #toast-banner, #mobile-install-banner, #install-guide-modal, .return-trail-bar {
                 display: none !important;
             }
             body {
@@ -714,6 +750,14 @@
             </div>
         </div>
     </section>
+
+    <!-- نوار برگشت و دسترسی سریع به بخش‌ها پس از خروج از بخش یا صفحه -->
+    <div id="return-navigation-bar" class="return-trail-bar no-print" role="region" aria-label="Return Navigation">
+        <button type="button" id="return-back-btn" class="btn-gold px-3 py-1.5 text-xs">↩ برگشت</button>
+        <span id="return-status-label" class="px-1 text-amber-200">---</span>
+        <select id="return-section-jump" class="select-control py-1 text-xs" style="background:#0b4235; color:#fffdf7; border-color:rgba(229,196,102,0.55);"></select>
+        <button type="button" id="return-dismiss-btn" class="rounded-lg bg-white/10 px-2 py-1 text-xs font-bold text-white hover:bg-white/20" aria-label="Dismiss">✕</button>
+    </div>
 
     <main class="mx-auto max-w-7xl space-y-10 px-4 py-8">
         <!-- =========================================================
@@ -1180,14 +1224,14 @@
                 countdownTomorrowSehar: 'شمارش معکوس تا ختم سحری فردا',
                 afActiveBadge: 'موقعیت فعال',
                 deActiveBadge: 'Aktiv',
-                countryContextAf: '🇦🇫 حالت فعال افغانستان: ساعت ۱۲ ساعته، تاریخ، روز و ماه هجری شمسی و میلادی افغانستان در اولویت نمایش است.',
+                countryContextAf: '🇦🇫 حالت فعال افغانستان: ساعت ۱۲ ساعته، تاریخ، روز و ماه افغانستان (حمل تا حوت و میلادی کابل) در اولویت نمایش است.',
                 countryContextDe: '🇪🇺 حالت فعال اروپا و آلمان: ساعت ۲۴ ساعته، تاریخ، روز و ماه رسمی اروپا/آلمان در اولویت نمایش است.',
-                appUpdatedToast: 'نسخه جدید سایت با موفقیت برای برنامه نصب‌شده به‌روزرسانی شد.',
-                timesBadge: '🕌 اوقات شرعی حنفی (عصر مثل ثانی)',
-                timesTitle: 'اوقات سحری، طلوع، نمازهای پنج‌گانه و افطاری',
-                timesMeta: '۲۰ ولایت افغانستان + ۷۹ شهر بزرگ آلمان در ۱۶ ایالت',
-                lblRegionFilter: 'فیلتر منطقه:',
-                optRegionAll: 'همه شهرها (افغانستان و ۷۹ شهر آلمان)',
+                appUpdatedToast: 'نسخه جدید سایت (v4) با موفقیت برای برنامه نصب‌شده به‌روزرسانی شد.',
+                exitStayHereBtn: '🚪 خروج از بخش و ماندن در همین جا',
+                nextSectionBtn: '➡ رفتن به بخش بعدی',
+                returnBackBtn: '↩ برگشت',
+                returnLeftMsg: 'از «{sec}» خارج شدید — در همین جایگاه ماندید؛ برای برگشت یا رفتن به بخش دیگر انتخاب کنید:',
+                returnJumpedMsg: 'به «{sec}» رفتید — برای برگشت به «{from}» دکمه برگشت را بزنید.',
                 optRegionAf: 'افغانستان (۲۰ ولایت/شهر)',
                 optRegionDe: 'آلمان (همه ۷۹ شهر بزرگ در ۱۶ ایالت)',
                 lblCitySelect: 'انتخاب شهر یا ولایت (ذخیره خودکار):',
@@ -1326,14 +1370,14 @@
                 countdownTomorrowSehar: 'Countdown bis Suhoor-Ende morgen',
                 afActiveBadge: 'Aktiv',
                 deActiveBadge: 'Aktiver Standort',
-                countryContextAf: '🇦🇫 Afghanistan-Modus aktiv: 12-Stunden-Uhr, Datum, Wochentag und Monat von Afghanistan stehen im Vordergrund.',
+                countryContextAf: '🇦🇫 Afghanistan-Modus aktiv: 12-Stunden-Uhr, Wochentag, Datum und afghanischer Monat (Hamal bis Hoot) sowie gregorianisches Datum stehen im Vordergrund.',
                 countryContextDe: '🇪🇺 Europa- & Deutschland-Modus aktiv: 24-Stunden-Uhr, Datum, Wochentag und Monat von Europa/Deutschland stehen im Vordergrund.',
-                appUpdatedToast: 'Neue Änderungen wurden für die installierte App automatisch aktualisiert.',
-                timesBadge: '🕌 Hanafi-Gebetszeiten (Asr nach Imam Abu Hanifa)',
-                timesTitle: 'Suhoor-Ende, Sonnenaufgang, fünf Pflichtgebete & Iftar',
-                timesMeta: '20 Provinzen Afghanistans + alle 79 Großstädte Deutschlands in 16 Bundesländern',
-                lblRegionFilter: 'Region filtern:',
-                optRegionAll: 'Alle Städte (Afghanistan & 79 Städte in Deutschland)',
+                appUpdatedToast: 'Die aktualisierte App-Version (v4) wurde automatisch übernommen.',
+                exitStayHereBtn: '🚪 Bereich verlassen & hier bleiben',
+                nextSectionBtn: '➡ Nächster Bereich',
+                returnBackBtn: '↩ Zurück',
+                returnLeftMsg: '„{sec}“ verlassen – Sie bleiben hier; nutzen Sie Zurück oder wählen Sie einen Bereich:',
+                returnJumpedMsg: 'Gewechselt zu „{sec}“ – tippen Sie auf Zurück für „{from}“.',
                 optRegionAf: 'Afghanistan (20 Provinzen/Städte)',
                 optRegionDe: 'Deutschland (Alle 79 Großstädte in 16 Bundesländern)',
                 lblCitySelect: 'Stadt oder Provinz wählen (dauerhaft gespeichert):',
@@ -1835,7 +1879,7 @@
             TASBIH_COUNT: 'king_asad_tasbih_count_v1',
             TASBIH_PHRASE: 'king_asad_tasbih_phrase_v1',
             TASBIH_GOAL: 'king_asad_tasbih_goal_v1',
-            BUILD_REVISION: 'king_asad_site_revision_v2027_02_08'
+            BUILD_REVISION: 'king_asad_site_revision_v4_2027_02_08'
         };
 
         function readStorage(key) {
@@ -2059,7 +2103,7 @@
                     window.location.hostname === '127.0.0.1';
 
                 if ('serviceWorker' in navigator && isSecureLocal) {
-                    const cacheName = 'king-asad-ramadan-live-v2027-02-08';
+                    const cacheName = 'king-asad-ramadan-pwa-v4';
                     const swCode = [
                         "const CACHE_NAME = '" + cacheName + "';",
                         "self.addEventListener('install', function(e) {",
@@ -2493,7 +2537,7 @@
             const gYear = curUtc.getUTCFullYear();
             const gMonth = curUtc.getUTCMonth() + 1;
             const gDay = curUtc.getUTCDate();
-            const monthsFa = ['جنوری', 'فبروری', 'مارچ', 'اپریل', 'می', 'جون', 'جولای', 'اگست', 'سپتمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+            const monthsAfGreg = ['جنوری', 'فبروری', 'مارچ', 'اپریل', 'می', 'جون', 'جولای', 'اگست', 'سپتمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
 
             const afDateText = dayNum <= 12
                 ? (weekDaysFa[wIdx] + '، ' + (18 + dayNum) + ' دلو ۱۴۰۵')
@@ -2501,7 +2545,7 @@
 
             const euDateText = appState.lang === 'de'
                 ? (weekDaysDe[wIdx] + ', ' + gYear + '/' + gMonth + '/' + gDay + ' (' + String(gDay).padStart(2, '0') + '.' + String(gMonth).padStart(2, '0') + '.' + gYear + ')')
-                : (gYear + '/' + gMonth + '/' + gDay + ' (' + gDay + ' ' + monthsFa[gMonth - 1] + ')');
+                : (gYear + '/' + gMonth + '/' + gDay + ' (' + gDay + ' ' + monthsAfGreg[gMonth - 1] + ')');
 
             return {
                 utcDate: curUtc,
@@ -2510,11 +2554,69 @@
             };
         }
 
+        function formatAfghanistanSolarDate(utcDate) {
+            // تبدیل دقیق تاریخ میلادی به تاریخ و ماه رسمی افغانستان (حمل تا حوت) با منطقه زمانی Asia/Kabul
+            const kabulParts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Kabul',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(utcDate).split('-');
+            const gy = Number(kabulParts[0]);
+            const gm = Number(kabulParts[1]);
+            const gd = Number(kabulParts[2]);
+
+            const weekDaysFa = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'];
+            const weekDaysDe = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+            const afMonthsFa = ['حمل', 'ثور', 'جوزا', 'سرطان', 'اسد', 'سنبله', 'میزان', 'عقرب', 'قوس', 'جدی', 'دلو', 'حوت'];
+            const afMonthsDe = ['Hamal', 'Sawr', 'Jawza', 'Saratan', 'Asad', 'Sunbula', 'Mizan', 'Aqrab', 'Qaws', 'Jadi', 'Dalw', 'Hoot'];
+
+            const gDaysInMonth = [31, ((gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+            const jDaysInMonth = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29];
+
+            let jy = gy - 621;
+            let dayOfYear = gd;
+            for (let i = 0; i < gm - 1; i += 1) {
+                dayOfYear += gDaysInMonth[i];
+            }
+
+            // مبدا سال هجری شمسی افغانستان (اول حمل) حدود ۲۰/۲۱ مارچ
+            const march20Offset = 79;
+            let jm;
+            let jd;
+            if (dayOfYear > march20Offset) {
+                let rem = dayOfYear - march20Offset;
+                jm = 1;
+                while (jm <= 12 && rem > jDaysInMonth[jm - 1]) {
+                    rem -= jDaysInMonth[jm - 1];
+                    jm += 1;
+                }
+                if (jm > 12) jm = 12;
+                jd = rem;
+            } else {
+                jy -= 1;
+                let rem = dayOfYear + (365 - march20Offset);
+                jm = 7;
+                while (jm <= 12 && rem > jDaysInMonth[jm - 1]) {
+                    rem -= jDaysInMonth[jm - 1];
+                    jm += 1;
+                }
+                if (jm > 12) jm = 12;
+                jd = rem;
+            }
+
+            const wIdx = utcDate.getUTCDay();
+            if (appState.lang === 'de') {
+                return weekDaysDe[wIdx] + ', ' + jd + '. ' + afMonthsDe[jm - 1] + ' ' + jy;
+            }
+            return weekDaysFa[wIdx] + '، ' + jd + ' ' + afMonthsFa[jm - 1] + ' ' + jy;
+        }
+
         function updateClocksAndCountdown() {
             try {
                 const now = new Date();
 
-                // ۱) ساعت افغانستان: دقیقاً ۱۲ ساعته (12-Hour Format) با AM/PM و ق.ظ/ب.ظ + تاریخ و ماه هجری شمسی و میلادی
+                // ۱) ساعت افغانستان: دقیقاً ۱۲ ساعته (12-Hour Format) با AM/PM و ق.ظ/ب.ظ + تاریخ و ماه افغانستان (حمل تا حوت) و تاریخ میلادی کابل
                 const af24Parts = new Intl.DateTimeFormat('en-GB', {
                     timeZone: 'Asia/Kabul',
                     hour: '2-digit',
@@ -2531,13 +2633,7 @@
                     : (afHour24 >= 12 ? 'PM (ب.ظ)' : 'AM (ق.ظ)');
                 const afClock12Str = afHour12 + ':' + afMin + ':' + afSec + ' ' + amPmSuffix;
 
-                const afShamsiDate = new Intl.DateTimeFormat('fa-AF', {
-                    timeZone: 'Asia/Kabul',
-                    weekday: 'long',
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                }).format(now);
+                const afShamsiDate = formatAfghanistanSolarDate(now);
 
                 const afGregDate = new Intl.DateTimeFormat(appState.lang === 'de' ? 'de-DE' : 'en-GB', {
                     timeZone: 'Asia/Kabul',
@@ -2750,7 +2846,114 @@
 
         /* =========================================================
            ۷. رندر شش کلمه، فقه حنفی، معلومات صوتی، ادعیه و تسبیح
+           + گزینه‌های خروج با ماندن در همان جایگاه، بخش بعدی و برگشت
         ========================================================= */
+        const mainSectionOrder = [
+            { id: 'times-section', labelFa: 'ساعت و اوقات', labelDe: 'Gebetszeiten' },
+            { id: 'ramadan-30-section', labelFa: 'جدول ۳۰ روزه', labelDe: '30-Tage-Kalender' },
+            { id: 'kalimas-section', labelFa: 'شش کلمه', labelDe: 'Sechs Kalimas' },
+            { id: 'fiqh-section', labelFa: 'طهارت و نماز', labelDe: 'Reinheit & Gebet' },
+            { id: 'quran-juz-section', labelFa: '۳۰ پاره قرآن', labelDe: '30 Juz Quran' },
+            { id: 'surahs-114-section', labelFa: '۱۱۴ سوره', labelDe: '114 Suren' },
+            { id: 'knowledge-section', labelFa: 'معلومات و دعا', labelDe: 'Wissen & Duas' },
+            { id: 'tasbih-section', labelFa: 'تسبیح‌شمار', labelDe: 'Tasbih-Zähler' }
+        ];
+
+        const sectionHistoryStack = [];
+        let lastReturnMessageTemplate = '';
+        let lastReturnSecName = '';
+        let lastReturnFromName = '';
+
+        function getSectionTitleById(secId) {
+            const item = mainSectionOrder.find(function (s) { return s.id === secId; });
+            if (!item) return secId;
+            return appState.lang === 'de' ? item.labelDe : item.labelFa;
+        }
+
+        function populateReturnSectionDropdown() {
+            const jumpSel = document.getElementById('return-section-jump');
+            if (!jumpSel) return;
+            const prevVal = jumpSel.value;
+            jumpSel.innerHTML = mainSectionOrder.map(function (s) {
+                return '<option value="' + s.id + '">' + (appState.lang === 'de' ? s.labelDe : s.labelFa) + '</option>';
+            }).join('');
+            if (prevVal && mainSectionOrder.some(function (s) { return s.id === prevVal; })) {
+                jumpSel.value = prevVal;
+            }
+        }
+
+        function refreshReturnNavigationBar() {
+            populateReturnSectionDropdown();
+            const bar = document.getElementById('return-navigation-bar');
+            const backBtn = document.getElementById('return-back-btn');
+            const labelEl = document.getElementById('return-status-label');
+            if (!bar) return;
+
+            if (backBtn) backBtn.textContent = t('returnBackBtn');
+
+            if (lastReturnMessageTemplate && labelEl) {
+                labelEl.textContent = t(lastReturnMessageTemplate)
+                    .replace('{sec}', lastReturnSecName)
+                    .replace('{from}', lastReturnFromName);
+                bar.classList.add('visible');
+            }
+        }
+
+        function attachSectionExitControls() {
+            mainSectionOrder.forEach(function (secMeta, idx) {
+                const secEl = document.getElementById(secMeta.id);
+                if (!secEl) return;
+                const oldBar = secEl.querySelector('.section-exit-bar');
+                if (oldBar) oldBar.remove();
+
+                const nextMeta = mainSectionOrder[(idx + 1) % mainSectionOrder.length];
+                const bar = document.createElement('div');
+                bar.className = 'section-exit-bar no-print';
+
+                const exitHereBtn = document.createElement('button');
+                exitHereBtn.type = 'button';
+                exitHereBtn.className = 'btn-voice text-xs';
+                exitHereBtn.textContent = t('exitStayHereBtn');
+                exitHereBtn.addEventListener('click', function () {
+                    const currentScrollY = window.scrollY || window.pageYOffset || 0;
+                    sectionHistoryStack.push({
+                        sectionId: secMeta.id,
+                        scrollY: currentScrollY
+                    });
+                    lastReturnMessageTemplate = 'returnLeftMsg';
+                    lastReturnSecName = getSectionTitleById(secMeta.id);
+                    lastReturnFromName = '';
+                    refreshReturnNavigationBar();
+                    // ماندن دقیق در همان جایگاه فعلی بدون پرش اسکرول
+                    window.scrollTo({ top: currentScrollY, behavior: 'auto' });
+                });
+
+                const nextBtn = document.createElement('button');
+                nextBtn.type = 'button';
+                nextBtn.className = 'btn-emerald text-xs';
+                nextBtn.textContent = t('nextSectionBtn') + ' (' + (appState.lang === 'de' ? nextMeta.labelDe : nextMeta.labelFa) + ')';
+                nextBtn.addEventListener('click', function () {
+                    const currentScrollY = window.scrollY || window.pageYOffset || 0;
+                    sectionHistoryStack.push({
+                        sectionId: secMeta.id,
+                        scrollY: currentScrollY
+                    });
+                    const targetEl = document.getElementById(nextMeta.id);
+                    if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    lastReturnMessageTemplate = 'returnJumpedMsg';
+                    lastReturnSecName = getSectionTitleById(nextMeta.id);
+                    lastReturnFromName = getSectionTitleById(secMeta.id);
+                    refreshReturnNavigationBar();
+                });
+
+                bar.appendChild(exitHereBtn);
+                bar.appendChild(nextBtn);
+                secEl.appendChild(bar);
+            });
+        }
+
         function renderSixKalimas() {
             const container = document.getElementById('kalimas-grid');
             if (!container) return;
@@ -2892,13 +3095,13 @@
 
                 const recBadge = document.getElementById('status-reciter-badge');
                 const juzBadge = document.getElementById('status-juz-badge');
-                const startBadge = document.getElementById('status-start-badge');
-                const audioBadge = document.getElementById('status-audio-badge');
-
-                if (recBadge) recBadge.textContent = '🎙️ ' + qariName;
-                if (juzBadge) juzBadge.textContent = '📖 ' + t('juzPrefix') + ' ' + exactJuz + ' — ' + meta.arabicName;
-                if (startBadge) startBadge.textContent = '📍 ' + t('startLabel') + ' ' + meta.startSurahName + ' (' + meta.startAyah + ')';
-                if (audioBadge) audioBadge.textContent = '🔁 ' + statusText;
+                populate114SurahSelect();
+                loadSurah114(Number(document.getElementById('surah-114-select').value) || 1);
+                refreshTasbih();
+                attachSectionExitControls();
+                refreshReturnNavigationBar();
+                updateInstallUiState();
+                updateClocksAndCountdown();
             } catch (e) {}
         }
 
@@ -3237,6 +3440,54 @@
                     closeInstallModalBtn.addEventListener('click', function () {
                         const m = document.getElementById('install-guide-modal');
                         if (m) m.classList.remove('open');
+                    });
+                }
+
+                const returnBackBtn = document.getElementById('return-back-btn');
+                if (returnBackBtn) {
+                    returnBackBtn.addEventListener('click', function () {
+                        const prevEntry = sectionHistoryStack.pop();
+                        if (prevEntry) {
+                            const el = document.getElementById(prevEntry.sectionId);
+                            if (el) {
+                                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            } else {
+                                window.scrollTo({ top: prevEntry.scrollY || 0, behavior: 'smooth' });
+                            }
+                            lastReturnMessageTemplate = 'returnLeftMsg';
+                            lastReturnSecName = getSectionTitleById(prevEntry.sectionId);
+                            refreshReturnNavigationBar();
+                        } else {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                    });
+                }
+
+                const returnJumpSel = document.getElementById('return-section-jump');
+                if (returnJumpSel) {
+                    returnJumpSel.addEventListener('change', function (e) {
+                        const targetId = e.target.value;
+                        if (!targetId) return;
+                        sectionHistoryStack.push({
+                            sectionId: targetId,
+                            scrollY: window.scrollY || window.pageYOffset || 0
+                        });
+                        const targetEl = document.getElementById(targetId);
+                        if (targetEl) {
+                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                        lastReturnMessageTemplate = 'returnJumpedMsg';
+                        lastReturnSecName = getSectionTitleById(targetId);
+                        lastReturnFromName = '';
+                        refreshReturnNavigationBar();
+                    });
+                }
+
+                const returnDismissBtn = document.getElementById('return-dismiss-btn');
+                if (returnDismissBtn) {
+                    returnDismissBtn.addEventListener('click', function () {
+                        const bar = document.getElementById('return-navigation-bar');
+                        if (bar) bar.classList.remove('visible');
                     });
                 }
 
