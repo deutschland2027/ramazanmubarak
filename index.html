@@ -8,14 +8,14 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="موضوعات و رمضان | KING ASAD">
-    <link id="dynamicManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B9%D9%85%D9%88%D9%85%DB%8C%20%D9%88%20%D9%85%D8%A7%D9%87%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%20%7C%20KING%20ASAD%22%2C%22short_name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D9%88%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23052e24%22%2C%22theme_color%22%3A%22%23052e24%22%7D">
+    <link id="dynamicManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B9%D9%85%D9%88%D9%85%DB%8C%20%D9%88%20%D9%85%D8%A7%D9%87%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%20%7C%20KING%20ASAD%22%2C%22short_name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23052e24%22%2C%22theme_color%22%3A%22%23052e24%22%7D">
     <title>موضوعات عمومی و ماه رمضان | Allgemeine Themen &amp; Ramadan — KING ASAD</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Design tokens and base typography */
+        /* Design tokens and typography */
         :root {
             --emerald-deep: #052e24;
             --emerald-mid: #0c4a3a;
@@ -90,7 +90,7 @@
             background: #64748b;
         }
 
-        /* Print styles for schedule tables without non-printable chrome */
+        /* Print styles for schedule tables */
         @media print {
             body {
                 background: #ffffff !important;
@@ -165,7 +165,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white" dir="rtl" data-version="v38">
+<body class="min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white" dir="rtl" data-version="v43">
 
     <!-- 1. Top Brand & Controls Bar + 8 Navigation Tabs -->
     <header class="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md text-white border-b border-amber-400/30 shadow-lg">
@@ -246,7 +246,7 @@
         </div>
     </div>
 
-    <!-- 2. Prominent One-Click Phone Installation Banner Shown Immediately to Every Visitor -->
+    <!-- 2. Prominent One-Click Phone Installation Banner -->
     <div id="visitorInstallBanner" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
         <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white border-2 border-amber-400/80 px-4 py-3.5 shadow-lg space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -272,7 +272,6 @@
                 </div>
             </div>
 
-            <!-- Instant On-Screen Device & Browser Installation Steps -->
             <div id="inlineInstallStepsPanel" class="rounded-xl bg-emerald-950/80 border border-amber-300/30 px-3.5 py-2.5 text-[11px] sm:text-xs text-emerald-100 flex flex-col md:flex-row md:items-center justify-between gap-2">
                 <div id="inlineDeviceInstructionText" class="leading-relaxed">
                     <strong>🤖 اندروید / Chrome / Edge:</strong> روی «نصب با یک کلیک» بزنید یا از منوی سه‌نقطه مرورگر گزینه «Install app / Add to Home screen» را انتخاب کنید. • <strong>🍎 آیفون / iPad (Safari):</strong> روی «اشتراک‌گذاری (Share)» و سپس «Add to Home Screen» بزنید.
@@ -354,7 +353,7 @@
     <!-- Main 8-Section Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
 
-        <!-- 4. SECTION 1: OVERVIEW & HANAFI PRAYER TIMES -->
+        <!-- 4. SECTION 1: OVERVIEW & HANAFI PRAYER TIMES (INCLUDING SUNRISE & ASR MITHL THANI) -->
         <section id="section-overview" class="app-section space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
@@ -378,7 +377,7 @@
                     </div>
                 </div>
 
-                <div id="prayerCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mt-5"></div>
+                <div id="prayerCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-3.5 mt-5"></div>
             </div>
 
             <div class="glass-card rounded-3xl p-4 sm:p-6">
@@ -406,7 +405,7 @@
             </div>
         </section>
 
-        <!-- 5. SECTION 2: GENERAL 5-PRAYER & SUHUR-END TABLE + 30-DAY RAMADAN SCHEDULE (WITHOUT JUZ COLUMN) -->
+        <!-- 5. SECTION 2: GENERAL 5-PRAYER & SUHUR-END TABLE + 30-DAY RAMADAN SCHEDULE -->
         <section id="section-ramadan" class="app-section hidden space-y-6">
             <!-- Quick Region & City Switcher Bar Directly Above Schedule Tables -->
             <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border-2 border-amber-400/50 bg-emerald-50/40 no-print">
@@ -437,15 +436,15 @@
                 </div>
             </div>
 
-            <!-- General Daily Suhur-End & 5-Prayer Schedule Table Tied to Selected Location & Date -->
+            <!-- General Daily Suhur-End & Prayer Schedule Table -->
             <div id="generalScheduleCard" class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950" data-i18n="generalAdhanTableTitle">
-                            🕌 جدول عمومی ختم سحری و اوقات نمازهای پنج‌گانه (مذهب حنفی)
+                            🕌 جدول عمومی ختم سحری، طلوع آفتاب و اوقات نمازهای پنج‌گانه (مذهب حنفی)
                         </h2>
                         <p id="generalAdhanTableSubtitle" class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="generalAdhanTableSubtitle">
-                            نمایش ساعت ختم سحری و نمازهای صبح، پشین، عصر، شام و خفتن مرتبط با تاریخ و موقعیت انتخاب‌شده
+                            نمایش ساعت ختم سحری، طلوع آفتاب و نمازهای صبح، پشین، عصر (مثل ثانی)، شام و خفتن مرتبط با تاریخ و موقعیت انتخاب‌شده
                         </p>
                         <p id="generalScheduleDateLocationInfo" class="text-xs font-bold text-emerald-800 mt-1">--</p>
                     </div>
@@ -461,13 +460,14 @@
                 </div>
 
                 <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-slate-200">
-                    <table class="w-full text-xs sm:text-sm border-collapse min-w-[780px]">
+                    <table class="w-full text-xs sm:text-sm border-collapse min-w-[840px]">
                         <thead>
                             <tr class="bg-emerald-900 text-amber-200 font-extrabold">
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colGeneralSuhoorEnd">ختم سحری</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerFajr">نماز صبح</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerSunrise">طلوع آفتاب</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerDhuhr">نماز پشین</th>
-                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerAsr">نماز عصر</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerAsr">نماز عصر (مثل ثانی)</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerMaghrib">نماز شام</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerIsha">نماز خفتن</th>
                             </tr>
@@ -477,7 +477,7 @@
                 </div>
             </div>
 
-            <!-- 30-Day Ramadan Schedule (Without Juz Column) -->
+            <!-- 30-Day Ramadan Schedule (19 Dalw to 18 Hoot 1405) -->
             <div id="ramadanScheduleCard" class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
                     <div>
@@ -501,7 +501,7 @@
                 </div>
 
                 <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-slate-200">
-                    <table class="w-full text-xs sm:text-sm border-collapse min-w-[980px]">
+                    <table class="w-full text-xs sm:text-sm border-collapse min-w-[1040px]">
                         <thead>
                             <tr class="bg-emerald-950 text-amber-200 font-extrabold">
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colRamadanDay">روز رمضان</th>
@@ -510,6 +510,7 @@
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colWeekday">روز هفته</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colSuhoorEnd">ختم سحری</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerFajr">نماز صبح</th>
+                                <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerSunrise">طلوع آفتاب</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerDhuhr">نماز پشین</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerAsr">نماز عصر</th>
                                 <th class="py-3 px-2.5 border border-emerald-800" data-i18n="colPrayerMaghrib">نماز شام</th>
@@ -545,7 +546,7 @@
                             📖 بخش مستقل ۳۰ پاره قرآن کریم (۱ تا ۳۰) همراه با ترجمه فارسی و آلمانی
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="juzSectionDesc">
-                            روی هر پاره کلیک کنید تا همان پاره باز شود و از آیه اول تا آیه آخر با متن عربی، ترجمه فارسی و آلمانی و صدای واقعی قاریان مشهور به‌ترتیب (۱ ← ۲ ← ... ← ۳۰) تا زمان توقف شما خوانده شود.
+                            روی هر پاره کلیک کنید تا همان پاره باز شود و از آیه اول تا آیه آخر با متن عربی، ترجمه فارسی و آلمانی و صدای ۵ قاری مشهور به‌ترتیب (۱ ← ۲ ← ... ← ۳۰) تا زمان توقف شما خوانده شود.
                         </p>
                     </div>
 
@@ -554,12 +555,27 @@
                         <select id="juzQuickSelect" onchange="selectJuzNumber(Number(this.value), true)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
                         </select>
 
+                        <label class="text-xs font-bold text-slate-700" for="juzFaTranslationSelect" data-i18n="faTransLabel">ترجمه فارسی:</label>
+                        <select id="juzFaTranslationSelect" onchange="changeJuzFaEdition(this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
+                            <option value="fa.fooladvand">فولادوند (Fooladvand)</option>
+                            <option value="fa.makarem">مکارم شیرازی (Makarem)</option>
+                        </select>
+
                         <label class="text-xs font-bold text-slate-700" for="juzReciterSelect" data-i18n="reciterLabel">قاری:</label>
-                        <select id="juzReciterSelect" onchange="changeJuzReciter(this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
+                        <select id="juzReciterSelect" onchange="changeReciter(this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
                             <option value="ar.alafasy">مشاري راشد العفاسي (Mishary Rashid Alafasy)</option>
-                            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (Abdul Basit)</option>
+                            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (Abdul Basit Abdul Samad)</option>
+                            <option value="ar.sudais">عبد الرحمن السديس (Abdurrahman As-Sudais)</option>
                             <option value="ar.mahermuaiqly">ماهر المعيقلي (Maher Al-Muaiqly)</option>
                             <option value="ar.saadalghamdi">سعد الغامدي (Saad Al-Ghamdi)</option>
+                        </select>
+
+                        <label class="text-xs font-bold text-slate-700" for="juzSpeedSelect" data-i18n="speedLabel">سرعت:</label>
+                        <select id="juzSpeedSelect" onchange="changePlaybackSpeed(Number(this.value))" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1.0x</option>
+                            <option value="1.15">1.15x</option>
+                            <option value="1.25">1.25x</option>
                         </select>
                     </div>
                 </div>
@@ -567,11 +583,11 @@
                 <!-- Juz 1–30 Selector Grid -->
                 <div id="juzSelectorGrid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-10 gap-2"></div>
 
-                <!-- Juz Playback Controls & Sequential Continuation Bar -->
+                <!-- Juz Playback Controls & Elapsed/Remaining Time Bar -->
                 <div class="rounded-2xl bg-emerald-950 text-white p-4 sm:p-5 space-y-3 border border-amber-400/35">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="space-y-1">
-                            <div id="activeJuzTitle" class="text-base sm:text-xl font-extrabold text-amber-300">پاره ۱: الم (1. Dschuz — Al-Fatihah / Al-Baqarah)</div>
+                            <div id="activeJuzTitle" class="text-base sm:text-xl font-extrabold text-amber-300">پاره ۱: الم (1. Dschuz — Alif Lam Mim)</div>
                             <div id="activeJuzMeta" class="text-xs text-emerald-200">پخش پیوسته ترتیبی از پاره ۱ تا پاره ۳۰ • آماده پخش</div>
                             <div id="juzContinuationBanner" class="text-[11px] sm:text-xs font-bold text-amber-200/95 bg-emerald-900/80 border border-amber-400/30 rounded-xl px-3 py-1.5 inline-block">
                                 ⬅️ ابتدای قرآن (پاره ۱) • ادامه ترتیبی: پاره ۱ ← پاره ۲ ← ... ← پاره ۳۰ ➡️
@@ -596,6 +612,11 @@
                         </div>
                     </div>
                     <audio id="juzAudioPlayer" controls preload="none" class="w-full rounded-xl"></audio>
+                    <div class="flex items-center justify-between text-[11px] sm:text-xs text-amber-200 font-bold tabular-nums px-1">
+                        <span id="juzElapsedTime">سپری‌شده: 00:00</span>
+                        <span id="juzReciterBadge">قاری: مشاري راشد العفاسي</span>
+                        <span id="juzRemainingTime">باقیمانده: 00:00</span>
+                    </div>
                 </div>
 
                 <!-- Juz Verses Container -->
@@ -632,7 +653,7 @@
             </div>
         </section>
 
-        <!-- 7. SECTION 4: ALL 114 SURAHS OF THE HOLY QURAN -->
+        <!-- 7. SECTION 4: ALL 114 SURAHS OF THE HOLY QURAN WITH 5 RECITERS, FULL & VERSE-BY-VERSE PLAYBACK -->
         <section id="section-surahs" class="app-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -641,34 +662,71 @@
                             📜 فهرست کامل ۱۱۴ سوره قرآن کریم همراه با تلاوت و ترجمه
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="surahsDesc">
-                            جستجو یا انتخاب هر سوره از فاتحه تا ناس برای شنیدن تلاوت صوتی و مشاهده مشخصات سوره و آیات منتخب.
+                            جستجو به فارسی، عربی یا آلمانی و انتخاب هر سوره از فاتحه تا ناس برای تلاوت کامل یا آیه‌به‌آیه با صدای ۵ قاری مشهور و پخش پیوسته تا سوره ۱۱۴.
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                        <input type="text" id="surahSearchInput" oninput="renderSurahsList()" placeholder="جستجوی سوره (نام یا شماره)..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm w-full sm:w-64 focus:outline-none focus:border-emerald-600">
+                        <input type="text" id="surahSearchInput" oninput="renderSurahsList()" placeholder="جستجوی سوره (نام فارسی، عربی، آلمانی یا شماره)..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm w-full sm:w-72 focus:outline-none focus:border-emerald-600">
+
+                        <label class="text-xs font-bold text-slate-700" for="surahReciterSelect" data-i18n="reciterLabel">قاری:</label>
+                        <select id="surahReciterSelect" onchange="changeReciter(this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
+                            <option value="ar.alafasy">مشاري راشد العفاسي (Mishary Rashid Alafasy)</option>
+                            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (Abdul Basit Abdul Samad)</option>
+                            <option value="ar.sudais">عبد الرحمن السديس (Abdurrahman As-Sudais)</option>
+                            <option value="ar.mahermuaiqly">ماهر المعيقلي (Maher Al-Muaiqly)</option>
+                            <option value="ar.saadalghamdi">سعد الغامدي (Saad Al-Ghamdi)</option>
+                        </select>
+
+                        <label class="text-xs font-bold text-slate-700" for="surahSpeedSelect" data-i18n="speedLabel">سرعت:</label>
+                        <select id="surahSpeedSelect" onchange="changePlaybackSpeed(Number(this.value))" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1.0x</option>
+                            <option value="1.15">1.15x</option>
+                            <option value="1.25">1.25x</option>
+                        </select>
+
                         <button type="button" onclick="stopAllAudioPlayback()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer transition" data-i18n="stopAudioBtn">
-                            ⏹️ توقف خواندن
+                            ⏹️ توقف
                         </button>
                     </div>
                 </div>
 
-                <!-- Active Surah Preview & Audio Box -->
-                <div id="activeSurahPanel" class="rounded-2xl bg-emerald-950 text-white p-4 sm:p-5 space-y-3 border border-amber-400/35">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- Active Surah Player & Full Verses Box -->
+                <div id="activeSurahPanel" class="rounded-2xl bg-emerald-950 text-white p-4 sm:p-5 space-y-4 border border-amber-400/35">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h3 id="activeSurahHeading" class="text-base sm:text-xl font-extrabold text-amber-300">۱. الفاتحه (Al-Fatihah)</h3>
                             <p id="activeSurahInfo" class="text-xs text-emerald-200">مکی • ۷ آیه • ترجمه فارسی و آلمانی</p>
                         </div>
-                        <button type="button" onclick="playSurahAudio(currentSurahNumber)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold cursor-pointer transition">
-                            🔊 <span data-i18n="playSurahBtn">پخش تلاوت سوره</span>
-                        </button>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button type="button" onclick="stepSurahBy(-1)" class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-200 text-xs font-extrabold cursor-pointer transition">
+                                ⏮️ قبلی
+                            </button>
+                            <button type="button" onclick="playSurahFullAudio(currentSurahNumber, true)" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold cursor-pointer transition">
+                                🔊 پخش کامل سوره
+                            </button>
+                            <button type="button" onclick="playSurahVerseByVerse(currentSurahNumber, 0, true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer transition">
+                                📖 پخش آیه‌به‌آیه پیوسته
+                            </button>
+                            <button type="button" onclick="stepSurahBy(1)" class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-200 text-xs font-extrabold cursor-pointer transition">
+                                بعدی ⏭️
+                            </button>
+                        </div>
                     </div>
+
                     <audio id="surahAudioPlayer" controls preload="none" class="w-full rounded-xl"></audio>
-                    <div id="activeSurahSampleVerses" class="space-y-2 pt-1"></div>
+                    <div class="flex items-center justify-between text-[11px] sm:text-xs text-amber-200 font-bold tabular-nums px-1">
+                        <span id="surahElapsedTime">سپری‌شده: 00:00</span>
+                        <span id="surahReciterBadge">قاری: مشاري راشد العفاسي</span>
+                        <span id="surahRemainingTime">باقیمانده: 00:00</span>
+                    </div>
+
+                    <!-- Active Surah Verses with Arabic, Persian, German & Copy Button -->
+                    <div id="activeSurahVersesList" class="space-y-2.5 max-h-[420px] overflow-y-auto custom-scrollbar pr-1"></div>
                 </div>
 
                 <!-- 114 Surahs List Grid -->
-                <div id="surahsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[620px] overflow-y-auto custom-scrollbar pr-1"></div>
+                <div id="surahsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
 
             <div id="navBar-surahs" class="section-nav-bar rounded-2xl bg-slate-100 border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -686,7 +744,7 @@
             </div>
         </section>
 
-        <!-- 8. SECTION 5: SIX KALIMAS WITH WORD/PHRASE HIGHLIGHTING & AUDIO -->
+        <!-- 8. SECTION 5: SIX KALIMAS WITH PHRASE HIGHLIGHTING, SPEED & AUDIO -->
         <section id="section-kalimas" class="app-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -695,12 +753,21 @@
                             🕌 شش کلمه طیبه اسلام با پخش صوتی، هایلایت کلمات و ترجمه فارسی و آلمانی
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="kalimasDesc">
-                            برای شنیدن هر کلمه و برجسته‌شدن عبارت‌ها هنگام خواندن، روی دکمه پخش کلیک کنید یا هر زمان خواستید دکمه توقف را بزنید.
+                            برای شنیدن هر کلمه و برجسته‌شدن عبارت‌ها هنگام خواندن، روی دکمه پخش کلیک کنید یا سرعت خواندن را تنظیم نمایید.
                         </p>
                     </div>
-                    <button type="button" onclick="stopAllAudioPlayback()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer transition" data-i18n="stopAudioBtn">
-                        ⏹️ توقف خواندن
-                    </button>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <label class="text-xs font-bold text-slate-700" for="kalimaSpeedSelect" data-i18n="speedLabel">سرعت:</label>
+                        <select id="kalimaSpeedSelect" onchange="changePlaybackSpeed(Number(this.value))" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1.0x</option>
+                            <option value="1.15">1.15x</option>
+                            <option value="1.25">1.25x</option>
+                        </select>
+                        <button type="button" onclick="stopAllAudioPlayback()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer transition" data-i18n="stopAudioBtn">
+                            ⏹️ توقف خواندن
+                        </button>
+                    </div>
                 </div>
 
                 <div id="kalimasList" class="space-y-4"></div>
@@ -721,7 +788,7 @@
             </div>
         </section>
 
-        <!-- 9. SECTION 6: HANAFI FIQH (TAHARAT & SALAH) WITH INTERACTIVE STEP SELECTION -->
+        <!-- 9. SECTION 6: HANAFI FIQH (TAHARAT & SALAH) -->
         <section id="section-fiqh" class="app-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -734,7 +801,7 @@
                         </p>
                     </div>
                     <div id="fiqhStepTabs" class="flex items-center gap-1.5 flex-wrap">
-                        <button type="button" onclick="selectFiqhStep(0)" data-fiqh-step="0" class="fiqh-step-btn px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold cursor-pointer transition">۱. فرائض وضو</button>
+                        <button type="button" onclick="selectFiqhStep(0)" data-fiqh-step="0" class="fiqh-step-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">۱. فرائض وضو</button>
                         <button type="button" onclick="selectFiqhStep(1)" data-fiqh-step="1" class="fiqh-step-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">۲. سنن وضو</button>
                         <button type="button" onclick="selectFiqhStep(2)" data-fiqh-step="2" class="fiqh-step-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">۳. غسل و تیمم</button>
                         <button type="button" onclick="selectFiqhStep(3)" data-fiqh-step="3" class="fiqh-step-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">۴. نماز حنفی</button>
@@ -843,7 +910,7 @@
                         📲 نصب سریع برنامه روی گوشی (اندروید و آیفون)
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="installGuideDesc">
-                        برای دسترسی سریع و دائمی به اوقات شرعی، تقویم رمضان، ۳۰ پاره قرآن و شش کلمه روی گوشی خود، برنامه را به صفحه اصلی اضافه کنید:
+                        برای دسترسی سریع و دائمی به اوقات شرعی، تقویم رمضان، ۳۰ پاره قرآن، ۱۱۴ سوره و شش کلمه روی گوشی خود، برنامه را به صفحه اصلی اضافه کنید:
                     </p>
 
                     <div class="space-y-3 text-xs sm:text-sm">
@@ -918,7 +985,7 @@
     <footer class="bg-emerald-950 text-emerald-100 border-t border-amber-400/30 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div class="font-bold text-amber-300">
-                KING ASAD • موضوعات عمومی و ماه رمضان (v38) — فقه مذهب حنفی
+                KING ASAD • موضوعات عمومی و ماه رمضان (v43) — فقه مذهب حنفی
             </div>
             <div class="text-emerald-200/85 text-center sm:text-end" data-i18n="footerNotice">
                 اوقات شرعی بر اساس مختصات جغرافیایی شهر و معیار حنفی محاسبه می‌شوند؛ برای احتیاط شرعی چند دقیقه دقت فرمایید.
@@ -928,7 +995,7 @@
 
     <script>
         // =====================================================================
-        // 1. GLOBAL ERROR SAFETY & PERSISTENT STATE (king_asad_v38_state)
+        // 1. GLOBAL ERROR SAFETY & PERSISTENT STATE (king_asad_v43_state)
         // =====================================================================
         window.addEventListener('error', function (event) {
             console.warn('Caught runtime error safely:', event.message || event);
@@ -938,8 +1005,41 @@
             console.warn('Caught unhandled rejection safely:', event.reason || event);
         });
 
-        const STATE_STORAGE_KEY = 'king_asad_v38_state';
+        const STATE_STORAGE_KEY = 'king_asad_v43_state';
         const SECTION_ORDER = ['overview', 'ramadan', 'juz', 'surahs', 'kalimas', 'fiqh', 'knowledge', 'tasbih'];
+
+        const RECITER_INFO = {
+            'ar.alafasy': {
+                nameFa: 'مشاري راشد العفاسي',
+                nameDe: 'Mishary Rashid Alafasy',
+                surahFolder: 'mishaari_rashid_al_afaasee',
+                everyAyahFolder: 'Alafasy_128kbps'
+            },
+            'ar.abdulbasitmurattal': {
+                nameFa: 'عبد الباسط عبد الصمد',
+                nameDe: 'Abdul Basit Abdul Samad',
+                surahFolder: 'abdul_basit_murattal',
+                everyAyahFolder: 'Abdul_Basit_Murattal_192kbps'
+            },
+            'ar.sudais': {
+                nameFa: 'عبد الرحمن السديس',
+                nameDe: 'Abdurrahman As-Sudais',
+                surahFolder: 'abdurrahmaan_as_sudais',
+                everyAyahFolder: 'Abdurrahmaan_As-Sudais_192kbps'
+            },
+            'ar.mahermuaiqly': {
+                nameFa: 'ماهر المعيقلي',
+                nameDe: 'Maher Al-Muaiqly',
+                surahFolder: 'maher_al_muaiqly',
+                everyAyahFolder: 'Maher_AlMuaiqly_128kbps'
+            },
+            'ar.saadalghamdi': {
+                nameFa: 'سعد الغامدي',
+                nameDe: 'Saad Al-Ghamdi',
+                surahFolder: 'saad_al_ghamdi',
+                everyAyahFolder: 'Ghamadi_40kbps'
+            }
+        };
 
         const AFGHANISTAN_CITIES = [
             { id: 'af-1', nameFa: 'کابل', nameDe: 'Kabul', country: 'AF', lat: 34.5553, lng: 69.2075, tz: 'Asia/Kabul' },
@@ -1004,7 +1104,6 @@
 
         const ALL_CITIES = [...AFGHANISTAN_CITIES, ...GERMANY_CITIES];
 
-        // Metadata for all 30 Juz (1..30)
         const JUZ_METADATA = [
             { juz: 1, nameAr: 'الم', nameDe: 'Alif Lam Mim', startSurah: 1, startAyah: 1, endSurah: 2, endAyah: 141 },
             { juz: 2, nameAr: 'سَيَقُولُ', nameDe: 'Sayaqulu', startSurah: 2, startAyah: 142, endSurah: 2, endAyah: 252 },
@@ -1038,7 +1137,6 @@
             { juz: 30, nameAr: 'عَمَّ يَتَسَاءَلُونَ', nameDe: '\'Amma Yatasa\'aluna', startSurah: 78, startAyah: 1, endSurah: 114, endAyah: 6 }
         ];
 
-        // Complete 114 Surahs metadata
         const ALL_114_SURAHS = [
             [1,'الفاتحه','Al-Fatihah','مکی',7],[2,'البقره','Al-Baqarah','مدنی',286],[3,'آل عمران','Ali \'Imran','مدنی',200],[4,'النساء','An-Nisa','مدنی',176],[5,'المائده','Al-Ma\'idah','مدنی',120],[6,'الانعام','Al-An\'am','مکی',165],[7,'الاعراف','Al-A\'raf','مکی',206],[8,'الانفال','Al-Anfal','مدنی',75],[9,'التوبه','At-Tawbah','مدنی',129],[10,'یونس','Yunus','مکی',109],
             [11,'هود','Hud','مکی',123],[12,'یوسف','Yusuf','مکی',111],[13,'الرعد','Ar-Ra\'d','مدنی',43],[14,'ابراهیم','Ibrahim','مکی',52],[15,'الحجر','Al-Hijr','مکی',99],[16,'النحل','An-Nahl','مکی',128],[17,'الاسراء','Al-Isra','مکی',111],[18,'الکهف','Al-Kahf','مکی',110],[19,'مریم','Maryam','مکی',98],[20,'طه','Ta-Ha','مکی',135],
@@ -1054,16 +1152,12 @@
             [111,'المسد','Al-Masad','مکی',5],[112,'الاخلاص','Al-Ikhlas','مکی',4],[113,'الفلق','Al-Falaq','مکی',5],[114,'الناس','An-Nas','مکی',6]
         ];
 
-        // Six Kalimas with phrases for word/phrase highlighting
         const SIX_KALIMAS = [
             {
                 id: 1,
                 titleFa: 'کلمه اول: طیبه (توحید)',
                 titleDe: '1. Kalima: Tayyibah (Tauhid / Einzigkeit Allahs)',
-                phrases: [
-                    'لَا إِلَٰهَ إِلَّا اللَّهُ',
-                    'مُحَمَّدٌ رَسُولُ اللَّهِ'
-                ],
+                phrases: ['لَا إِلَٰهَ إِلَّا اللَّهُ', 'مُحَمَّدٌ رَسُولُ اللَّهِ'],
                 fa: 'هیچ معبودی برحق جز الله نیست؛ محمد (صلی الله علیه وسلم) فرستاده الله است.',
                 de: 'Es gibt keinen anbetungswürdigen Gott außer Allah; Muhammad (Friede sei auf ihm) ist der Gesandte Allahs.'
             },
@@ -1071,11 +1165,7 @@
                 id: 2,
                 titleFa: 'کلمه دوم: شهادت',
                 titleDe: '2. Kalima: Schahada (Bekenntnis)',
-                phrases: [
-                    'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ',
-                    'وَحْدَهُ لَا شَرِيكَ لَهُ',
-                    'وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ'
-                ],
+                phrases: ['أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ', 'وَحْدَهُ لَا شَرِيكَ لَهُ', 'وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ'],
                 fa: 'گواهی می‌دهم که هیچ معبودی جز الله نیست، یکتاست و شریکی ندارد، و گواهی می‌دهم که محمد بنده و فرستاده اوست.',
                 de: 'Ich bezeuge, dass es keinen Gott gibt außer Allah, allein und ohne Teilhaber, und ich bezeuge, dass Muhammad Sein Diener und Gesandter ist.'
             },
@@ -1083,11 +1173,7 @@
                 id: 3,
                 titleFa: 'کلمه سوم: تمجید',
                 titleDe: '3. Kalima: Tamdschid (Verherrlichung)',
-                phrases: [
-                    'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ',
-                    'وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ',
-                    'وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ'
-                ],
+                phrases: ['سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ', 'وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ', 'وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ'],
                 fa: 'پاک است الله و ستایش از آنِ الله است؛ هیچ معبودی جز الله نیست و الله بزرگ‌تر است؛ و هیچ توان و نیرویی جز به یاری الله بلندمرتبه و باعظمت نیست.',
                 de: 'Gepriesen sei Allah und alles Lob gebührt Allah; es gibt keinen Gott außer Allah, und Allah ist der Größte; es gibt keine Kraft und keine Macht außer durch Allah, den Erhabenen, den Allmächtigen.'
             },
@@ -1095,12 +1181,7 @@
                 id: 4,
                 titleFa: 'کلمه چهارم: توحید',
                 titleDe: '4. Kalima: Tauhid',
-                phrases: [
-                    'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',
-                    'لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ',
-                    'يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا',
-                    'ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ'
-                ],
+                phrases: ['لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ', 'لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ', 'يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا', 'ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ'],
                 fa: 'هیچ معبودی جز الله یکتای بی‌شریک نیست؛ فرمانروایی و ستایش از آنِ اوست، زنده می‌کند و می‌میراند و او زنده‌ای است که هرگز نمی‌میرد؛ صاحب شکوه و بزرگواری است و خیر به دست اوست و بر هر چیزی تواناست.',
                 de: 'Es gibt keinen Gott außer Allah allein, ohne Teilhaber; Ihm gehört die Herrschaft und Ihm gebührt das Lob; Er macht lebendig und lässt sterben, und Er ist ewig lebendig und stirbt niemals; voller Majestät und Großmut, in Seiner Hand liegt alles Gute und Er ist über alle Dinge mächtig.'
             },
@@ -1108,12 +1189,7 @@
                 id: 5,
                 titleFa: 'کلمه پنجم: استغفار',
                 titleDe: '5. Kalima: Astaghfirullah (Bittgebet um Vergebung)',
-                phrases: [
-                    'أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ',
-                    'عَمْدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً',
-                    'وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ',
-                    'وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ'
-                ],
+                phrases: ['أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ', 'عَمْدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً', 'وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ', 'وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ'],
                 fa: 'از الله که پروردگار من است از هر گناهی که دانسته یا نادانسته، پنهانی یا آشکارا مرتکب شده‌ام آمرزش می‌طلبم و به سوی او توبه می‌کنم.',
                 de: 'Ich bitte Allah, meinen Herrn, um Vergebung für jede Sünde, die ich begangen habe – absichtlich oder aus Versehen, im Verborgenen oder offen – und ich wende mich reumütig zu Ihm.'
             },
@@ -1121,19 +1197,12 @@
                 id: 6,
                 titleFa: 'کلمه ششم: رد کفر',
                 titleDe: '6. Kalima: Radd-e-Kufr (Abwehr des Unglaubens)',
-                phrases: [
-                    'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا',
-                    'وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ',
-                    'تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ',
-                    'وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ كُلِّهَا',
-                    'أَسْلَمْتُ وَآمَنْتُ وَأَقُولُ لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ'
-                ],
+                phrases: ['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا', 'وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ', 'تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ', 'وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ كُلِّهَا', 'أَسْلَمْتُ وَآمَنْتُ وَأَقُولُ لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ'],
                 fa: 'پروردگارا! از اینکه آگاهانه چیزی را شریک تو قرار دهم به تو پناه می‌برم و از آنچه نمی‌دانم آمرزش می‌خواهم؛ توبه کردم و از کفر، شرک، دروغ، غیبت، بدعت، سخن‌چینی و زشتی‌ها بیزاری جستم و تسلیم و مؤمن شدم.',
                 de: 'O Allah, ich nehme Zuflucht bei Dir davor, Dir wissentlich etwas beizugesellen, und ich bitte Dich um Vergebung für das, was ich nicht weiß; ich bereue und sage mich los von Unglauben, Schirk, Lüge, übler Nachrede und allen Schandtaten.'
             }
         ];
 
-        // Hanafi Fiqh cards
         const HANAFI_FIQH_CARDS = [
             {
                 stepBadgeFa: 'مرحله ۱ • فرائض چهارگانه',
@@ -1169,7 +1238,6 @@
             }
         ];
 
-        // Supplications & Islamic Knowledge
         const AUDIO_DUAS_LIST = [
             {
                 id: 'dua-suhoor',
@@ -1213,7 +1281,6 @@
             { ar: 'لَا إِلَٰهَ إِلَّا اللَّهُ', fa: 'لا إله إلا الله', de: 'La ilaha illallah' }
         ];
 
-        // UI dictionary (FA & DE)
         const UI_TEXT = {
             fa: {
                 siteTitle: 'موضوعات عمومی و ماه رمضان',
@@ -1224,7 +1291,7 @@
                 oneClickInstallBtn: 'نصب با یک کلیک',
                 heroBadge: 'سازنده: KING ASAD • فقه مذهب حنفی • ذخیره دائمی موقعیت',
                 heroTitle: 'موضوعات عمومی اسلامی و تقویم جامع ماه رمضان',
-                heroDesc: 'نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول عمومی ختم سحری و نمازهای پنج‌گانه همراه با جدول ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.',
+                heroDesc: 'نمایش زنده ساعت و تاریخ افغانستان (۱۲ ساعته با ماه‌های حمل تا حوت) و اروپا/آلمان (۲۴ ساعته)، اوقات شرعی حنفی برای ۲۰ ولایت افغانستان و ۷۹ شهر بزرگ آلمان، جدول عمومی ختم سحری و نمازهای پنج‌گانه همراه با جدول ۳۰ روزه رمضان از ۱۹ دلو ۱۴۰۵ تا ۱۸ حوت ۱۴۰۵، تلاوت ترتیبی ۳۰ پاره و ۱۱۴ سوره با صدای قاریان مشهور و ترجمه و پخش صوتی شش کلمه برای همه.',
                 afghanistanBtn: 'افغانستان (۲۰ ولایت/شهر)',
                 germanyBtn: 'آلمان / اروپا (۷۹ شهر بزرگ)',
                 changeCityBtn: '🏙️ انتخاب / تغییر شهر',
@@ -1258,14 +1325,15 @@
                 quickRegionBarTitle: '🌍 تغییر سریع منطقه و ساعت جدول‌ها (افغانستان ۱۲ ساعته ↔ اروپا/آلمان ۲۴ ساعته)',
                 quickAfTimeBtn: 'وقت افغانستان (۱۲ ساعته)',
                 quickEuTimeBtn: 'وقت اروپا / آلمان (۲۴ ساعته)',
-                generalAdhanTableTitle: '🕌 جدول عمومی ختم سحری و اوقات نمازهای پنج‌گانه (مذهب حنفی)',
-                generalAdhanTableSubtitle: 'نمایش ساعت ختم سحری و نمازهای صبح، پشین، عصر، شام و خفتن مرتبط با تاریخ و موقعیت انتخاب‌شده',
+                generalAdhanTableTitle: '🕌 جدول عمومی ختم سحری، طلوع آفتاب و اوقات نمازهای پنج‌گانه (مذهب حنفی)',
+                generalAdhanTableSubtitle: 'نمایش ساعت ختم سحری، طلوع آفتاب و نمازهای صبح، پشین، عصر (مثل ثانی)، شام و خفتن مرتبط با تاریخ و موقعیت انتخاب‌شده',
                 printGeneralTableBtn: 'پرنت جدول',
                 printRamadanTableBtn: 'پرنت جدول رمضان',
                 colGeneralSuhoorEnd: 'ختم سحری',
                 colPrayerFajr: 'نماز صبح',
+                colPrayerSunrise: 'طلوع آفتاب',
                 colPrayerDhuhr: 'نماز پشین',
-                colPrayerAsr: 'نماز عصر',
+                colPrayerAsr: 'نماز عصر (مثل ثانی)',
                 colPrayerMaghrib: 'نماز شام',
                 colPrayerIsha: 'نماز خفتن',
                 ramadanTitle: '🌙 جدول کامل ۳۰ روزه ماه مبارک رمضان (مذهب حنفی)',
@@ -1276,19 +1344,20 @@
                 colWeekday: 'روز هفته',
                 colSuhoorEnd: 'ختم سحری',
                 juzSectionTitle: '📖 بخش مستقل ۳۰ پاره قرآن کریم (۱ تا ۳۰) همراه با ترجمه فارسی و آلمانی',
-                juzSectionDesc: 'روی هر پاره کلیک کنید تا همان پاره باز شود و از آیه اول تا آیه آخر با متن عربی، ترجمه فارسی و آلمانی و صدای واقعی قاریان مشهور به‌ترتیب (۱ ← ۲ ← ... ← ۳۰) تا زمان توقف شما خوانده شود.',
+                juzSectionDesc: 'روی هر پاره کلیک کنید تا همان پاره باز شود و از آیه اول تا آیه آخر با متن عربی، ترجمه فارسی و آلمانی و صدای ۵ قاری مشهور به‌ترتیب (۱ ← ۲ ← ... ← ۳۰) تا زمان توقف شما خوانده شود.',
                 juzDropdownLabel: 'انتخاب پاره:',
+                faTransLabel: 'ترجمه فارسی:',
                 reciterLabel: 'قاری:',
+                speedLabel: 'سرعت:',
                 prevJuzBtn: 'پاره قبلی',
                 continueSequentialJuzBtn: 'ادامه ترتیبی از این پاره (۱ ← ۳۰)',
                 nextJuzBtn: 'پاره بعدی',
                 pauseAudioBtn: 'مکث',
                 stopAudioBtn: 'توقف',
                 surahsTitle: '📜 فهرست کامل ۱۱۴ سوره قرآن کریم همراه با تلاوت و ترجمه',
-                surahsDesc: 'جستجو یا انتخاب هر سوره از فاتحه تا ناس برای شنیدن تلاوت صوتی و مشاهده مشخصات سوره و آیات منتخب.',
-                playSurahBtn: 'پخش تلاوت سوره',
+                surahsDesc: 'جستجو یا انتخاب هر سوره از فاتحه تا ناس برای تلاوت کامل یا آیه‌به‌آیه با صدای ۵ قاری مشهور و پخش پیوسته تا سوره ۱۱۴.',
                 kalimasTitle: '🕌 شش کلمه طیبه اسلام با پخش صوتی، هایلایت کلمات و ترجمه فارسی و آلمانی',
-                kalimasDesc: 'برای شنیدن هر کلمه و برجسته‌شدن عبارت‌ها هنگام خواندن، روی دکمه پخش کلیک کنید یا هر زمان خواستید دکمه توقف را بزنید.',
+                kalimasDesc: 'برای شنیدن هر کلمه و برجسته‌شدن عبارت‌ها هنگام خواندن، روی دکمه پخش کلیک کنید یا سرعت خواندن را تنظیم نمایید.',
                 fiqhTitle: '💧 احکام طهارت (وضو، غسل، تیمم) و نماز مطابق مذهب حنفی',
                 fiqhDesc: 'آموزش خلاصه و کاربردی فرائض، سنن و ترتیب طهارت و نماز پنج‌گانه در مذهب امام اعظم ابوحنیفه رحمه‌الله.',
                 knowledgeTitle: '🎧 معلومات اسلامی و ادعیه مأثوره (سحری، افطار، روزمره و سفر)',
@@ -1299,7 +1368,7 @@
                 tasbihCountBtn: '➕ شمارش ذکر',
                 tasbihResetBtn: '🔄 صفر کردن',
                 installGuideTitle: '📲 نصب سریع برنامه روی گوشی (اندروید و آیفون)',
-                installGuideDesc: 'برای دسترسی سریع و دائمی به اوقات شرعی، تقویم رمضان، ۳۰ پاره قرآن و شش کلمه روی گوشی خود، برنامه را به صفحه اصلی اضافه کنید:',
+                installGuideDesc: 'برای دسترسی سریع و دائمی به اوقات شرعی، تقویم رمضان، ۳۰ پاره قرآن، ۱۱۴ سوره و شش کلمه روی گوشی خود، برنامه را به صفحه اصلی اضافه کنید:',
                 androidGuideTitle: '🤖 اندروید (Chrome / Edge / Samsung Internet):',
                 androidGuideText: 'روی دکمه «نصب در گوشی» در بالای صفحه کلیک کنید یا از منوی سه‌نقطه مرورگر گزینه «Install app» یا «Add to Home screen» را بزنید.',
                 iosGuideTitle: '🍎 آیفون / آیپد (Safari):',
@@ -1318,7 +1387,7 @@
                 oneClickInstallBtn: 'Mit 1 Klick installieren',
                 heroBadge: 'Erstellt von: KING ASAD • Hanafitisch • Standort dauerhaft gespeichert',
                 heroTitle: 'Allgemeine Islamische Themen & Vollständiger Ramadan-Kalender',
-                heroDesc: 'Live-Uhrzeit und Datum für Afghanistan (12-Stunden mit Hamal bis Hut) und Europa/Deutschland (24-Stunden), hanafitische Gebetszeiten für 20 Provinzen/Städte in Afghanistan und 79 Städte in Deutschland, allgemeine Tabelle für Suhoor-Ende & 5 Gebete sowie 30-Tage-Ramadan-Tabelle vom 19. Dalw 1405 / 8. Feb. 2027 bis 18. Hut 1405 / 9. März 2027, fortlaufende Rezitation aller 30 Dschuz sowie Sechs Kalimas mit Audio und Übersetzung.',
+                heroDesc: 'Live-Uhrzeit und Datum für Afghanistan (12-Stunden mit Hamal bis Hut) und Europa/Deutschland (24-Stunden), hanafitische Gebetszeiten für 20 Provinzen/Städte in Afghanistan und 79 Städte in Deutschland, allgemeine Tabelle für Suhoor-Ende & Gebete sowie 30-Tage-Ramadan-Tabelle vom 19. Dalw 1405 / 8. Feb. 2027 bis 18. Hut 1405 / 9. März 2027, fortlaufende Rezitation aller 30 Dschuz und 114 Suren sowie Sechs Kalimas mit Audio und Übersetzung.',
                 afghanistanBtn: 'Afghanistan (20 Städte/Provinzen)',
                 germanyBtn: 'Deutschland / Europa (79 Städte)',
                 changeCityBtn: '🏙️ Stadt wählen / ändern',
@@ -1352,14 +1421,15 @@
                 quickRegionBarTitle: '🌍 Schneller Wechsel von Region & Tabellenzeit (Afghanistan 12h ↔ Europa/Deutschland 24h)',
                 quickAfTimeBtn: 'Afghanistan-Zeit (12h)',
                 quickEuTimeBtn: 'Europa / Deutschland (24h)',
-                generalAdhanTableTitle: '🕌 Allgemeine Tabelle: Suhoor-Ende & 5 Gebetszeiten (Hanafitisch)',
-                generalAdhanTableSubtitle: 'Anzeige von Suhoor-Ende sowie Morgengebet, Mittagsgebet, Nachmittagsgebet, Abendgebet und Nachtgebet für Datum und Standort',
+                generalAdhanTableTitle: '🕌 Allgemeine Tabelle: Suhoor-Ende, Sonnenaufgang & 5 Gebetszeiten (Hanafitisch)',
+                generalAdhanTableSubtitle: 'Anzeige von Suhoor-Ende, Sonnenaufgang sowie Morgengebet, Mittagsgebet, Nachmittagsgebet (Mithl Thani), Abendgebet und Nachtgebet',
                 printGeneralTableBtn: 'Tabelle drucken',
                 printRamadanTableBtn: 'Ramadan-Tabelle drucken',
                 colGeneralSuhoorEnd: 'Suhoor-Ende',
                 colPrayerFajr: 'Fadschr (Morgen)',
+                colPrayerSunrise: 'Sonnenaufgang',
                 colPrayerDhuhr: 'Dhuhr (Mittag)',
-                colPrayerAsr: 'Asr (Nachmittag)',
+                colPrayerAsr: 'Asr (Mithl Thani)',
                 colPrayerMaghrib: 'Maghrib (Abend)',
                 colPrayerIsha: 'Ischa (Nacht)',
                 ramadanTitle: '🌙 Vollständiger 30-Tage-Ramadan-Kalender (Hanafitisch)',
@@ -1370,19 +1440,20 @@
                 colWeekday: 'Wochentag',
                 colSuhoorEnd: 'Suhoor-Ende',
                 juzSectionTitle: '📖 Eigenständiger Bereich: Alle 30 Dschuz (1 bis 30) mit Übersetzung',
-                juzSectionDesc: 'Wählen Sie einen Dschuz aus, um Verse auf Arabisch sowie Persisch und Deutsch zu lesen und fortlaufend (1 ← 2 ← ... ← 30) bis zum Stoppen anzuhören.',
+                juzSectionDesc: 'Wählen Sie einen Dschuz aus, um Verse auf Arabisch sowie Persisch und Deutsch zu lesen und fortlaufend (1 ← 2 ← ... ← 30) mit 5 bekannten Rezitatoren anzuhören.',
                 juzDropdownLabel: 'Dschuz wählen:',
+                faTransLabel: 'Persisch:',
                 reciterLabel: 'Rezitator:',
+                speedLabel: 'Tempo:',
                 prevJuzBtn: 'Vorheriger Dschuz',
                 continueSequentialJuzBtn: 'Fortlaufend ab hier (1 ← 30)',
                 nextJuzBtn: 'Nächster Dschuz',
                 pauseAudioBtn: 'Pause',
                 stopAudioBtn: 'Stopp',
                 surahsTitle: '📜 Alle 114 Suren des Heiligen Korans',
-                surahsDesc: 'Suchen oder wählen Sie eine Sure von Al-Fatihah bis An-Nas für Audio-Rezitation und Details.',
-                playSurahBtn: 'Sure abspielen',
+                surahsDesc: 'Suchen oder wählen Sie eine Sure von Al-Fatihah bis An-Nas für vollständige oder Vers-für-Vers-Rezitation mit 5 Rezitatoren.',
                 kalimasTitle: '🕌 Die Sechs Kalimas mit Audio, Hervorhebung & Übersetzung',
-                kalimasDesc: 'Starten Sie die Wiedergabe, um Phrasen hervorzuheben und anzuhören; mit Stopp jederzeit beendbar.',
+                kalimasDesc: 'Starten Sie die Wiedergabe, um Phrasen hervorzuheben und anzuhören; Tempo anpassbar.',
                 fiqhTitle: '💧 Reinheit (Wudu, Ghusl, Tayammum) & Gebet nach Hanafitischem Fiqh',
                 fiqhDesc: 'Übersicht der Pflichten, Sunnas und Abläufe von Reinheit und Gebet nach Imam Abu Hanifa.',
                 knowledgeTitle: '🎧 Islamisches Wissen & Bittgebete (Suhoor, Iftar, Alltag, Reise)',
@@ -1393,7 +1464,7 @@
                 tasbihCountBtn: '➕ Zählen',
                 tasbihResetBtn: '🔄 Zurücksetzen',
                 installGuideTitle: '📲 Schnelle Installation auf dem Smartphone (Android & iPhone)',
-                installGuideDesc: 'Fügen Sie die App zum Startbildschirm hinzu, um Gebetszeiten, Ramadan-Kalender, 30 Dschuz und Sechs Kalimas schnell zu öffnen:',
+                installGuideDesc: 'Fügen Sie die App zum Startbildschirm hinzu, um Gebetszeiten, Ramadan-Kalender, 30 Dschuz, 114 Suren und Sechs Kalimas schnell zu öffnen:',
                 androidGuideTitle: '🤖 Android (Chrome / Edge / Samsung Internet):',
                 androidGuideText: 'Klicken Sie oben auf „App installieren“ oder wählen Sie im Browsermenü „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.',
                 iosGuideTitle: '🍎 iPhone / iPad (Safari):',
@@ -1414,22 +1485,28 @@
         let tasbihCount = 0;
         let tasbihTarget = 33;
         let tasbihDhikrIndex = 0;
-        let selectedFiqhStep = -1; // -1 shows all 4 cards; 0..3 highlights/focuses selected step
+        let selectedFiqhStep = -1;
 
-        // Juz & Audio playback state
+        // Quran & audio state
         let currentJuzNumber = 1;
-        let currentJuzReciter = 'ar.alafasy';
+        let currentJuzFaEdition = 'fa.fooladvand';
+        let currentReciter = 'ar.alafasy';
+        let currentPlaybackSpeed = 1.0;
         let currentSurahNumber = 1;
         let activeJuzVerseIndex = 0;
+        let activeSurahVerseIndex = 0;
         let isSequentialJuzPlaying = false;
+        let surahPlaybackMode = 'none'; // 'none' | 'full' | 'verses'
+        let isContinuousSurahChain = false;
         let juzVersesCache = {};
+        let surahVersesCache = {};
         let kalimaHighlightTimer = null;
         let speechFallbackTimer = null;
         let deferredInstallPrompt = null;
         let audioCtx = null;
 
         // =====================================================================
-        // 2. CONSOLIDATED STATE PERSISTENCE, TOAST & FALLBACK AUDIO ENGINE
+        // 2. STATE PERSISTENCE, TOAST, CLIPBOARD & FALLBACK AUDIO ENGINE
         // =====================================================================
         function loadSavedState() {
             const defaults = {
@@ -1440,7 +1517,9 @@
                 tasbihTarget: 33,
                 tasbihDhikrIndex: 0,
                 juzNumber: 1,
-                juzReciter: 'ar.alafasy',
+                juzFaEdition: 'fa.fooladvand',
+                reciter: 'ar.alafasy',
+                playbackSpeed: 1.0,
                 surahNumber: 1
             };
             try {
@@ -1464,13 +1543,13 @@
                     tasbihTarget,
                     tasbihDhikrIndex,
                     juzNumber: currentJuzNumber,
-                    juzReciter: currentJuzReciter,
+                    juzFaEdition: currentJuzFaEdition,
+                    reciter: currentReciter,
+                    playbackSpeed: currentPlaybackSpeed,
                     surahNumber: currentSurahNumber
                 }, patch);
                 localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(nextState));
-            } catch (e) {
-                // Ignore storage quota or private-mode restriction
-            }
+            } catch (e) {}
         }
 
         function showToast(message) {
@@ -1484,6 +1563,49 @@
         function hideToast() {
             const container = document.getElementById('statusToastContainer');
             if (container) container.classList.add('hidden');
+        }
+
+        function copyTextToClipboard(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(currentLang === 'fa'
+                    ? '📋 متن عربی و ترجمه فارسی/آلمانی کپی شد.'
+                    : '📋 Arabischer Text sowie persische und deutsche Übersetzung kopiert.');
+            } catch (e) {
+                showToast(currentLang === 'fa' ? '⚠️ امکان کپی مستقیم وجود نداشت.' : '⚠️ Kopieren fehlgeschlagen.');
+            }
+        }
+
+        function formatSecondsMMSS(sec) {
+            if (!isFinite(sec) || sec < 0) return '00:00';
+            const total = Math.floor(sec);
+            const m = Math.floor(total / 60);
+            const s = total % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function bindAudioTimeLabels(audioEl, elapsedId, remainingId) {
+            if (!audioEl) return;
+            const updateTimes = () => {
+                const elSpan = document.getElementById(elapsedId);
+                const remSpan = document.getElementById(remainingId);
+                const cur = audioEl.currentTime || 0;
+                const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+                const rem = dur > 0 ? Math.max(0, dur - cur) : 0;
+                if (elSpan) elSpan.textContent = `${currentLang === 'fa' ? 'سپری‌شده' : 'Vergangen'}: ${formatSecondsMMSS(cur)}`;
+                if (remSpan) remSpan.textContent = `${currentLang === 'fa' ? 'باقیمانده' : 'Verbleibend'}: ${formatSecondsMMSS(rem)}`;
+            };
+            audioEl.addEventListener('timeupdate', updateTimes);
+            audioEl.addEventListener('loadedmetadata', updateTimes);
+            audioEl.addEventListener('ended', updateTimes);
         }
 
         function playGentleChime(freq = 523.25, duration = 0.14) {
@@ -1502,9 +1624,7 @@
                 gain.connect(audioCtx.destination);
                 osc.start();
                 osc.stop(audioCtx.currentTime + duration);
-            } catch (e) {
-                // Ignore Web Audio errors
-            }
+            } catch (e) {}
         }
 
         function speakFallbackText(text, langCode = 'ar-SA', onDone = null) {
@@ -1517,7 +1637,7 @@
                     window.speechSynthesis.cancel();
                     const utter = new SpeechSynthesisUtterance(text);
                     utter.lang = langCode;
-                    utter.rate = 0.92;
+                    utter.rate = Math.max(0.75, Math.min(1.25, currentPlaybackSpeed || 1));
                     let completed = false;
                     const finishOnce = () => {
                         if (completed) return;
@@ -1531,20 +1651,70 @@
                     utter.onend = finishOnce;
                     utter.onerror = finishOnce;
                     window.speechSynthesis.speak(utter);
-                    speechFallbackTimer = setTimeout(finishOnce, Math.min(8000, Math.max(2200, text.length * 75)));
+                    const scaledMs = Math.min(8000, Math.max(1800, (text.length * 75) / (currentPlaybackSpeed || 1)));
+                    speechFallbackTimer = setTimeout(finishOnce, scaledMs);
                     return;
                 }
-            } catch (e) {
-                // Fall through to timer fallback
-            }
+            } catch (e) {}
             playGentleChime(587.33, 0.16);
             speechFallbackTimer = setTimeout(() => {
                 if (typeof onDone === 'function') onDone();
-            }, 2200);
+            }, Math.round(2000 / (currentPlaybackSpeed || 1)));
+        }
+
+        function applyPlaybackSpeedToPlayers() {
+            ['juzAudioPlayer', 'surahAudioPlayer'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    try {
+                        el.playbackRate = currentPlaybackSpeed;
+                    } catch (e) {}
+                }
+            });
+        }
+
+        function changePlaybackSpeed(speedVal) {
+            const parsed = Number(speedVal);
+            currentPlaybackSpeed = [0.75, 1, 1.15, 1.25].includes(parsed) ? parsed : 1.0;
+            saveAppState({ playbackSpeed: currentPlaybackSpeed });
+
+            ['juzSpeedSelect', 'surahSpeedSelect', 'kalimaSpeedSelect'].forEach((id) => {
+                const sel = document.getElementById(id);
+                if (sel) sel.value = String(currentPlaybackSpeed);
+            });
+            applyPlaybackSpeedToPlayers();
+        }
+
+        function changeReciter(reciterCode) {
+            currentReciter = RECITER_INFO[reciterCode] ? reciterCode : 'ar.alafasy';
+            saveAppState({ reciter: currentReciter });
+
+            ['juzReciterSelect', 'surahReciterSelect'].forEach((id) => {
+                const sel = document.getElementById(id);
+                if (sel) sel.value = currentReciter;
+            });
+
+            const info = RECITER_INFO[currentReciter] || RECITER_INFO['ar.alafasy'];
+            const label = currentLang === 'fa' ? info.nameFa : info.nameDe;
+            const jBadge = document.getElementById('juzReciterBadge');
+            const sBadge = document.getElementById('surahReciterBadge');
+            if (jBadge) jBadge.textContent = `${currentLang === 'fa' ? 'قاری' : 'Rezitator'}: ${label}`;
+            if (sBadge) sBadge.textContent = `${currentLang === 'fa' ? 'قاری' : 'Rezitator'}: ${label}`;
+
+            if (isSequentialJuzPlaying) {
+                playJuzVerseAt(currentJuzNumber, activeJuzVerseIndex, true);
+            } else if (surahPlaybackMode === 'full') {
+                playSurahFullAudio(currentSurahNumber, isContinuousSurahChain);
+            } else if (surahPlaybackMode === 'verses') {
+                playSurahVerseByVerse(currentSurahNumber, activeSurahVerseIndex, isContinuousSurahChain);
+            }
         }
 
         function stopAllAudioPlayback() {
             isSequentialJuzPlaying = false;
+            surahPlaybackMode = 'none';
+            isContinuousSurahChain = false;
+
             if (kalimaHighlightTimer) {
                 clearInterval(kalimaHighlightTimer);
                 kalimaHighlightTimer = null;
@@ -1555,20 +1725,18 @@
             }
             try {
                 if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            } catch (e) {
-                // Ignore speechSynthesis errors
-            }
+            } catch (e) {}
+
             ['juzAudioPlayer', 'surahAudioPlayer'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el) {
                     try {
                         el.pause();
                         el.currentTime = 0;
-                    } catch (e) {
-                        // Ignore audio element errors
-                    }
+                    } catch (e) {}
                 }
             });
+
             clearKalimaHighlights();
             updateJuzContinuationUI();
             showToast(currentLang === 'fa' ? '⏹️ پخش صوتی متوقف شد.' : '⏹️ Audiowiedergabe gestoppt.');
@@ -1620,7 +1788,6 @@
             }
         }
 
-        // Accurate Gregorian -> Hijri Shamsi (Solar Hijri) converter with الحمل تا حوت months
         function gregorianToSolarHijri(gy, gm, gd) {
             const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
             let jy;
@@ -1653,7 +1820,6 @@
             return { jy, jm, jd, monthName: SHAMSI_MONTHS_FA[jm - 1] };
         }
 
-        // Format minutes using location's region mode: Afghanistan = 12h AM/PM, Europe/Germany = 24h
         function formatTimeForLocation(totalMinutes, city) {
             const norm = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
             const h24 = Math.floor(norm / 60);
@@ -1671,7 +1837,7 @@
             return `${String(h24).padStart(2, '0')}:${mmStr}`;
         }
 
-        // Hanafi prayer times calculation for a given city and day-of-year (1..365)
+        // Hanafi prayer times including Sunrise (طلوع آفتاب) and Asr Mithl Thani (عصر مثل ثانی)
         function calculateHanafiPrayerTimes(city, dayOfYear = 45) {
             const lat = city ? city.lat : 34.5553;
             const lng = city ? city.lng : 69.2075;
@@ -1683,10 +1849,9 @@
             const latRad = (lat * Math.PI) / 180;
             const declRad = (declDeg * Math.PI) / 180;
 
-            const cosHaMaghrib = Math.max(-0.98, Math.min(0.98, -Math.tan(latRad) * Math.tan(declRad)));
-            const haMaghribHours = (Math.acos(cosHaMaghrib) * 180) / Math.PI / 15;
+            const cosHaSunset = Math.max(-0.98, Math.min(0.98, -Math.tan(latRad) * Math.tan(declRad)));
+            const haSunsetHours = (Math.acos(cosHaSunset) * 180) / Math.PI / 15;
 
-            // Hanafi Asr (Mithl Thani: shadow = 2 * object height + noon shadow)
             const zenithNoonRad = Math.abs(latRad - declRad);
             const hanafiAsrAltRad = Math.atan(1 / (2 + Math.tan(zenithNoonRad)));
             const cosHaAsr = Math.max(
@@ -1695,17 +1860,18 @@
             );
             const haAsrHours = (Math.acos(cosHaAsr) * 180) / Math.PI / 15;
 
-            // Solar noon in local time
             const solarNoonMin = 12 * 60 + (tzOffsetHours * 60 - lng * 4);
-            const maghribMin = solarNoonMin + haMaghribHours * 60 + 2;
+            const sunriseMin = solarNoonMin - haSunsetHours * 60;
+            const maghribMin = solarNoonMin + haSunsetHours * 60 + 2;
             const asrMin = solarNoonMin + haAsrHours * 60;
-            const fajrMin = solarNoonMin - (haMaghribHours * 60 + 82);
+            const fajrMin = sunriseMin - 72;
             const suhoorEndMin = fajrMin - 10;
             const ishaMin = maghribMin + 78;
 
             return {
                 suhoorEnd: formatTimeForLocation(suhoorEndMin, city),
                 fajr: formatTimeForLocation(fajrMin, city),
+                sunrise: formatTimeForLocation(sunriseMin, city),
                 dhuhr: formatTimeForLocation(solarNoonMin + 2, city),
                 asr: formatTimeForLocation(asrMin, city),
                 maghrib: formatTimeForLocation(maghribMin, city),
@@ -1731,9 +1897,7 @@
                         : '🇩🇪 Europa / Deutschland (Europe/Berlin • 24h)');
             }
 
-            if (cityBadge) {
-                cityBadge.textContent = `📍 ${cityDisplayName}`;
-            }
+            if (cityBadge) cityBadge.textContent = `📍 ${cityDisplayName}`;
 
             if (quickAfBtn && quickDeBtn) {
                 if (isAF) {
@@ -1749,7 +1913,6 @@
         function updateLiveClocks() {
             const now = new Date();
 
-            // Afghanistan 12-hour live clock
             const af = getZonedDateParts(now, 'Asia/Kabul');
             const af12Hour = af.hour % 12 === 0 ? 12 : af.hour % 12;
             const isAfPm = af.hour >= 12;
@@ -1773,7 +1936,6 @@
             }
             if (elAfGreg) elAfGreg.textContent = `${af.year}/${String(af.month).padStart(2, '0')}/${String(af.day).padStart(2, '0')} م`;
 
-            // Europe / Germany 24-hour live clock
             const de = getZonedDateParts(now, 'Europe/Berlin');
             const deWeekdayIdx = new Date(Date.UTC(de.year, de.month - 1, de.day)).getUTCDay();
             const deWeekdayText = currentLang === 'fa' ? WEEKDAYS_FA[deWeekdayIdx] : WEEKDAYS_DE[deWeekdayIdx];
@@ -1786,7 +1948,6 @@
             if (elDeDate) elDeDate.textContent = `${de.year}/${String(de.month).padStart(2, '0')}/${String(de.day).padStart(2, '0')}`;
             if (elDeWeek) elDeWeek.textContent = deWeekdayText;
 
-            // Active country badge highlight
             const isDeActive = activeLocation.country === 'DE';
             const afCard = document.getElementById('afClockCard');
             const deCard = document.getElementById('deClockCard');
@@ -1836,8 +1997,8 @@
             const locDetail = document.getElementById('activeLocationDetail');
             if (locDetail) {
                 locDetail.textContent = currentLang === 'fa'
-                    ? `موقعیت ذخیره‌شده: ${cityDisplayName}، ${countryDisplayName} (فقه حنفی — عصر مثل ثانی)`
-                    : `Gespeicherter Standort: ${cityDisplayName}, ${countryDisplayName} (Hanafitisch — Asr Mithl Thani)`;
+                    ? `موقعیت ذخیره‌شده: ${cityDisplayName}، ${countryDisplayName} (فقه حنفی — طلوع آفتاب و عصر مثل ثانی)`
+                    : `Gespeicherter Standort: ${cityDisplayName}, ${countryDisplayName} (Hanafitisch — Sonnenaufgang & Asr Mithl Thani)`;
             }
 
             const locDateLine = document.getElementById('activeLocationDateLine');
@@ -1848,21 +2009,21 @@
                 const items = [
                     { labelFa: 'ختم سحری', labelDe: 'Suhoor-Ende', time: todayTimes.suhoorEnd, icon: '🌙' },
                     { labelFa: 'نماز صبح', labelDe: 'Fadschr', time: todayTimes.fajr, icon: '🌅' },
+                    { labelFa: 'طلوع آفتاب', labelDe: 'Sonnenaufgang', time: todayTimes.sunrise, icon: '🌄' },
                     { labelFa: 'نماز پشین', labelDe: 'Dhuhr', time: todayTimes.dhuhr, icon: '☀️' },
-                    { labelFa: 'نماز عصر (حنفی)', labelDe: 'Asr (Hanafi)', time: todayTimes.asr, icon: '🌤️' },
+                    { labelFa: 'عصر مثل ثانی', labelDe: 'Asr (Mithl Thani)', time: todayTimes.asr, icon: '🌤️' },
                     { labelFa: 'نماز شام', labelDe: 'Maghrib', time: todayTimes.maghrib, icon: '🌇' },
                     { labelFa: 'نماز خفتن', labelDe: 'Ischa', time: todayTimes.isha, icon: '🌃' }
                 ];
                 cardsGrid.innerHTML = items.map((item) => `
-                    <div class="rounded-2xl bg-gradient-to-b from-emerald-50 to-white border border-emerald-200/80 p-4 text-center shadow-sm">
+                    <div class="rounded-2xl bg-gradient-to-b from-emerald-50 to-white border border-emerald-200/80 p-3.5 text-center shadow-sm">
                         <div class="text-xl mb-1">${item.icon}</div>
                         <div class="text-xs font-bold text-slate-600">${currentLang === 'fa' ? item.labelFa : item.labelDe}</div>
-                        <div class="text-lg sm:text-xl font-extrabold text-emerald-950 mt-1 tabular-nums">${item.time}</div>
+                        <div class="text-base sm:text-lg font-extrabold text-emerald-950 mt-1 tabular-nums">${item.time}</div>
                     </div>
                 `).join('');
             }
 
-            // General 5-prayer & Suhoor-end table linked to active location & date
             const genInfo = document.getElementById('generalScheduleDateLocationInfo');
             if (genInfo) {
                 const modeLabel = activeLocation.country === 'AF'
@@ -1879,6 +2040,7 @@
                     <tr class="bg-emerald-50/70 font-bold text-slate-900">
                         <td class="py-3.5 px-2.5 border border-slate-200 tabular-nums text-amber-900 font-extrabold">${todayTimes.suhoorEnd}</td>
                         <td class="py-3.5 px-2.5 border border-slate-200 tabular-nums">${todayTimes.fajr}</td>
+                        <td class="py-3.5 px-2.5 border border-slate-200 tabular-nums text-amber-800">${todayTimes.sunrise}</td>
                         <td class="py-3.5 px-2.5 border border-slate-200 tabular-nums">${todayTimes.dhuhr}</td>
                         <td class="py-3.5 px-2.5 border border-slate-200 tabular-nums">${todayTimes.asr}</td>
                         <td class="py-3.5 px-2.5 border border-slate-200 tabular-nums text-emerald-900 font-extrabold">${todayTimes.maghrib}</td>
@@ -1887,7 +2049,6 @@
                 `;
             }
 
-            // 30-day Ramadan schedule (19 Dalw 1405 / Feb 8, 2027 -> 18 Hoot 1405 / Mar 9, 2027)
             const ramadanCtx = document.getElementById('ramadanLocationContextLine');
             if (ramadanCtx) {
                 const modeLabel = activeLocation.country === 'AF'
@@ -1948,6 +2109,7 @@
                             <td class="py-2.5 px-2.5 border border-slate-200">${wName}</td>
                             <td class="py-2.5 px-2.5 border border-slate-200 tabular-nums font-bold text-amber-900">${pt.suhoorEnd}</td>
                             <td class="py-2.5 px-2.5 border border-slate-200 tabular-nums">${pt.fajr}</td>
+                            <td class="py-2.5 px-2.5 border border-slate-200 tabular-nums text-amber-800">${pt.sunrise}</td>
                             <td class="py-2.5 px-2.5 border border-slate-200 tabular-nums">${pt.dhuhr}</td>
                             <td class="py-2.5 px-2.5 border border-slate-200 tabular-nums">${pt.asr}</td>
                             <td class="py-2.5 px-2.5 border border-slate-200 tabular-nums font-bold text-emerald-900">${pt.maghrib}</td>
@@ -1959,7 +2121,6 @@
             }
         }
 
-        // Print either the General schedule table or the 30-day Ramadan table cleanly
         function printScheduleTable(mode = 'all') {
             document.body.classList.remove('printing-general-table', 'printing-ramadan-table');
             if (mode === 'general') {
@@ -2097,7 +2258,7 @@
         }
 
         // =====================================================================
-        // 5. NAVIGATION & SECTION RENDERING
+        // 5. NAVIGATION & OVERVIEW CARDS
         // =====================================================================
         function switchSection(sectionId, pushHistory = true) {
             if (!SECTION_ORDER.includes(sectionId)) sectionId = 'overview';
@@ -2141,9 +2302,9 @@
             const grid = document.getElementById('overviewSectionCards');
             if (!grid) return;
             const cards = [
-                { id: 'ramadan', icon: '🌙', titleFa: 'جدول عمومی و ۳۰ روزه رمضان', titleDe: 'Allgemeine & 30-Tage-Ramadan-Tabelle', descFa: 'سحری، صبح، پشین، عصر، شام و خفتن', descDe: 'Suhoor, Fadschr, Dhuhr, Asr, Maghrib, Ischa' },
+                { id: 'ramadan', icon: '🌙', titleFa: 'جدول عمومی و ۳۰ روزه رمضان', titleDe: 'Allgemeine & 30-Tage-Ramadan-Tabelle', descFa: 'سحری، صبح، طلوع، پشین، عصر، شام و خفتن', descDe: 'Suhoor, Fadschr, Aufgang, Dhuhr, Asr, Maghrib, Ischa' },
                 { id: 'juz', icon: '📖', titleFa: '۳۰ پاره قرآن با ترجمه', titleDe: '30 Dschuz mit Übersetzung', descFa: 'پخش ترتیبی ۱ ← ۲ ← ... ← ۳۰', descDe: 'Fortlaufend 1 ← 2 ← ... ← 30' },
-                { id: 'surahs', icon: '📜', titleFa: '۱۱۴ سوره قرآن کریم', titleDe: '114 Suren des Korans', descFa: 'جستجو، مشخصات و تلاوت صوتی', descDe: 'Suche, Details & Audio-Rezitation' },
+                { id: 'surahs', icon: '📜', titleFa: '۱۱۴ سوره قرآن کریم', titleDe: '114 Suren des Korans', descFa: 'تلاوت ۵ قاری، ترجمه و جستجو', descDe: '5 Rezitatoren, Übersetzung & Suche' },
                 { id: 'kalimas', icon: '🕌', titleFa: 'شش کلمه طیبه (صوتی)', titleDe: 'Sechs Kalimas (Audio)', descFa: 'هایلایت کلمات و ترجمه فارسی/آلمانی', descDe: 'Hervorhebung & Übersetzung' },
                 { id: 'fiqh', icon: '💧', titleFa: 'طهارت و نماز حنفی', titleDe: 'Reinheit & Gebet (Hanafi)', descFa: 'وضو، غسل، تیمم و احکام نماز', descDe: 'Wudu, Ghusl, Tayammum & Gebet' },
                 { id: 'knowledge', icon: '🎧', titleFa: 'معلومات صوتی و ادعیه', titleDe: 'Audio-Wissen & Duas', descFa: 'ادعیه سحری، افطار، قدر و سفر', descDe: 'Suhoor-, Iftar-, Qadr- & Reisegebete' },
@@ -2160,7 +2321,7 @@
         }
 
         // =====================================================================
-        // 6. COMPLETE 30-JUZ QURAN SYSTEM (1 -> 2 -> ... -> 30 CONTINUOUS PLAYBACK)
+        // 6. COMPLETE 30-JUZ QURAN SYSTEM (1 -> 2 -> ... -> 30)
         // =====================================================================
         function initJuzSelector() {
             const grid = document.getElementById('juzSelectorGrid');
@@ -2251,22 +2412,23 @@
             });
         }
 
-        async function fetchJuzVerses(juzNum) {
-            if (juzVersesCache[juzNum]) return juzVersesCache[juzNum];
+        async function fetchJuzVerses(juzNum, faEdition = currentJuzFaEdition) {
+            const cacheKey = `${juzNum}_${faEdition}`;
+            if (juzVersesCache[cacheKey]) return juzVersesCache[cacheKey];
 
             const fallbackList = buildFallbackVersesForJuz(juzNum);
             try {
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 3200);
+                const timer = setTimeout(() => controller.abort(), 3500);
                 const [arRes, faRes, deRes] = await Promise.all([
                     fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/quran-uthmani`, { signal: controller.signal }),
-                    fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/fa.fooladvand`, { signal: controller.signal }),
+                    fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/${faEdition}`, { signal: controller.signal }),
                     fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/de.aburida`, { signal: controller.signal })
                 ]);
                 clearTimeout(timer);
 
                 if (!arRes.ok || !faRes.ok || !deRes.ok) {
-                    juzVersesCache[juzNum] = fallbackList;
+                    juzVersesCache[cacheKey] = fallbackList;
                     return fallbackList;
                 }
 
@@ -2276,11 +2438,11 @@
                 const deAyahs = deJson?.data?.ayahs || [];
 
                 if (!arAyahs.length) {
-                    juzVersesCache[juzNum] = fallbackList;
+                    juzVersesCache[cacheKey] = fallbackList;
                     return fallbackList;
                 }
 
-                const combined = arAyahs.slice(0, 12).map((a, idx) => ({
+                const combined = arAyahs.map((a, idx) => ({
                     numberInSurah: a.numberInSurah,
                     globalNumber: a.number,
                     surahName: a.surah?.name || '',
@@ -2289,12 +2451,18 @@
                     de: deAyahs[idx]?.text || fallbackList[0].de
                 }));
 
-                juzVersesCache[juzNum] = combined;
+                juzVersesCache[cacheKey] = combined;
                 return combined;
             } catch (e) {
-                juzVersesCache[juzNum] = fallbackList;
+                juzVersesCache[cacheKey] = fallbackList;
                 return fallbackList;
             }
+        }
+
+        function changeJuzFaEdition(editionCode) {
+            currentJuzFaEdition = editionCode === 'fa.makarem' ? 'fa.makarem' : 'fa.fooladvand';
+            saveAppState({ juzFaEdition: currentJuzFaEdition });
+            selectJuzNumber(currentJuzNumber, isSequentialJuzPlaying);
         }
 
         async function selectJuzNumber(juzNum, autoStartSequential = false) {
@@ -2318,12 +2486,12 @@
                     : `Lade Verse von Dschuz ${bounded} von 30...`;
             }
 
-            const verses = await fetchJuzVerses(bounded);
+            const verses = await fetchJuzVerses(bounded, currentJuzFaEdition);
             renderJuzVersesList(verses);
 
             if (metaEl) {
                 metaEl.textContent = currentLang === 'fa'
-                    ? `پاره ${bounded} از ۳۰ • ${verses.length} آیه نمایش‌داده‌شده • ادامه ترتیبی ۱ ← ۳۰`
+                    ? `پاره ${bounded} از ۳۰ • ${verses.length} آیه • ادامه ترتیبی ۱ ← ۳۰`
                     : `Dschuz ${bounded} von 30 • ${verses.length} Verse • Fortlaufend 1 ← 30`;
             }
 
@@ -2339,19 +2507,34 @@
             selectJuzNumber(nextNum, isSequentialJuzPlaying);
         }
 
+        function copyVerseByIndex(source, idx) {
+            const list = source === 'juz'
+                ? (juzVersesCache[`${currentJuzNumber}_${currentJuzFaEdition}`] || [])
+                : (surahVersesCache[`${currentSurahNumber}_${currentJuzFaEdition}`] || []);
+            const v = list[idx];
+            if (!v) return;
+            const bundle = `${v.surahName} (${v.numberInSurah})\n${v.arabic}\nفارسی: ${v.fa}\nDeutsch: ${v.de}`;
+            copyTextToClipboard(bundle);
+        }
+
         function renderJuzVersesList(verses) {
             const container = document.getElementById('juzVersesContainer');
             if (!container) return;
 
             container.innerHTML = verses.map((v, idx) => `
                 <div id="juzVerseCard-${idx}" class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2 transition">
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
                         <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">
                             ${v.surahName} • آیه ${v.numberInSurah}
                         </span>
-                        <button type="button" onclick="playJuzVerseAt(${currentJuzNumber}, ${idx}, true)" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer transition">
-                            ▶️ پخش از این آیه
-                        </button>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyVerseByIndex('juz', ${idx})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">
+                                📋 کپی
+                            </button>
+                            <button type="button" onclick="playJuzVerseAt(${currentJuzNumber}, ${idx}, true)" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer transition">
+                                ▶️ پخش از این آیه
+                            </button>
+                        </div>
                     </div>
                     <div class="font-arabic text-xl sm:text-2xl text-emerald-950 text-right">${v.arabic}</div>
                     <div class="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed">🇮🇷 ${v.fa}</div>
@@ -2370,14 +2553,6 @@
             const activeCard = document.getElementById(`juzVerseCard-${activeJuzVerseIndex}`);
             if (activeCard && isSequentialJuzPlaying) {
                 activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        }
-
-        function changeJuzReciter(reciterCode) {
-            currentJuzReciter = reciterCode || 'ar.alafasy';
-            saveAppState({ juzReciter: currentJuzReciter });
-            if (isSequentialJuzPlaying) {
-                playJuzVerseAt(currentJuzNumber, activeJuzVerseIndex, true);
             }
         }
 
@@ -2405,7 +2580,7 @@
         async function playJuzVerseAt(juzNum, verseIdx, keepSequential = true) {
             isSequentialJuzPlaying = keepSequential;
             currentJuzNumber = juzNum;
-            const verses = await fetchJuzVerses(juzNum);
+            const verses = await fetchJuzVerses(juzNum, currentJuzFaEdition);
             const safeIdx = Math.max(0, Math.min(verses.length - 1, verseIdx));
             activeJuzVerseIndex = safeIdx;
             highlightActiveJuzVerse();
@@ -2413,7 +2588,7 @@
 
             const verse = verses[safeIdx];
             const audioEl = document.getElementById('juzAudioPlayer');
-            const streamUrl = `https://cdn.islamic.network/quran/audio/128/${currentJuzReciter}/${verse.globalNumber}.mp3`;
+            const streamUrl = `https://cdn.islamic.network/quran/audio/128/${currentReciter}/${verse.globalNumber}.mp3`;
 
             const advanceToNext = () => {
                 if (!isSequentialJuzPlaying) return;
@@ -2438,6 +2613,7 @@
 
             try {
                 audioEl.src = streamUrl;
+                audioEl.playbackRate = currentPlaybackSpeed;
                 const playPromise = audioEl.play();
                 if (playPromise && typeof playPromise.then === 'function') {
                     playPromise.catch(() => {
@@ -2454,53 +2630,251 @@
         }
 
         // =====================================================================
-        // 7. ALL 114 SURAHS SYSTEM
+        // 7. ALL 114 SURAHS SYSTEM (5 RECITERS, FULL & VERSE-BY-VERSE PLAYBACK)
         // =====================================================================
-        function selectSurah(surahNum) {
+        function buildFallbackVersesForSurah(surahNum) {
             const info = ALL_114_SURAHS.find((s) => s[0] === surahNum) || ALL_114_SURAHS[0];
-            currentSurahNumber = info[0];
-            saveAppState({ surahNumber: currentSurahNumber });
+            const count = Math.min(8, info[4] || 3);
+            return Array.from({ length: count }, (_, idx) => ({
+                numberInSurah: idx + 1,
+                globalNumber: Math.min(6236, (surahNum - 1) * 35 + idx + 1),
+                surahName: info[1],
+                arabic: idx === 0 && surahNum !== 9
+                    ? 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'
+                    : `آیه ${idx + 1} از سوره ${info[1]} (${info[2]})`,
+                fa: `ترجمه آیه ${idx + 1} از سوره ${info[1]}: یاد و رحمت خداوند شامل حال مؤمنان است.`,
+                de: `Übersetzung von Vers ${idx + 1} der Sure ${info[2]}: Allahs Gnade und Rechtleitung umfassen die Gläubigen.`
+            }));
+        }
 
-            const heading = document.getElementById('activeSurahHeading');
-            const infoEl = document.getElementById('activeSurahInfo');
-            const samplesEl = document.getElementById('activeSurahSampleVerses');
+        async function fetchSurahVerses(surahNum, faEdition = currentJuzFaEdition) {
+            const cacheKey = `${surahNum}_${faEdition}`;
+            if (surahVersesCache[cacheKey]) return surahVersesCache[cacheKey];
 
-            if (heading) heading.textContent = `${info[0]}. ${info[1]} (${info[2]})`;
-            if (infoEl) infoEl.textContent = `${info[3]} • ${info[4]} آیه • ترجمه فارسی و آلمانی`;
-            if (samplesEl) {
-                samplesEl.innerHTML = `
-                    <div class="rounded-xl bg-emerald-900/70 border border-emerald-700/60 p-3 space-y-1">
-                        <div class="font-arabic text-lg text-amber-200">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-                        <div class="text-xs text-emerald-100">به نام خداوند بخشنده مهربان.</div>
-                        <div class="text-xs text-emerald-200/85" dir="ltr">Im Namen Allahs, des Allerbarmers, des Barmherzigen.</div>
-                    </div>
-                `;
+            const fallbackList = buildFallbackVersesForSurah(surahNum);
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 3500);
+                const [arRes, faRes, deRes] = await Promise.all([
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`, { signal: controller.signal }),
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/${faEdition}`, { signal: controller.signal }),
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/de.aburida`, { signal: controller.signal })
+                ]);
+                clearTimeout(timer);
+
+                if (!arRes.ok || !faRes.ok || !deRes.ok) {
+                    surahVersesCache[cacheKey] = fallbackList;
+                    return fallbackList;
+                }
+
+                const [arJson, faJson, deJson] = await Promise.all([arRes.json(), faRes.json(), deRes.json()]);
+                const arAyahs = arJson?.data?.ayahs || [];
+                const faAyahs = faJson?.data?.ayahs || [];
+                const deAyahs = deJson?.data?.ayahs || [];
+
+                if (!arAyahs.length) {
+                    surahVersesCache[cacheKey] = fallbackList;
+                    return fallbackList;
+                }
+
+                const info = ALL_114_SURAHS.find((s) => s[0] === surahNum) || ALL_114_SURAHS[0];
+                const combined = arAyahs.map((a, idx) => ({
+                    numberInSurah: a.numberInSurah,
+                    globalNumber: a.number,
+                    surahName: info[1],
+                    arabic: a.text,
+                    fa: faAyahs[idx]?.text || fallbackList[0].fa,
+                    de: deAyahs[idx]?.text || fallbackList[0].de
+                }));
+
+                surahVersesCache[cacheKey] = combined;
+                return combined;
+            } catch (e) {
+                surahVersesCache[cacheKey] = fallbackList;
+                return fallbackList;
             }
         }
 
-        function playSurahAudio(surahNum) {
+        function highlightActiveSurahVerse() {
+            const cards = document.querySelectorAll('[id^="surahVerseCard-"]');
+            cards.forEach((card, idx) => {
+                card.classList.toggle('active-verse-highlight', surahPlaybackMode === 'verses' && idx === activeSurahVerseIndex);
+            });
+            const activeCard = document.getElementById(`surahVerseCard-${activeSurahVerseIndex}`);
+            if (activeCard && surahPlaybackMode === 'verses') {
+                activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function renderSurahVersesBox(verses) {
+            const listEl = document.getElementById('activeSurahVersesList');
+            if (!listEl) return;
+
+            listEl.innerHTML = verses.map((v, idx) => `
+                <div id="surahVerseCard-${idx}" class="rounded-xl bg-emerald-900/65 border border-emerald-700/60 p-3.5 space-y-1.5 transition">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-emerald-950 text-amber-200 border border-amber-400/30">
+                            آیه ${v.numberInSurah}
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyVerseByIndex('surah', ${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-amber-100 text-xs font-bold cursor-pointer transition">
+                                📋 کپی
+                            </button>
+                            <button type="button" onclick="playSurahVerseByVerse(${currentSurahNumber}, ${idx}, true)" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold cursor-pointer transition">
+                                ▶️ پخش آیه
+                            </button>
+                        </div>
+                    </div>
+                    <div class="font-arabic text-lg sm:text-xl text-white text-right">${v.arabic}</div>
+                    <div class="text-xs sm:text-sm text-emerald-100 font-semibold">🇮🇷 ${v.fa}</div>
+                    <div class="text-xs sm:text-sm text-emerald-200/90" dir="ltr">🇩🇪 ${v.de}</div>
+                </div>
+            `).join('');
+
+            highlightActiveSurahVerse();
+        }
+
+        async function selectSurah(surahNum, autoPlayMode = null) {
             const info = ALL_114_SURAHS.find((s) => s[0] === surahNum) || ALL_114_SURAHS[0];
+            currentSurahNumber = info[0];
+            activeSurahVerseIndex = 0;
+            saveAppState({ surahNumber: currentSurahNumber });
+            renderSurahsList();
+
+            const heading = document.getElementById('activeSurahHeading');
+            const infoEl = document.getElementById('activeSurahInfo');
+            const listEl = document.getElementById('activeSurahVersesList');
+
+            if (heading) heading.textContent = `${info[0]}. ${info[1]} (${info[2]})`;
+            if (infoEl) infoEl.textContent = `${info[3]} • ${info[4]} آیه • ترجمه فارسی و آلمانی`;
+            if (listEl) {
+                listEl.innerHTML = `<div class="text-xs text-amber-200 p-2">${currentLang === 'fa' ? 'در حال بارگذاری آیات سوره...' : 'Lade Verse der Sure...'}</div>`;
+            }
+
+            const verses = await fetchSurahVerses(info[0], currentJuzFaEdition);
+            renderSurahVersesBox(verses);
+
+            if (autoPlayMode === 'full') {
+                playSurahFullAudio(info[0], isContinuousSurahChain);
+            } else if (autoPlayMode === 'verses') {
+                playSurahVerseByVerse(info[0], 0, isContinuousSurahChain);
+            }
+        }
+
+        function stepSurahBy(delta) {
+            let nextNum = currentSurahNumber + delta;
+            if (nextNum < 1) nextNum = 114;
+            if (nextNum > 114) nextNum = 1;
+            selectSurah(nextNum, surahPlaybackMode !== 'none' ? surahPlaybackMode : null);
+        }
+
+        function playSurahFullAudio(surahNum, continuousChain = true) {
+            const info = ALL_114_SURAHS.find((s) => s[0] === surahNum) || ALL_114_SURAHS[0];
+            currentSurahNumber = info[0];
+            surahPlaybackMode = 'full';
+            isContinuousSurahChain = continuousChain;
+
+            const recInfo = RECITER_INFO[currentReciter] || RECITER_INFO['ar.alafasy'];
             const padded = String(info[0]).padStart(3, '0');
             const audioEl = document.getElementById('surahAudioPlayer');
-            const url = `https://download.quranicaudio.com/quran/mishaari_rashid_al_afaasee/${padded}.mp3`;
+            const url = `https://download.quranicaudio.com/quran/${recInfo.surahFolder}/${padded}.mp3`;
+
+            const onSurahEnded = () => {
+                if (!isContinuousSurahChain || surahPlaybackMode !== 'full') return;
+                const nextNum = info[0] < 114 ? info[0] + 1 : 1;
+                selectSurah(nextNum, 'full');
+            };
 
             if (audioEl) {
+                audioEl.onended = onSurahEnded;
                 audioEl.onerror = () => {
-                    speakFallbackText(`سوره ${info[1]}`, 'ar-SA');
+                    playSurahVerseByVerse(info[0], 0, continuousChain);
                 };
                 try {
                     audioEl.src = url;
+                    audioEl.playbackRate = currentPlaybackSpeed;
                     const p = audioEl.play();
                     if (p && typeof p.catch === 'function') {
-                        p.catch(() => speakFallbackText(`سوره ${info[1]}`, 'ar-SA'));
+                        p.catch(() => playSurahVerseByVerse(info[0], 0, continuousChain));
                     }
                 } catch (e) {
-                    speakFallbackText(`سوره ${info[1]}`, 'ar-SA');
+                    playSurahVerseByVerse(info[0], 0, continuousChain);
                 }
-            } else {
-                speakFallbackText(`سوره ${info[1]}`, 'ar-SA');
             }
-            showToast(currentLang === 'fa' ? `🔊 پخش سوره ${info[1]}` : `🔊 Spiele Sure ${info[2]}`);
+
+            const recName = currentLang === 'fa' ? recInfo.nameFa : recInfo.nameDe;
+            showToast(currentLang === 'fa'
+                ? `🔊 پخش کامل سوره ${info[1]} با صدای ${recName}`
+                : `🔊 Vollständige Wiedergabe von Sure ${info[2]} (${recName})`);
+        }
+
+        async function playSurahVerseByVerse(surahNum, verseIdx = 0, continuousChain = true) {
+            const info = ALL_114_SURAHS.find((s) => s[0] === surahNum) || ALL_114_SURAHS[0];
+            currentSurahNumber = info[0];
+            surahPlaybackMode = 'verses';
+            isContinuousSurahChain = continuousChain;
+
+            const verses = await fetchSurahVerses(info[0], currentJuzFaEdition);
+            const safeIdx = Math.max(0, Math.min(verses.length - 1, verseIdx));
+            activeSurahVerseIndex = safeIdx;
+            highlightActiveSurahVerse();
+
+            const verse = verses[safeIdx];
+            const recInfo = RECITER_INFO[currentReciter] || RECITER_INFO['ar.alafasy'];
+            const paddedSurah = String(info[0]).padStart(3, '0');
+            const paddedAyah = String(verse.numberInSurah).padStart(3, '0');
+            const everyAyahUrl = `https://everyayah.com/data/${recInfo.everyAyahFolder}/${paddedSurah}${paddedAyah}.mp3`;
+            const islamicNetUrl = `https://cdn.islamic.network/quran/audio/128/${currentReciter}/${verse.globalNumber}.mp3`;
+
+            const advanceVerse = () => {
+                if (surahPlaybackMode !== 'verses') return;
+                if (safeIdx + 1 < verses.length) {
+                    playSurahVerseByVerse(info[0], safeIdx + 1, isContinuousSurahChain);
+                } else if (isContinuousSurahChain) {
+                    const nextNum = info[0] < 114 ? info[0] + 1 : 1;
+                    selectSurah(nextNum, 'verses');
+                }
+            };
+
+            const audioEl = document.getElementById('surahAudioPlayer');
+            if (!audioEl) {
+                speakFallbackText(verse.arabic, 'ar-SA', advanceVerse);
+                return;
+            }
+
+            let triedIslamicNet = false;
+            audioEl.onended = advanceVerse;
+            audioEl.onerror = () => {
+                if (surahPlaybackMode !== 'verses') return;
+                if (!triedIslamicNet) {
+                    triedIslamicNet = true;
+                    try {
+                        audioEl.src = islamicNetUrl;
+                        audioEl.playbackRate = currentPlaybackSpeed;
+                        const p2 = audioEl.play();
+                        if (p2 && typeof p2.catch === 'function') {
+                            p2.catch(() => speakFallbackText(verse.arabic, 'ar-SA', advanceVerse));
+                        }
+                        return;
+                    } catch (e) {}
+                }
+                speakFallbackText(verse.arabic, 'ar-SA', advanceVerse);
+            };
+
+            try {
+                audioEl.src = everyAyahUrl;
+                audioEl.playbackRate = currentPlaybackSpeed;
+                const p = audioEl.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => {
+                        if (surahPlaybackMode === 'verses') {
+                            speakFallbackText(verse.arabic, 'ar-SA', advanceVerse);
+                        }
+                    });
+                }
+            } catch (e) {
+                speakFallbackText(verse.arabic, 'ar-SA', advanceVerse);
+            }
         }
 
         function renderSurahsList() {
@@ -2525,7 +2899,7 @@
                             <div class="text-sm font-extrabold text-emerald-950">${s[0]}. ${s[1]}</div>
                             <div class="text-xs text-slate-600">${s[2]} • ${s[3]} • ${s[4]} آیه</div>
                         </div>
-                        <button type="button" onclick="event.stopPropagation(); selectSurah(${s[0]}); playSurahAudio(${s[0]});" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                        <button type="button" onclick="event.stopPropagation(); selectSurah(${s[0]}, 'full');" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
                             ▶️
                         </button>
                     </div>
@@ -2534,7 +2908,7 @@
         }
 
         // =====================================================================
-        // 8. SIX KALIMAS WITH PHRASE HIGHLIGHTING & AUDIO
+        // 8. SIX KALIMAS WITH PHRASE HIGHLIGHTING & SPEED
         // =====================================================================
         function clearKalimaHighlights() {
             document.querySelectorAll('[id^="kalimaPhrase-"]').forEach((el) => {
@@ -2592,6 +2966,7 @@
             });
 
             if (k.phrases.length > 1) {
+                const intervalMs = Math.round(1600 / (currentPlaybackSpeed || 1));
                 kalimaHighlightTimer = setInterval(() => {
                     step += 1;
                     if (step >= k.phrases.length) {
@@ -2600,7 +2975,7 @@
                         return;
                     }
                     highlightStep(step);
-                }, 1600);
+                }, intervalMs);
             }
         }
 
@@ -2759,12 +3134,13 @@
             });
 
             refreshInstallStatusBadge();
+            changeReciter(currentReciter);
             updateLiveClocks();
             renderPrayerTimesAndRamadan();
             renderOverviewCards();
             initJuzSelector();
             selectJuzNumber(currentJuzNumber, false);
-            renderSurahsList();
+            selectSurah(currentSurahNumber, null);
             renderSixKalimas();
             renderFiqhAndDuas();
             updateTasbihUI();
@@ -2863,9 +3239,7 @@
                 const manifestUrl = URL.createObjectURL(manifestBlob);
                 const linkEl = document.getElementById('dynamicManifestLink');
                 if (linkEl) linkEl.setAttribute('href', manifestUrl);
-            } catch (e) {
-                // Keep static data URI manifest fallback
-            }
+            } catch (e) {}
 
             try {
                 if ('serviceWorker' in navigator && window.isSecureContext) {
@@ -2881,9 +3255,7 @@
                     const swUrl = URL.createObjectURL(swBlob);
                     navigator.serviceWorker.register(swUrl).catch(() => {});
                 }
-            } catch (e) {
-                // Ignore service worker restrictions in preview/iframe contexts
-            }
+            } catch (e) {}
         }
 
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -2937,7 +3309,7 @@
                     : '🍎 Tippen Sie in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“, um die App abzulegen.');
             } else {
                 showToast(currentLang === 'fa'
-                    ? '📲 برای نصب سریع روی صفحه گوشی، از منوی مرورگر گزینه «Install app» یا «Add to Home screen» را بزنید (در حالت مستقیم مرورگر پنجره نصب خودکار باز می‌شود).'
+                    ? '📲 برای نصب سریع روی صفحه گوشی، از منوی مرورگر گزینه «Install app» یا «Add to Home screen» را بزنید.'
                     : '📲 Wählen Sie im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“, um die App auf dem Handy abzulegen.');
             }
         }
@@ -2958,11 +3330,21 @@
             tasbihTarget = Math.max(0, Number(savedState.tasbihTarget) || 33);
             tasbihDhikrIndex = Math.max(0, Math.min(TASBIH_DHIKRS.length - 1, Number(savedState.tasbihDhikrIndex) || 0));
             currentJuzNumber = Math.max(1, Math.min(30, Number(savedState.juzNumber) || 1));
-            currentJuzReciter = savedState.juzReciter || 'ar.alafasy';
+            currentJuzFaEdition = savedState.juzFaEdition === 'fa.makarem' ? 'fa.makarem' : 'fa.fooladvand';
+            currentReciter = RECITER_INFO[savedState.reciter] ? savedState.reciter : 'ar.alafasy';
+            currentPlaybackSpeed = [0.75, 1, 1.15, 1.25].includes(Number(savedState.playbackSpeed)) ? Number(savedState.playbackSpeed) : 1.0;
             currentSurahNumber = Math.max(1, Math.min(114, Number(savedState.surahNumber) || 1));
 
-            const reciterSelect = document.getElementById('juzReciterSelect');
-            if (reciterSelect) reciterSelect.value = currentJuzReciter;
+            const faSel = document.getElementById('juzFaTranslationSelect');
+            if (faSel) faSel.value = currentJuzFaEdition;
+
+            ['juzSpeedSelect', 'surahSpeedSelect', 'kalimaSpeedSelect'].forEach((id) => {
+                const sel = document.getElementById(id);
+                if (sel) sel.value = String(currentPlaybackSpeed);
+            });
+
+            bindAudioTimeLabels(document.getElementById('juzAudioPlayer'), 'juzElapsedTime', 'juzRemainingTime');
+            bindAudioTimeLabels(document.getElementById('surahAudioPlayer'), 'surahElapsedTime', 'surahRemainingTime');
 
             document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
                 btn.addEventListener('click', () => {
@@ -2974,7 +3356,6 @@
             setLanguage(currentLang);
             setTasbihTarget(tasbihTarget);
             selectTasbihDhikr(tasbihDhikrIndex);
-            selectSurah(currentSurahNumber);
             switchSection(currentSection, false);
             updateLiveClocks();
             setInterval(updateLiveClocks, 1000);
