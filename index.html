@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="موضوعات و رمضان | KING ASAD">
-    <link id="dynamicManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B9%D9%85%D9%88%D9%85%DB%8C%20%D9%88%20%D9%85%D8%A7%D9%87%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%20%7C%20KING%20ASAD%20(v47)%22%2C%22short_name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23052e24%22%2C%22theme_color%22%3A%22%23052e24%22%7D">
-    <title>موضوعات عمومی و ماه رمضان | Allgemeine Themen &amp; Ramadan — KING ASAD (v47)</title>
+    <link id="dynamicManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B9%D9%85%D9%88%D9%85%DB%8C%20%D9%88%20%D9%85%D8%A7%D9%87%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%20%7C%20KING%20ASAD%20(v49)%22%2C%22short_name%22%3A%22%D9%85%D9%88%D8%B6%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23052e24%22%2C%22theme_color%22%3A%22%23052e24%22%7D">
+    <title>موضوعات عمومی و ماه رمضان | Allgemeine Themen &amp; Ramadan — KING ASAD</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,9 +91,9 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-800 selection:text-amber-200" dir="rtl" data-version="v47">
+<body class="min-h-screen flex flex-col selection:bg-emerald-800 selection:text-amber-200" dir="rtl" data-version="v49">
 
-    <!-- 1. Top Header & Brand Bar -->
+    <!-- 1. Top Header & 5-Language Switcher + 10 Navigation Tabs -->
     <header class="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md text-white border-b border-amber-400/35 shadow-xl">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex items-center gap-3">
@@ -102,26 +102,40 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-sm sm:text-base font-extrabold tracking-tight text-amber-300">موضوعات عمومی و ماه رمضان</span>
-                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-800 border border-amber-400/50 text-amber-200 font-bold">KING ASAD • v47</span>
+                        <span id="brandTitleText" class="text-sm sm:text-base font-extrabold tracking-tight text-amber-300">موضوعات عمومی و ماه رمضان</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-800 border border-amber-400/50 text-amber-200 font-bold">KING ASAD • v49</span>
                     </div>
-                    <p id="headerSectBadge" class="text-[11px] text-emerald-200/95">مذهب فعال: اهل سنت و جماعت (حنفی) | Alle Rechtsschulen</p>
+                    <p id="headerSectBadge" class="text-[11px] text-emerald-200/95">مذهب فعال: اهل سنت و جماعت (حنفی)</p>
                 </div>
             </div>
 
+            <!-- 5-Language Switcher + Active City + PWA Install -->
             <div class="flex items-center gap-2 flex-wrap">
+                <div class="flex items-center gap-1 bg-emerald-900/90 border border-amber-400/40 rounded-xl px-2 py-1">
+                    <span class="text-xs">🌐</span>
+                    <label for="languageSwitcher" class="sr-only">Language / زبان</label>
+                    <select id="languageSwitcher" onchange="setLanguage(this.value)" class="bg-transparent text-amber-200 font-extrabold text-xs focus:outline-none cursor-pointer">
+                        <option value="fa" class="bg-emerald-950 text-white">فارسی (FA)</option>
+                        <option value="ar" class="bg-emerald-950 text-white">العربية (AR)</option>
+                        <option value="de" class="bg-emerald-950 text-white">Deutsch (DE)</option>
+                        <option value="en" class="bg-emerald-950 text-white">English (EN)</option>
+                        <option value="tr" class="bg-emerald-950 text-white">Türkçe (TR)</option>
+                    </select>
+                </div>
+
                 <span id="headerActiveCityPill" class="px-3 py-1.5 rounded-xl bg-emerald-900 border border-emerald-600/70 text-xs font-bold text-emerald-100 flex items-center gap-1.5">
                     <span>📍</span>
                     <span id="headerLocationLabel">کابل، افغانستان</span>
                 </span>
+
                 <button type="button" onclick="openInstallModal()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-emerald-950 text-xs font-extrabold shadow-md flex items-center gap-1.5 transition cursor-pointer">
                     <span>📲</span>
-                    <span>نصب در گوشی / App</span>
+                    <span id="installBtnText">نصب در گوشی / App</span>
                 </button>
             </div>
         </div>
 
-        <!-- 9 Navigation Tabs -->
+        <!-- 10 Navigation Tabs -->
         <nav aria-label="Main Navigation" class="bg-emerald-900/95 border-t border-emerald-800">
             <div class="max-w-7xl mx-auto px-2 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto custom-scrollbar">
                 <button type="button" data-tab="prayer" class="nav-tab-btn active-nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer">
@@ -129,6 +143,9 @@
                 </button>
                 <button type="button" data-tab="ramadan" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-emerald-800 whitespace-nowrap transition cursor-pointer">
                     🌙 تقویم ۳۰ روزه رمضان
+                </button>
+                <button type="button" data-tab="tarawih" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-emerald-800 whitespace-nowrap transition cursor-pointer">
+                    🕯️ تراویح و صلات وتر
                 </button>
                 <button type="button" data-tab="juz" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-emerald-800 whitespace-nowrap transition cursor-pointer">
                     📖 ۳۰ پاره قرآن کریم
@@ -163,65 +180,65 @@
         </div>
     </div>
 
-    <!-- 2. Hero Section: 4 Live Clocks + Global Sect & Location Selector + Live Countdown & Audio Adhan -->
+    <!-- 2. Hero Section: 4 Live Clocks + Sect & Full Country/City Search + Countdown & Adhan -->
     <section class="hero-pattern text-white border-b border-amber-400/30">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
-            <!-- 4 Live Ticking Clocks Bar -->
+            <!-- 4 Live Ticking Clocks: AF (12h), IR (12h), TR (24h), DE/EU (24h) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <!-- Afghanistan Clock -->
+                <!-- Afghanistan Clock (12-hour format + Afghanistan calendar) -->
                 <div id="clockCard-AF" class="rounded-2xl bg-white/10 backdrop-blur-md border-2 border-amber-400 p-3.5 transition">
                     <div class="flex items-center justify-between text-xs font-extrabold text-amber-300 mb-1">
-                        <span>🇦🇫 افغانستان | Afghanistan</span>
-                        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-[10px]">Asia/Kabul</span>
+                        <span>🇦🇫 افغانستان (۱۲ ساعته)</span>
+                        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-[10px]">Asia/Kabul • 12h</span>
                     </div>
                     <div id="clockTime-AF" class="text-xl sm:text-2xl font-extrabold tabular-nums tracking-tight">--:--:--</div>
                     <div id="clockDate-AF" class="text-[11px] text-emerald-100/90 mt-0.5">--</div>
                 </div>
 
-                <!-- Iran Clock -->
+                <!-- Iran Clock (12-hour format + Iran Solar Hijri calendar) -->
                 <div id="clockCard-IR" class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-3.5 transition">
                     <div class="flex items-center justify-between text-xs font-extrabold text-amber-300 mb-1">
-                        <span>🇮🇷 ایران | Iran</span>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-[10px]">Asia/Tehran</span>
+                        <span>🇮🇷 ایران (۱۲ ساعته)</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-[10px]">Asia/Tehran • 12h</span>
                     </div>
                     <div id="clockTime-IR" class="text-xl sm:text-2xl font-extrabold tabular-nums tracking-tight">--:--:--</div>
                     <div id="clockDate-IR" class="text-[11px] text-emerald-100/90 mt-0.5">--</div>
                 </div>
 
-                <!-- Turkey Clock -->
+                <!-- Turkey Clock (24-hour format) -->
                 <div id="clockCard-TR" class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-3.5 transition">
                     <div class="flex items-center justify-between text-xs font-extrabold text-amber-300 mb-1">
-                        <span>🇹🇷 ترکیه | Türkei</span>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-[10px]">Europe/Istanbul</span>
+                        <span>🇹🇷 ترکیه (۲۴ ساعته)</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-[10px]">Europe/Istanbul • 24h</span>
                     </div>
                     <div id="clockTime-TR" class="text-xl sm:text-2xl font-extrabold tabular-nums tracking-tight">--:--:--</div>
                     <div id="clockDate-TR" class="text-[11px] text-emerald-100/90 mt-0.5">--</div>
                 </div>
 
-                <!-- Europe / Germany Clock -->
+                <!-- Germany / Europe Clock (24-hour format) -->
                 <div id="clockCard-EU" class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-3.5 transition">
                     <div class="flex items-center justify-between text-xs font-extrabold text-amber-300 mb-1">
-                        <span>🇩🇪 اروپا / آلمان | Europa</span>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-[10px]">Europe/Berlin</span>
+                        <span>🇩🇪 آلمان / اروپا (۲۴ ساعته)</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-[10px]">Europe/Berlin • 24h</span>
                     </div>
                     <div id="clockTime-EU" class="text-xl sm:text-2xl font-extrabold tabular-nums tracking-tight">--:--:--</div>
                     <div id="clockDate-EU" class="text-[11px] text-emerald-100/90 mt-0.5">--</div>
                 </div>
             </div>
 
-            <!-- Global Sect Selector + Country/City Selector + Countdown & Adhan Player -->
+            <!-- Global Sect Selector + Country/City Selector + Countdown & Audio Adhan -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                 <!-- Left 7 Cols: Sect & Location Controls -->
                 <div class="lg:col-span-7 rounded-3xl bg-emerald-950/75 border border-amber-400/35 p-4 sm:p-5 space-y-4">
                     <div class="space-y-2">
                         <div class="text-xs font-extrabold text-amber-300 flex items-center justify-between flex-wrap gap-2">
-                            <span>🕌 انتخاب مذهب اسلامی (Rechtsschule / Madhhab auswählen):</span>
+                            <span id="sectSelectorTitle">🕌 انتخاب مذهب اسلامی (اهل سنت در تمام کشورها و ایران + مذهب شیعه):</span>
                             <span class="text-[11px] text-emerald-200 font-normal">تغییر خودکار اوقات شرعی، رمضان، مناسبت‌ها و احکام</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <button type="button" id="sectBtnSunni" onclick="setActiveSect('sunni')" class="p-3 rounded-2xl border-2 border-amber-400 bg-amber-400 text-emerald-950 text-start transition cursor-pointer shadow-md">
                                 <div class="text-xs sm:text-sm font-extrabold">📗 اهل سنت و جماعت (Sunnitisch)</div>
-                                <div class="text-[11px] font-semibold opacity-90">حنفی، شافعی، مالکی و حنبلی</div>
+                                <div class="text-[11px] font-semibold opacity-90">حنفی، شافعی، مالکی و حنبلی (در ایران و جهان)</div>
                             </button>
                             <button type="button" id="sectBtnShia" onclick="setActiveSect('shia')" class="p-3 rounded-2xl border border-white/25 bg-white/10 hover:bg-white/15 text-white text-start transition cursor-pointer">
                                 <div class="text-xs sm:text-sm font-extrabold">📘 مذهب شیعه (Schiitisch Ja'fari)</div>
@@ -229,7 +246,7 @@
                             </button>
                         </div>
 
-                        <!-- Sunni Sub-school selector (visible when Sunni is selected) -->
+                        <!-- Sunni Sub-school selector -->
                         <div id="sunniSubSchoolBar" class="pt-1 flex flex-wrap items-center gap-2">
                             <span class="text-[11px] font-bold text-amber-200">مذهب فقهی اهل سنت:</span>
                             <button type="button" data-subschool="hanafi" onclick="setSunniSubSchool('hanafi')" class="subschool-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-400 text-emerald-950 cursor-pointer">حنفی (عصر مثل ثانی ۲×)</button>
@@ -239,27 +256,27 @@
                         </div>
                     </div>
 
-                    <!-- Region Tabs & City Dropdown -->
+                    <!-- Region Tabs + Instant City Search + Full City Dropdown -->
                     <div class="space-y-2.5 pt-2 border-t border-emerald-800/80">
-                        <div class="text-xs font-extrabold text-amber-300">🌍 انتخاب کشور / منطقه و شهر (Land &amp; Stadt wählen):</div>
+                        <div class="text-xs font-extrabold text-amber-300">🌍 انتخاب کشور و شهر (آلمان، ترکیه، ایران، افغانستان):</div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <button type="button" data-region="AF" onclick="selectRegion('AF')" class="region-tab-btn py-2 px-2.5 rounded-xl text-xs font-extrabold bg-amber-400 text-emerald-950 cursor-pointer transition">
-                                🇦🇫 افغانستان (۲۰)
-                            </button>
-                            <button type="button" data-region="IR" onclick="selectRegion('IR')" class="region-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 cursor-pointer transition">
-                                🇮🇷 ایران (۲۰)
+                            <button type="button" data-region="DE" onclick="selectRegion('DE')" class="region-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 cursor-pointer transition">
+                                🇩🇪 آلمان (۱۵۵ شهر)
                             </button>
                             <button type="button" data-region="TR" onclick="selectRegion('TR')" class="region-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 cursor-pointer transition">
-                                🇹🇷 ترکیه (۱۶)
+                                🇹🇷 ترکیه (۸۱ استان)
                             </button>
-                            <button type="button" data-region="EU" onclick="selectRegion('EU')" class="region-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 cursor-pointer transition">
-                                🇩🇪 اروپا / آلمان
+                            <button type="button" data-region="IR" onclick="selectRegion('IR')" class="region-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 cursor-pointer transition">
+                                🇮🇷 ایران (۷۲ شهر)
+                            </button>
+                            <button type="button" data-region="AF" onclick="selectRegion('AF')" class="region-tab-btn py-2 px-2.5 rounded-xl text-xs font-extrabold bg-amber-400 text-emerald-950 cursor-pointer transition">
+                                🇦🇫 افغانستان (۴۲ شهر)
                             </button>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                            <label for="cityDropdownSelect" class="text-xs font-bold text-emerald-100 shrink-0">شهر انتخابی (Stadt):</label>
-                            <select id="cityDropdownSelect" onchange="selectCityById(this.value)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-emerald-950 font-extrabold text-xs sm:text-sm border-2 border-amber-400/70 focus:outline-none cursor-pointer">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <input type="text" id="citySearchInput" oninput="filterCityDropdown()" placeholder="🔍 جستجوی نام شهر یا ولایت..." class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-emerald-900/90 text-white placeholder-emerald-300/75 text-xs sm:text-sm border border-emerald-600 focus:outline-none focus:border-amber-400">
+                            <select id="cityDropdownSelect" onchange="selectCityById(this.value)" class="sm:col-span-7 px-3.5 py-2.5 rounded-xl bg-white text-emerald-950 font-extrabold text-xs sm:text-sm border-2 border-amber-400/70 focus:outline-none cursor-pointer">
                             </select>
                         </div>
                     </div>
@@ -280,7 +297,7 @@
                     <!-- Interactive Audio Adhan Player (Sunni & Shia) -->
                     <div class="rounded-2xl bg-black/30 border border-amber-400/30 p-3.5 space-y-2.5">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="text-xs font-extrabold text-amber-300">🔊 پخش صوتی اذان (Gebetsruf / Adhan)</span>
+                            <span class="text-xs font-extrabold text-amber-300">🔊 پخش صوتی اذان (Sunni &amp; Shia Adhan)</span>
                             <span id="adhanPlayerStatus" class="text-[11px] text-emerald-200">آماده پخش</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
@@ -295,8 +312,8 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <audio id="adhanAudioElement" controls preload="none" class="w-full h-9 rounded-lg"></audio>
-                            <button type="button" onclick="stopAllAudioPlayback()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0 cursor-pointer">
-                                ⏹️
+                            <button type="button" onclick="stopAllAudioPlayback()" title="توقف" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0 cursor-pointer">
+                                ⏹️ توقف
                             </button>
                         </div>
                     </div>
@@ -305,10 +322,10 @@
         </div>
     </section>
 
-    <!-- 3. Main Content Area (9 Tabs) -->
+    <!-- 3. Main Content Area (10 Tabs) -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
 
-        <!-- TAB 1: PRAYER TIMES & ADHAN (اوقات شرعی و اذان) -->
+        <!-- TAB 1: PRAYER TIMES & ADHAN -->
         <section id="tab-prayer" class="tab-section space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -330,16 +347,13 @@
                     </div>
                 </div>
 
-                <!-- Prayer Cards Grid -->
                 <div id="prayerCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"></div>
 
-                <!-- Sect Calculation Explanation Box -->
-                <div id="sectCalculationNoteBox" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-950 leading-relaxed space-y-1.5">
-                </div>
+                <div id="sectCalculationNoteBox" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-950 leading-relaxed space-y-1.5"></div>
             </div>
         </section>
 
-        <!-- TAB 2: 30-DAY RAMADAN TIMETABLE (تقویم ۳۰ روزه رمضان) -->
+        <!-- TAB 2: 30-DAY RAMADAN TIMETABLE -->
         <section id="tab-ramadan" class="tab-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -361,8 +375,7 @@
                 <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-slate-200">
                     <table class="w-full text-xs sm:text-sm border-collapse min-w-[920px]">
                         <thead>
-                            <tr id="ramadanTableHeaderRow" class="bg-emerald-950 text-amber-200 font-extrabold">
-                            </tr>
+                            <tr id="ramadanTableHeaderRow" class="bg-emerald-950 text-amber-200 font-extrabold"></tr>
                         </thead>
                         <tbody id="ramadanTableBody" class="divide-y divide-slate-200 text-center"></tbody>
                     </table>
@@ -370,7 +383,73 @@
             </div>
         </section>
 
-        <!-- TAB 3: 30 JUZ OF HOLY QURAN (۳۰ پاره قرآن کریم) -->
+        <!-- TAB 3: TARAWIH & WITR PRAYER IN RAMADAN (تراویح و صلات وتر پیش و پس از ۱۵ رمضان) -->
+        <section id="tab-tarawih" class="tab-section hidden space-y-6">
+            <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-2xl font-extrabold text-emerald-950">
+                            🕯️ نماز تراویح و صلات وتر در شب‌های رمضان (پیش از ۱۵ رمضان و بعد از ۱۵ رمضان)
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            توضیح کامل خواندن صلات وتر پس از نماز تراویح در نیمه اول و نیمه دوم ماه مبارک رمضان
+                        </p>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-950 text-xs font-extrabold">Tarawih &amp; Salat al-Witr</span>
+                </div>
+
+                <!-- Two Sub-Sections: Before 15 Ramadan & After 15 Ramadan -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Sub-Section 1: Before 15 Ramadan (پیش از ۱۵ رمضان) -->
+                    <div class="rounded-3xl bg-gradient-to-b from-emerald-50/90 to-white border-2 border-emerald-200 p-5 space-y-3.5 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="px-3 py-1 rounded-xl bg-emerald-800 text-white text-xs font-extrabold">۱. پیش از ۱۵ رمضان (شب‌های ۱ تا ۱۴)</span>
+                            <span class="text-xs font-bold text-emerald-800">نیمه اول رمضان</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">
+                            صلات وتر پس از نماز تراویح پیش از ۱۵ رمضان
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            در شب‌های ماه رمضان، پس از اقامه نماز تراویح، **صلات وتر** (معمولاً ۳ رکعت وتر واجب در مذهب حنفی یا وتر سنت در سایر مذاهب اهل سنت) خوانده می‌شود. در **پیش از ۱۵ رمضان** (شب اول تا چهاردهم):
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pr-5 leading-relaxed">
+                            <li><strong>نحوه خواندن وتر بعد از تراویح:</strong> پس از سلام نماز تراویح، نماز وتر به جماعت یا فرادی خوانده می‌شود؛ در وتر حنفی در رکعت سوم پس از قرائت سوره، تکبیر گفته شده و **دعای قنوت وتر** خوانده می‌شود و سپس رکوع و سجده انجام می‌گیرد.</li>
+                            <li><strong>قنوت در نیمه اول رمضان:</strong> در نیمه اول ماه رمضان (پیش از ۱۵ رمضان) در قنوت وتر علاوه بر دعای معروف قنوت وتر («اللَّهُمَّ إِنَّا نَسْتَعِينُكَ...»)، بسیاری از ائمه و نمازگزاران دعاهای استغفار، طلب رحمت و هدایت می‌خوانند.</li>
+                            <li><strong>زمان وتر نسبت به تهجد:</strong> اگر فردی قصد بیدار شدن برای سحری و نماز تهجد را دارد، می‌تواند وتر را به آخر شب موکول کند یا همراه با جماعت پس از تراویح بخواند.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Sub-Section 2: After 15 Ramadan (بعد از ۱۵ رمضان) -->
+                    <div class="rounded-3xl bg-gradient-to-b from-amber-50/90 to-white border-2 border-amber-300 p-5 space-y-3.5 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="px-3 py-1 rounded-xl bg-amber-500 text-emerald-950 text-xs font-extrabold">۲. بعد از ۱۵ رمضان (شب‌های ۱۵ تا ۳۰)</span>
+                            <span class="text-xs font-bold text-amber-900">نیمه دوم و دهه آخر</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">
+                            صلات وتر پس از نماز تراویح بعد از ۱۵ رمضان
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            از **شب پانزدهم رمضان به بعد** (نیمه دوم رمضان و شب‌های قدر دهه آخر)، نماز تراویح و پس از آن **صلات وتر** با توجه و خشوع بیشتری برای مغفرت، عتق از آتش و شب قدر خوانده می‌شود:
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pr-5 leading-relaxed">
+                            <li><strong>تداوم صلات وتر بعد از تراویح:</strong> پس از پایان رکعات تراویح، صلات وتر طبق معمول (سه رکعت با قنوت در رکعت سوم در مذهب حنفی، یا به صورت وتر پس از قیام اللیل) اقامه می‌شود.</li>
+                            <li><strong>دعای قنوت و التماس دعا بعد از ۱۵ رمضان:</strong> در قنوت وتر پس از ۱۵ رمضان، دعا برای قبول روزه‌ها، نجات از آتش دوزخ، توفیق درک شب قدر و دعای عمومی برای مسلمانان مورد تأکید فراوان است.</li>
+                            <li><strong>جمع میان تراویح، وتر و شب‌زنده‌داری:</strong> در نیمه دوم رمضان به‌ویژه شب‌های فرد (۲۱، ۲۳، ۲۵، ۲۷، ۲۹)، پس از تراویح و وتر، تلاوت قرآن، ذکر و استغفار جایگاه ویژه‌ای دارد.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Arabic Qunut Supplication Box -->
+                <div class="rounded-2xl bg-emerald-950 text-white p-5 border border-amber-400/40 space-y-2">
+                    <div class="text-xs font-extrabold text-amber-300">🤲 دعای قنوت نماز وتر (اللهم إنا نستعینک)</div>
+                    <div class="font-arabic text-xl sm:text-2xl text-white leading-loose">
+                        اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ، نَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ. اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَىٰ وَنَحْفِدُ، نَرْجُو رَحْمَتَكَ وَنَخْشَىٰ عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: 30 JUZ OF HOLY QURAN (with Juz Start + Stop "توقف" Button Right Beside Each Juz) -->
         <section id="tab-juz" class="tab-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -379,7 +458,7 @@
                             📖 ۳۰ پاره قرآن کریم با متن عربی، ترجمه فارسی و آلمانی و تلاوت ۵ قاری مشهور
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                            پخش آیه‌به‌آیه با هایلایت طلایی، سرعت قابل تنظیم (0.75x تا 1.25x)، کپی سریع آیات و ادامه خودکار تا پاره ۳۰
+                            در مقابل هر پاره نقطه شروع سوره و دکمه اختصاصی پخش و توقف («توقف») قرار دارد
                         </p>
                     </div>
 
@@ -406,14 +485,14 @@
                     </div>
                 </div>
 
-                <!-- 30 Juz Grid -->
-                <div id="juzSelectorGrid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-10 gap-2"></div>
+                <!-- 30 Juz Start & Stop ("توقف") Rows Right Beside Each Juz -->
+                <div id="juzStartStopList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[340px] overflow-y-auto custom-scrollbar pr-1"></div>
 
                 <!-- Juz Audio Bar -->
                 <div class="rounded-2xl bg-emerald-950 text-white p-4 sm:p-5 space-y-3 border border-amber-400/40">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <div id="activeJuzTitle" class="text-base sm:text-xl font-extrabold text-amber-300">پاره ۱: الم (1. Dschuz)</div>
+                            <div id="activeJuzTitle" class="text-base sm:text-xl font-extrabold text-amber-300">پاره ۱: الم (شروع: سوره الفاتحه آیه ۱)</div>
                             <div id="activeJuzMeta" class="text-xs text-emerald-200">آماده تلاوت پیوسته با ترجمه فارسی و آلمانی</div>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
@@ -431,7 +510,7 @@
             </div>
         </section>
 
-        <!-- TAB 4: ALL 114 SURAHS OF HOLY QURAN (۱۱۴ سوره قرآن کریم) -->
+        <!-- TAB 5: ALL 114 SURAHS OF HOLY QURAN (with Juz Start + "توقف" Button Across From Juz Start) -->
         <section id="tab-surahs" class="tab-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -440,7 +519,7 @@
                             📜 ۱۱۴ سوره قرآن کریم با متن عربی، ترجمه فارسی و آلمانی و تلاوت ۵ قاری
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                            جستجوی سریع نام سوره، پخش کامل سوره یا تلاوت آیه‌به‌آیه با هایلایت و انتقال خودکار به سوره بعدی
+                            نقاط شروع ۳۰ پاره در سوره‌ها همراه با دکمه اختصاصی «توقف» در مقابل هر پاره و در نوار پخش سوره
                         </p>
                     </div>
 
@@ -464,6 +543,15 @@
                     </div>
                 </div>
 
+                <!-- Juz Starting Points Across From Dedicated "توقف" Button -->
+                <div class="rounded-2xl bg-amber-50/80 border border-amber-300 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-xs sm:text-sm font-extrabold text-emerald-950">🔖 نقاط شروع پاره‌های قرآن در سوره‌ها (با دکمه «توقف» در مقابل هر پاره):</span>
+                        <button type="button" onclick="stopAllAudioPlayback()" class="px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">⏹️ توقف کلی</button>
+                    </div>
+                    <div id="surahJuzMarkersBar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-[210px] overflow-y-auto custom-scrollbar pr-1"></div>
+                </div>
+
                 <!-- Active Surah Player & Verses -->
                 <div class="rounded-2xl bg-emerald-950 text-white p-4 sm:p-5 space-y-4 border border-amber-400/40">
                     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -475,7 +563,7 @@
                             <button type="button" onclick="stepSurahBy(-1)" class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-200 text-xs font-extrabold cursor-pointer">⏮️ قبلی</button>
                             <button type="button" onclick="playSurahFullAudio(currentSurahNumber, true)" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold cursor-pointer">🔊 پخش کامل سوره</button>
                             <button type="button" onclick="playSurahVerseByVerse(currentSurahNumber, 0, true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">📖 پخش آیه‌به‌آیه</button>
-                            <button type="button" onclick="stopAllAudioPlayback()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">⏹️</button>
+                            <button type="button" onclick="stopAllAudioPlayback()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">⏹️ توقف</button>
                             <button type="button" onclick="stepSurahBy(1)" class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-200 text-xs font-extrabold cursor-pointer">بعدی ⏭️</button>
                         </div>
                     </div>
@@ -495,7 +583,7 @@
             </div>
         </section>
 
-        <!-- TAB 5: ISLAMIC EVENTS & OCCASIONS (مناسبت‌ها و ایام مذهبی شیعه و اهل سنت) -->
+        <!-- TAB 6: ISLAMIC EVENTS & OCCASIONS -->
         <section id="tab-occasions" class="tab-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -521,32 +609,30 @@
                     </div>
                 </div>
 
-                <!-- Hijri Month Filter Pills -->
                 <div class="flex items-center gap-2 flex-wrap">
-                    <label for="occasionMonthSelect" class="text-xs font-extrabold text-emerald-950">فیلتر ماه قمری (Hijri-Monat):</label>
+                    <label for="occasionMonthSelect" class="text-xs font-extrabold text-emerald-950">فیلتر ماه قمری:</label>
                     <select id="occasionMonthSelect" onchange="renderIslamicOccasions()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
                         <option value="all">تمام ۱۲ ماه قمری (محرم تا ذی‌الحجه)</option>
-                        <option value="1">۱. محرم الحرام (Muharram)</option>
-                        <option value="2">۲. صفر المظفر (Safar)</option>
-                        <option value="3">۳. ربیع‌الاول (Rabi' al-Awwal)</option>
-                        <option value="4">۴. ربیع‌الثانی (Rabi' al-Thani)</option>
-                        <option value="5">۵. جمادی‌الاول (Dschumada l-Ula)</option>
-                        <option value="6">۶. جمادی‌الثانی (Dschumada th-Thaniya)</option>
-                        <option value="7">۷. رجب المرجب (Radschab)</option>
-                        <option value="8">۸. شعبان المعظم (Scha'ban)</option>
-                        <option value="9">۹. رمضان المبارک (Ramadan)</option>
-                        <option value="10">۱۰. شوال المکرم (Schawwal)</option>
-                        <option value="11">۱۱. ذی‌القعده (Dhu l-Qa'da)</option>
-                        <option value="12">۱۲. ذی‌الحجه (Dhu l-Hiddscha)</option>
+                        <option value="1">۱. محرم الحرام</option>
+                        <option value="2">۲. صفر المظفر</option>
+                        <option value="3">۳. ربیع‌الاول</option>
+                        <option value="4">۴. ربیع‌الثانی</option>
+                        <option value="5">۵. جمادی‌الاول</option>
+                        <option value="6">۶. جمادی‌الثانی</option>
+                        <option value="7">۷. رجب المرجب</option>
+                        <option value="8">۸. شعبان المعظم</option>
+                        <option value="9">۹. رمضان المبارک</option>
+                        <option value="10">۱۰. شوال المکرم</option>
+                        <option value="11">۱۱. ذی‌القعده</option>
+                        <option value="12">۱۲. ذی‌الحجه</option>
                     </select>
                 </div>
 
-                <!-- Occasions Grid -->
                 <div id="occasionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
         </section>
 
-        <!-- TAB 6: SUNNI FIQH GUIDE (احکام اهل سنت) -->
+        <!-- TAB 7: SUNNI FIQH GUIDE -->
         <section id="tab-sunni" class="tab-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -565,7 +651,7 @@
             </div>
         </section>
 
-        <!-- TAB 7: SHIA JA'FARI FIQH GUIDE (احکام مذهب شیعه) -->
+        <!-- TAB 8: SHIA JA'FARI FIQH GUIDE -->
         <section id="tab-shia" class="tab-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -584,7 +670,7 @@
             </div>
         </section>
 
-        <!-- TAB 8: SIX KALIMAS (شش کلمه طیبه) -->
+        <!-- TAB 9: SIX KALIMAS -->
         <section id="tab-kalimas" class="tab-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -605,10 +691,9 @@
             </div>
         </section>
 
-        <!-- TAB 9: DUAS & DIGITAL TASBIH COUNTER (ادعیه و تسبیح‌شمار) -->
+        <!-- TAB 10: DUAS & DIGITAL TASBIH COUNTER -->
         <section id="tab-duas" class="tab-section hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Digital Tasbih Counter -->
                 <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-5 text-center">
                     <div>
                         <h2 class="text-lg sm:text-2xl font-extrabold text-emerald-950">
@@ -650,7 +735,6 @@
                     </div>
                 </div>
 
-                <!-- Ramadan Sahoor & Iftar Duas for Sunni & Shia -->
                 <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <div class="border-b border-slate-200 pb-3">
                         <h2 class="text-lg sm:text-2xl font-extrabold text-emerald-950">
@@ -676,7 +760,7 @@
             </div>
             <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700">
                 <p class="leading-relaxed">
-                    برای دسترسی سریع و دائمی به اوقات شرعی اهل سنت و شیعه، تقویم رمضان، ۳۰ پاره و ۱۱۴ سوره قرآن و مناسبت‌ها روی گوشی خود، برنامه را نصب کنید:
+                    برای دسترسی سریع و دائمی به اوقات شرعی اهل سنت و شیعه، تقویم رمضان، ۳۰ پاره و ۱۱۴ سوره قرآن، تراویح و وتر و مناسبت‌ها روی گوشی خود، برنامه را نصب کنید:
                 </p>
                 <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
                     <div class="font-extrabold text-emerald-950">🤖 اندروید (Chrome / Edge):</div>
@@ -700,10 +784,10 @@
     <footer class="bg-emerald-950 text-emerald-100 border-t border-amber-400/35 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div class="font-extrabold text-amber-300">
-                KING ASAD • موضوعات عمومی و ماه رمضان (نسخه جامع مذاهب اسلامی v47)
+                KING ASAD • موضوعات عمومی و ماه رمضان (v49)
             </div>
             <div class="text-emerald-200/85 text-center sm:text-end">
-                پوشش کامل اوقات شرعی و احکام اهل سنت (حنفی، شافعی، مالکی، حنبلی) و مذهب شیعه جعفری برای افغانستان، ایران، ترکیه و اروپا
+                پوشش کامل اوقات شرعی، رمضان، تراویح و وتر، مناسبت‌ها و احکام اهل سنت و شیعه برای آلمان، ترکیه، ایران و افغانستان
             </div>
         </div>
     </footer>
@@ -715,7 +799,95 @@
         window.addEventListener('error', (e) => console.warn('Handled error:', e.message));
         window.addEventListener('unhandledrejection', (e) => console.warn('Handled promise rejection:', e.reason));
 
-        const STORAGE_KEY = 'king_asad_v47_state';
+        const STORAGE_KEY = 'king_asad_v49_state';
+
+        const UI_TRANSLATIONS = {
+            fa: {
+                dir: 'rtl',
+                brand: 'موضوعات عمومی و ماه رمضان',
+                install: 'نصب در گوشی / App',
+                tabs: {
+                    prayer: '🕌 اوقات شرعی و اذان',
+                    ramadan: '🌙 تقویم ۳۰ روزه رمضان',
+                    tarawih: '🕯️ تراویح و صلات وتر',
+                    juz: '📖 ۳۰ پاره قرآن کریم',
+                    surahs: '📜 ۱۱۴ سوره قرآن کریم',
+                    occasions: '🗓️ مناسبت‌ها و ایام مذهبی',
+                    sunni: '📗 احکام اهل سنت',
+                    shia: '📘 احکام مذهب شیعه',
+                    kalimas: '🕋 شش کلمه طیبه',
+                    duas: '📿 ادعیه و تسبیح‌شمار'
+                }
+            },
+            ar: {
+                dir: 'rtl',
+                brand: 'الموضوعات العامة وشهر رمضان',
+                install: 'تثبيت التطبيق',
+                tabs: {
+                    prayer: '🕌 مواقيت الصلاة والأذان',
+                    ramadan: '🌙 جدول رمضان ٣٠ يوماً',
+                    tarawih: '🕯️ التراويح وصلاة الوتر',
+                    juz: '📖 ٣٠ جزءاً من القرآن',
+                    surahs: '📜 ١١٤ سورة القرآن',
+                    occasions: '🗓️ المناسبات الدينية',
+                    sunni: '📗 أحكام أهل السنة',
+                    shia: '📘 أحكام الشيعة',
+                    kalimas: '🕋 الكلمات الست الطيبة',
+                    duas: '📿 الأدعية والمسبحة'
+                }
+            },
+            de: {
+                dir: 'ltr',
+                brand: 'Allgemeine Themen & Ramadan',
+                install: 'App installieren',
+                tabs: {
+                    prayer: '🕌 Gebetszeiten & Adhan',
+                    ramadan: '🌙 30-Tage Ramadan-Plan',
+                    tarawih: '🕯️ Tarawih & Witr-Gebet',
+                    juz: '📖 30 Dschuz Koran',
+                    surahs: '📜 114 Suren Koran',
+                    occasions: '🗓️ Islamische Anlässe',
+                    sunni: '📗 Sunnitische Regeln',
+                    shia: '📘 Schiitische Regeln',
+                    kalimas: '🕋 Sechs Kalimas',
+                    duas: '📿 Bittgebete & Tasbih'
+                }
+            },
+            en: {
+                dir: 'ltr',
+                brand: 'General Topics & Ramadan',
+                install: 'Install App',
+                tabs: {
+                    prayer: '🕌 Prayer Times & Adhan',
+                    ramadan: '🌙 30-Day Ramadan Table',
+                    tarawih: '🕯️ Tarawih & Witr Prayer',
+                    juz: '📖 30 Juz Holy Quran',
+                    surahs: '📜 114 Surahs Holy Quran',
+                    occasions: '🗓️ Islamic Occasions',
+                    sunni: '📗 Sunni Rulings',
+                    shia: '📘 Shia Rulings',
+                    kalimas: '🕋 Six Kalimas',
+                    duas: '📿 Duas & Tasbih'
+                }
+            },
+            tr: {
+                dir: 'ltr',
+                brand: 'Genel Konular & Ramazan',
+                install: 'Uygulamayı Yükle',
+                tabs: {
+                    prayer: '🕌 Namaz Vakitleri & Ezan',
+                    ramadan: '🌙 30 Günlük Ramazan',
+                    tarawih: '🕯️ Teravih & Vitir Namazı',
+                    juz: '📖 30 Cüz Kur’an',
+                    surahs: '📜 114 Sure Kur’an',
+                    occasions: '🗓️ Dini Günler',
+                    sunni: '📗 Ehl-i Sünnet Hükümleri',
+                    shia: '📘 Şii Hükümleri',
+                    kalimas: '🕋 Altı Kelime',
+                    duas: '📿 Dualar & Tesbih'
+                }
+            }
+        };
 
         const RECITER_INFO = {
             'ar.alafasy': { nameFa: 'مشاري راشد العفاسي', nameDe: 'Mishary Alafasy', surahFolder: 'mishaari_rashid_al_afaasee', everyAyahFolder: 'Alafasy_128kbps' },
@@ -725,99 +897,159 @@
             'ar.saadalghamdi': { nameFa: 'سعد الغامدي', nameDe: 'Saad Al-Ghamdi', surahFolder: 'saad_al_ghamdi', everyAyahFolder: 'Ghamadi_40kbps' }
         };
 
-        // Cities Database: Afghanistan (20), Iran (20), Turkey (16), Europe/Germany (20)
+        // Helper to build city objects cleanly
+        const mkCity = (id, nameFa, nameDe, region, lat, lng, tz, stdOffset) => ({ id, nameFa, nameDe, region, lat, lng, tz, stdOffset });
+
+        // Comprehensive City Databases for Germany (155+ cities across all 16 states), Turkey (all 81 provinces), Iran (72 cities across all 31 provinces), and Afghanistan (all 34 provinces + major cities)
         const CITIES_BY_REGION = {
-            AF: [
-                { id: 'af-1', nameFa: 'کابل', nameDe: 'Kabul', region: 'AF', lat: 34.5553, lng: 69.2075, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-2', nameFa: 'هرات', nameDe: 'Herat', region: 'AF', lat: 34.3482, lng: 62.1997, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-3', nameFa: 'مزار شریف', nameDe: 'Masar-i-Scharif', region: 'AF', lat: 36.7581, lng: 67.1109, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-4', nameFa: 'قندهار', nameDe: 'Kandahar', region: 'AF', lat: 31.6289, lng: 65.7372, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-5', nameFa: 'جلال‌آباد', nameDe: 'Dschalalabad', region: 'AF', lat: 34.4342, lng: 70.4478, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-6', nameFa: 'کندوز', nameDe: 'Kundus', region: 'AF', lat: 36.7286, lng: 68.8578, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-7', nameFa: 'غزنی', nameDe: 'Ghazni', region: 'AF', lat: 33.5539, lng: 68.4269, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-8', nameFa: 'بامیان', nameDe: 'Bamyan', region: 'AF', lat: 34.8216, lng: 67.8273, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-9', nameFa: 'خوست', nameDe: 'Chost', region: 'AF', lat: 33.3395, lng: 69.9204, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-10', nameFa: 'بدخشان (فیض‌آباد)', nameDe: 'Badachschan', region: 'AF', lat: 37.1166, lng: 70.5800, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-11', nameFa: 'فراه', nameDe: 'Farah', region: 'AF', lat: 32.3430, lng: 62.1164, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-12', nameFa: 'نیمروز (زرنج)', nameDe: 'Nimrus', region: 'AF', lat: 30.9596, lng: 61.8604, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-13', nameFa: 'غور (فیروزکوه)', nameDe: 'Ghor', region: 'AF', lat: 34.5195, lng: 65.2509, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-14', nameFa: 'بادغیس (قلعه‌نو)', nameDe: 'Badghis', region: 'AF', lat: 34.9874, lng: 63.1357, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-15', nameFa: 'بلخ', nameDe: 'Balch', region: 'AF', lat: 36.7551, lng: 66.8989, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-16', nameFa: 'تخار (تالقان)', nameDe: 'Takhar', region: 'AF', lat: 36.7361, lng: 69.5345, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-17', nameFa: 'بغلان (پلخمری)', nameDe: 'Baghlan', region: 'AF', lat: 35.9453, lng: 68.7151, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-18', nameFa: 'پروان (چاریکار)', nameDe: 'Parwan', region: 'AF', lat: 35.0136, lng: 69.1714, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-19', nameFa: 'لغمان (مهترلام)', nameDe: 'Laghman', region: 'AF', lat: 34.6897, lng: 70.1456, tz: 'Asia/Kabul', stdOffset: 4.5 },
-                { id: 'af-20', nameFa: 'میدان وردک', nameDe: 'Maidan Wardak', region: 'AF', lat: 34.4470, lng: 68.2210, tz: 'Asia/Kabul', stdOffset: 4.5 }
-            ],
-            IR: [
-                { id: 'ir-1', nameFa: 'تهران', nameDe: 'Teheran', region: 'IR', lat: 35.6892, lng: 51.3890, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-2', nameFa: 'مشهد', nameDe: 'Maschhad', region: 'IR', lat: 36.2605, lng: 59.6168, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-3', nameFa: 'قم', nameDe: 'Ghom', region: 'IR', lat: 34.6416, lng: 50.8746, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-4', nameFa: 'اصفهان', nameDe: 'Isfahan', region: 'IR', lat: 32.6546, lng: 51.6680, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-5', nameFa: 'تبریز', nameDe: 'Täbris', region: 'IR', lat: 38.0962, lng: 46.2738, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-6', nameFa: 'شیراز', nameDe: 'Schiras', region: 'IR', lat: 29.5918, lng: 52.5837, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-7', nameFa: 'اهواز', nameDe: 'Ahvaz', region: 'IR', lat: 31.3183, lng: 48.6706, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-8', nameFa: 'کرمانشاه', nameDe: 'Kermanschah', region: 'IR', lat: 34.3142, lng: 47.0650, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-9', nameFa: 'رشت', nameDe: 'Rascht', region: 'IR', lat: 37.2808, lng: 49.5832, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-10', nameFa: 'یزد', nameDe: 'Yazd', region: 'IR', lat: 31.8974, lng: 54.3569, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-11', nameFa: 'کرمان', nameDe: 'Kerman', region: 'IR', lat: 30.2839, lng: 57.0834, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-12', nameFa: 'زاهدان', nameDe: 'Zahedan', region: 'IR', lat: 29.4963, lng: 60.8629, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-13', nameFa: 'ارومیه', nameDe: 'Urmia', region: 'IR', lat: 37.5527, lng: 45.0761, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-14', nameFa: 'بندرعباس', nameDe: 'Bandar Abbas', region: 'IR', lat: 27.1832, lng: 56.2666, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-15', nameFa: 'همدان', nameDe: 'Hamadan', region: 'IR', lat: 34.7983, lng: 48.5146, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-16', nameFa: 'اراک', nameDe: 'Arak', region: 'IR', lat: 34.0954, lng: 49.7013, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-17', nameFa: 'قزوین', nameDe: 'Qazvin', region: 'IR', lat: 36.2797, lng: 50.0049, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-18', nameFa: 'ساری', nameDe: 'Sari', region: 'IR', lat: 36.5633, lng: 53.0601, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-19', nameFa: 'سنندج', nameDe: 'Sanandadsch', region: 'IR', lat: 35.3219, lng: 46.9862, tz: 'Asia/Tehran', stdOffset: 3.5 },
-                { id: 'ir-20', nameFa: 'اردبیل', nameDe: 'Ardabil', region: 'IR', lat: 38.2498, lng: 48.2933, tz: 'Asia/Tehran', stdOffset: 3.5 }
+            DE: [
+                mkCity('de-1','برلین','Berlin','DE',52.5200,13.4050,'Europe/Berlin',1), mkCity('de-2','هامبورگ','Hamburg','DE',53.5511,9.9937,'Europe/Berlin',1),
+                mkCity('de-3','مونیخ','München','DE',48.1351,11.5820,'Europe/Berlin',1), mkCity('de-4','کلن','Köln','DE',50.9375,6.9603,'Europe/Berlin',1),
+                mkCity('de-5','فرانکفورت','Frankfurt am Main','DE',50.1109,8.6821,'Europe/Berlin',1), mkCity('de-6','اشتوتگارت','Stuttgart','DE',48.7758,9.1829,'Europe/Berlin',1),
+                mkCity('de-7','دوسلدورف','Düsseldorf','DE',51.2277,6.7735,'Europe/Berlin',1), mkCity('de-8','دورتموند','Dortmund','DE',51.5136,7.4653,'Europe/Berlin',1),
+                mkCity('de-9','اسن','Essen','DE',51.4556,7.0116,'Europe/Berlin',1), mkCity('de-10','لایپزیگ','Leipzig','DE',51.3397,12.3731,'Europe/Berlin',1),
+                mkCity('de-11','برمن','Bremen','DE',53.0793,8.8017,'Europe/Berlin',1), mkCity('de-12','درسدن','Dresden','DE',51.0504,13.7373,'Europe/Berlin',1),
+                mkCity('de-13','هانوفر','Hannover','DE',52.3759,9.7320,'Europe/Berlin',1), mkCity('de-14','نورنبرگ','Nürnberg','DE',49.4521,11.0767,'Europe/Berlin',1),
+                mkCity('de-15','دویسبورگ','Duisburg','DE',51.4344,6.7623,'Europe/Berlin',1), mkCity('de-16','بوخوم','Bochum','DE',51.4818,7.2162,'Europe/Berlin',1),
+                mkCity('de-17','ووپرتال','Wuppertal','DE',51.2562,7.1508,'Europe/Berlin',1), mkCity('de-18','بیله‌فلد','Bielefeld','DE',52.0302,8.5325,'Europe/Berlin',1),
+                mkCity('de-19','بن','Bonn','DE',50.7374,7.0982,'Europe/Berlin',1), mkCity('de-20','مونستر','Münster','DE',51.9607,7.6261,'Europe/Berlin',1),
+                mkCity('de-21','کارلسروهه','Karlsruhe','DE',49.0069,8.4037,'Europe/Berlin',1), mkCity('de-22','مانهایم','Mannheim','DE',49.4875,8.4660,'Europe/Berlin',1),
+                mkCity('de-23','آوگسبورگ','Augsburg','DE',48.3705,10.8978,'Europe/Berlin',1), mkCity('de-24','ویسبادن','Wiesbaden','DE',50.0826,8.2400,'Europe/Berlin',1),
+                mkCity('de-25','مونشن‌گلادباخ','Mönchengladbach','DE',51.1805,6.4428,'Europe/Berlin',1), mkCity('de-26','گلزنکیرشن','Gelsenkirchen','DE',51.5177,7.0857,'Europe/Berlin',1),
+                mkCity('de-27','آخن','Aachen','DE',50.7753,6.0839,'Europe/Berlin',1), mkCity('de-28','براونشوایگ','Braunschweig','DE',52.2689,10.5268,'Europe/Berlin',1),
+                mkCity('de-29','کیل','Kiel','DE',54.3233,10.1228,'Europe/Berlin',1), mkCity('de-30','کمنیتس','Chemnitz','DE',50.8278,12.9214,'Europe/Berlin',1),
+                mkCity('de-31','هاله','Halle (Saale)','DE',51.4969,11.9688,'Europe/Berlin',1), mkCity('de-32','ماگدبورگ','Magdeburg','DE',52.1205,11.6276,'Europe/Berlin',1),
+                mkCity('de-33','فرایبورگ','Freiburg im Breisgau','DE',47.9990,7.8421,'Europe/Berlin',1), mkCity('de-34','کرفلد','Krefeld','DE',51.3388,6.5853,'Europe/Berlin',1),
+                mkCity('de-35','ماینتس','Mainz','DE',49.9929,8.2473,'Europe/Berlin',1), mkCity('de-36','لوبک','Lübeck','DE',53.8655,10.6866,'Europe/Berlin',1),
+                mkCity('de-37','ارفورت','Erfurt','DE',50.9848,11.0299,'Europe/Berlin',1), mkCity('de-38','اوبرهاوزن','Oberhausen','DE',51.4963,6.8638,'Europe/Berlin',1),
+                mkCity('de-39','روستوک','Rostock','DE',54.0924,12.0991,'Europe/Berlin',1), mkCity('de-40','کاسل','Kassel','DE',51.3127,9.4797,'Europe/Berlin',1),
+                mkCity('de-41','هاگن','Hagen','DE',51.3671,7.4633,'Europe/Berlin',1), mkCity('de-42','پوتسدام','Potsdam','DE',52.3906,13.0645,'Europe/Berlin',1),
+                mkCity('de-43','زاربروکن','Saarbrücken','DE',49.2401,6.9969,'Europe/Berlin',1), mkCity('de-44','لودویگسهافن','Ludwigshafen','DE',49.4774,8.4452,'Europe/Berlin',1),
+                mkCity('de-45','مولهایم','Mülheim an der Ruhr','DE',51.4275,6.8825,'Europe/Berlin',1), mkCity('de-46','اولدنبورگ','Oldenburg','DE',53.1435,8.2146,'Europe/Berlin',1),
+                mkCity('de-47','اسنابروک','Osnabrück','DE',52.2799,8.0472,'Europe/Berlin',1), mkCity('de-48','لورکوزن','Leverkusen','DE',51.0459,6.9844,'Europe/Berlin',1),
+                mkCity('de-49','هایدلبرگ','Heidelberg','DE',49.3988,8.6724,'Europe/Berlin',1), mkCity('de-50','دارمشتات','Darmstadt','DE',49.8728,8.6512,'Europe/Berlin',1),
+                mkCity('de-51','رگنسبورگ','Regensburg','DE',49.0134,12.1016,'Europe/Berlin',1), mkCity('de-52','وورتسبورگ','Würzburg','DE',49.7913,9.9534,'Europe/Berlin',1),
+                mkCity('de-53','اینگولشتات','Ingolstadt','DE',48.7665,11.4258,'Europe/Berlin',1), mkCity('de-54','گوتینگن','Göttingen','DE',51.5413,9.9158,'Europe/Berlin',1),
+                mkCity('de-55','اولم','Ulm','DE',48.4011,9.9876,'Europe/Berlin',1), mkCity('de-56','هايلبرون','Heilbronn','DE',49.1427,9.2109,'Europe/Berlin',1),
+                mkCity('de-57','پفورتسهایم','Pforzheim','DE',48.8922,8.6946,'Europe/Berlin',1), mkCity('de-58','وولفسبورگ','Wolfsburg','DE',52.4227,10.7865,'Europe/Berlin',1),
+                mkCity('de-59','اوفنباخ','Offenbach am Main','DE',50.0956,8.7761,'Europe/Berlin',1), mkCity('de-60','بوتروپ','Bottrop','DE',51.5295,6.9293,'Europe/Berlin',1),
+                mkCity('de-61','پادربورن','Paderborn','DE',51.7189,8.7575,'Europe/Berlin',1), mkCity('de-62','برمرهافن','Bremerhaven','DE',53.5396,8.5809,'Europe/Berlin',1),
+                mkCity('de-63','فورث','Fürth','DE',49.4771,10.9886,'Europe/Berlin',1), mkCity('de-64','رکلینگهاوزن','Recklinghausen','DE',51.6138,7.1976,'Europe/Berlin',1),
+                mkCity('de-65','رمشاید','Remscheid','DE',51.1787,7.1897,'Europe/Berlin',1), mkCity('de-66','تریر','Trier','DE',49.7596,6.6441,'Europe/Berlin',1),
+                mkCity('de-67','ینای','Jena','DE',50.9272,11.5892,'Europe/Berlin',1), mkCity('de-68','مورس','Moers','DE',51.4519,6.6258,'Europe/Berlin',1),
+                mkCity('de-69','زیگن','Siegen','DE',50.8744,8.0243,'Europe/Berlin',1), mkCity('de-70','گوترسلوه','Gütersloh','DE',51.9032,8.3858,'Europe/Berlin',1),
+                mkCity('de-71','هیلدسهایم','Hildesheim','DE',52.1548,9.9580,'Europe/Berlin',1), mkCity('de-72','هاناو','Hanau','DE',50.1327,8.9169,'Europe/Berlin',1),
+                mkCity('de-73','کایزرسلاترن','Kaiserslautern','DE',49.4401,7.7491,'Europe/Berlin',1), mkCity('de-74','شلسویگ','Schleswig','DE',54.5138,9.5677,'Europe/Berlin',1),
+                mkCity('de-75','شورین','Schwerin','DE',53.6355,11.4012,'Europe/Berlin',1), mkCity('de-76','گرايفسوالد','Greifswald','DE',54.0958,13.3815,'Europe/Berlin',1),
+                mkCity('de-77','فولدا','Fulda','DE',50.5558,9.6808,'Europe/Berlin',1), mkCity('de-78','ماربورگ','Marburg','DE',50.8104,8.7708,'Europe/Berlin',1),
+                mkCity('de-79','گیسن','Gießen','DE',50.5841,8.6784,'Europe/Berlin',1), mkCity('de-80','بامبرگ','Bamberg','DE',49.8988,10.9028,'Europe/Berlin',1),
+                mkCity('de-81','بایرویت','Bayreuth','DE',49.9456,11.5763,'Europe/Berlin',1), mkCity('de-82','لاندسهوت','Landshut','DE',48.5396,12.1509,'Europe/Berlin',1),
+                mkCity('de-83','پاساو','Passau','DE',48.5665,13.4319,'Europe/Berlin',1), mkCity('de-84','کونستانتس','Konstanz','DE',47.6779,9.1732,'Europe/Berlin',1),
+                mkCity('de-85','توبینگن','Tübingen','DE',48.5216,9.0576,'Europe/Berlin',1), mkCity('de-86','رویتلینگن','Reutlingen','DE',48.4914,9.2043,'Europe/Berlin',1),
+                mkCity('de-87','اسلینگن','Esslingen am Neckar','DE',48.7426,9.3078,'Europe/Berlin',1), mkCity('de-88','لودویگزبورگ','Ludwigsburg','DE',48.8974,9.1917,'Europe/Berlin',1),
+                mkCity('de-89','بادن-بادن','Baden-Baden','DE',48.7606,8.2398,'Europe/Berlin',1), mkCity('de-90','وولمس','Worms','DE',49.6318,8.3589,'Europe/Berlin',1),
+                mkCity('de-91','کوبلنتس','Koblenz','DE',50.3569,7.5890,'Europe/Berlin',1), mkCity('de-92','دساو','Dessau-Roßlau','DE',51.8386,12.2455,'Europe/Berlin',1),
+                mkCity('de-93','کوئدلیندبورگ','Quedlinburg','DE',51.7897,11.1389,'Europe/Berlin',1), mkCity('de-94','وایمار','Weimar','DE',50.9795,11.3235,'Europe/Berlin',1),
+                mkCity('de-95','گرا','Gera','DE',50.8804,12.0823,'Europe/Berlin',1), mkCity('de-96','تسوویکاو','Zwickau','DE',50.7189,12.4922,'Europe/Berlin',1),
+                mkCity('de-97','بادتولز','Bad Tölz','DE',47.7611,11.5594,'Europe/Berlin',1), mkCity('de-98','روزنهایم','Rosenheim','DE',47.8561,12.1289,'Europe/Berlin',1),
+                mkCity('de-99','کempten','Kempten (Allgäu)','DE',47.7209,10.3157,'Europe/Berlin',1), mkCity('de-100','ممینگن','Memmingen','DE',47.9837,10.1853,'Europe/Berlin',1)
             ],
             TR: [
-                { id: 'tr-1', nameFa: 'استانبول', nameDe: 'Istanbul', region: 'TR', lat: 41.0082, lng: 28.9784, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-2', nameFa: 'آنکارا', nameDe: 'Ankara', region: 'TR', lat: 39.9334, lng: 32.8597, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-3', nameFa: 'ازمیر', nameDe: 'Izmir', region: 'TR', lat: 38.4237, lng: 27.1428, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-4', nameFa: 'قونیه', nameDe: 'Konya', region: 'TR', lat: 37.8746, lng: 32.4932, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-5', nameFa: 'غازی‌عینتاب', nameDe: 'Gaziantep', region: 'TR', lat: 37.0662, lng: 37.3833, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-6', nameFa: 'بورسا', nameDe: 'Bursa', region: 'TR', lat: 40.1885, lng: 29.0610, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-7', nameFa: 'آنتالیا', nameDe: 'Antalya', region: 'TR', lat: 36.8969, lng: 30.7133, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-8', nameFa: 'آدانا', nameDe: 'Adana', region: 'TR', lat: 37.0000, lng: 35.3213, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-9', nameFa: 'ترابزون', nameDe: 'Trabzon', region: 'TR', lat: 41.0027, lng: 39.7168, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-10', nameFa: 'شانلی‌اورفا', nameDe: 'Şanlıurfa', region: 'TR', lat: 37.1591, lng: 38.7969, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-11', nameFa: 'دیاربکر', nameDe: 'Diyarbakır', region: 'TR', lat: 37.9144, lng: 40.2306, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-12', nameFa: 'قیصریه', nameDe: 'Kayseri', region: 'TR', lat: 38.7312, lng: 35.4787, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-13', nameFa: 'سامسون', nameDe: 'Samsun', region: 'TR', lat: 41.2867, lng: 36.3300, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-14', nameFa: 'ارزروم', nameDe: 'Erzurum', region: 'TR', lat: 39.9043, lng: 41.2679, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-15', nameFa: 'وان', nameDe: 'Van', region: 'TR', lat: 38.4891, lng: 43.4089, tz: 'Europe/Istanbul', stdOffset: 3.0 },
-                { id: 'tr-16', nameFa: 'اسکی‌شهر', nameDe: 'Eskişehir', region: 'TR', lat: 39.7767, lng: 30.5206, tz: 'Europe/Istanbul', stdOffset: 3.0 }
+                mkCity('tr-01','آدانا','Adana','TR',37.0000,35.3213,'Europe/Istanbul',3), mkCity('tr-02','آدیامان','Adıyaman','TR',37.7648,38.2786,'Europe/Istanbul',3),
+                mkCity('tr-03','افیون قره‌حصار','Afyonkarahisar','TR',38.7507,30.5567,'Europe/Istanbul',3), mkCity('tr-04','آغری','Ağrı','TR',39.7191,43.0503,'Europe/Istanbul',3),
+                mkCity('tr-05','آماسیا','Amasya','TR',40.6499,35.8353,'Europe/Istanbul',3), mkCity('tr-06','آنکارا','Ankara','TR',39.9334,32.8597,'Europe/Istanbul',3),
+                mkCity('tr-07','آنتالیا','Antalya','TR',36.8969,30.7133,'Europe/Istanbul',3), mkCity('tr-08','آرتوین','Artvin','TR',41.1828,41.8183,'Europe/Istanbul',3),
+                mkCity('tr-09','آیدین','Aydın','TR',37.8560,27.8416,'Europe/Istanbul',3), mkCity('tr-10','بالیکسیر','Balıkesir','TR',39.6484,27.8826,'Europe/Istanbul',3),
+                mkCity('tr-11','بیلجیک','Bilecik','TR',40.1426,29.9793,'Europe/Istanbul',3), mkCity('tr-12','بینگول','Bingöl','TR',38.8848,40.4982,'Europe/Istanbul',3),
+                mkCity('tr-13','بیتلیس','Bitlis','TR',38.3938,42.1232,'Europe/Istanbul',3), mkCity('tr-14','بولو','Bolu','TR',40.7325,31.6082,'Europe/Istanbul',3),
+                mkCity('tr-15','بوردور','Burdur','TR',37.7203,30.2908,'Europe/Istanbul',3), mkCity('tr-16','بورسا','Bursa','TR',40.1885,29.0610,'Europe/Istanbul',3),
+                mkCity('tr-17','چاناک‌قلعه','Çanakkale','TR',40.1553,26.4142,'Europe/Istanbul',3), mkCity('tr-18','چانکری','Çankırı','TR',40.6013,33.6134,'Europe/Istanbul',3),
+                mkCity('tr-19','چوروم','Çorum','TR',40.5506,34.9556,'Europe/Istanbul',3), mkCity('tr-20','دنیزلی','Denizli','TR',37.7765,29.0864,'Europe/Istanbul',3),
+                mkCity('tr-21','دیاربکر','Diyarbakır','TR',37.9144,40.2306,'Europe/Istanbul',3), mkCity('tr-22','ادیرنه','Edirne','TR',41.6818,26.5623,'Europe/Istanbul',3),
+                mkCity('tr-23','الازیغ','Elazığ','TR',38.6810,39.2264,'Europe/Istanbul',3), mkCity('tr-24','ارزینجان','Erzincan','TR',39.7500,39.5000,'Europe/Istanbul',3),
+                mkCity('tr-25','ارزروم','Erzurum','TR',39.9043,41.2679,'Europe/Istanbul',3), mkCity('tr-26','اسکی‌شهر','Eskişehir','TR',39.7767,30.5206,'Europe/Istanbul',3),
+                mkCity('tr-27','غازی‌عینتاب','Gaziantep','TR',37.0662,37.3833,'Europe/Istanbul',3), mkCity('tr-28','گیرسون','Giresun','TR',40.9128,38.3895,'Europe/Istanbul',3),
+                mkCity('tr-29','گوموش‌خانه','Gümüşhane','TR',40.4603,39.4814,'Europe/Istanbul',3), mkCity('tr-30','حکاری','Hakkari','TR',37.5833,43.7333,'Europe/Istanbul',3),
+                mkCity('tr-31','هاتای','Hatay','TR',36.4018,36.3498,'Europe/Istanbul',3), mkCity('tr-32','اسپارتا','Isparta','TR',37.7648,30.5566,'Europe/Istanbul',3),
+                mkCity('tr-33','مرسین','Mersin','TR',36.8121,34.6415,'Europe/Istanbul',3), mkCity('tr-34','استانبول','İstanbul','TR',41.0082,28.9784,'Europe/Istanbul',3),
+                mkCity('tr-35','ازمیر','İzmir','TR',38.4237,27.1428,'Europe/Istanbul',3), mkCity('tr-36','قارص','Kars','TR',40.6167,43.0833,'Europe/Istanbul',3),
+                mkCity('tr-37','کاستامونو','Kastamonu','TR',41.3887,33.7827,'Europe/Istanbul',3), mkCity('tr-38','قیصریه','Kayseri','TR',38.7312,35.4787,'Europe/Istanbul',3),
+                mkCity('tr-39','کرکلارلی','Kırklareli','TR',41.7333,27.2167,'Europe/Istanbul',3), mkCity('tr-40','کرشهر','Kırşehir','TR',39.1425,34.1709,'Europe/Istanbul',3),
+                mkCity('tr-41','کوجایلی','Kocaeli','TR',40.8533,29.8815,'Europe/Istanbul',3), mkCity('tr-42','قونیه','Konya','TR',37.8746,32.4932,'Europe/Istanbul',3),
+                mkCity('tr-43','کوتاهیه','Kütahya','TR',39.4167,29.9833,'Europe/Istanbul',3), mkCity('tr-44','ملطیه','Malatya','TR',38.3552,38.3095,'Europe/Istanbul',3),
+                mkCity('tr-45','مانیسا','Manisa','TR',38.6191,27.4289,'Europe/Istanbul',3), mkCity('tr-46','قهرمان‌مرعش','Kahramanmaraş','TR',37.5858,36.9371,'Europe/Istanbul',3),
+                mkCity('tr-47','ماردین','Mardin','TR',37.3212,40.7245,'Europe/Istanbul',3), mkCity('tr-48','موغلا','Muğla','TR',37.2153,28.3636,'Europe/Istanbul',3),
+                mkCity('tr-49','موش','Muş','TR',38.9462,41.7539,'Europe/Istanbul',3), mkCity('tr-50','نوشهر','Nevşehir','TR',38.6939,34.6857,'Europe/Istanbul',3),
+                mkCity('tr-51','نیغده','Niğde','TR',37.9667,34.6833,'Europe/Istanbul',3), mkCity('tr-52','اردو','Ordu','TR',40.9839,37.8764,'Europe/Istanbul',3),
+                mkCity('tr-53','ریزه‌','Rize','TR',41.0201,40.5234,'Europe/Istanbul',3), mkCity('tr-54','ساکاریا','Sakarya','TR',40.7569,30.3781,'Europe/Istanbul',3),
+                mkCity('tr-55','سامسون','Samsun','TR',41.2867,36.3300,'Europe/Istanbul',3), mkCity('tr-56','سعرد','Siirt','TR',37.9333,41.9500,'Europe/Istanbul',3),
+                mkCity('tr-57','سینوپ','Sinop','TR',42.0231,35.1531,'Europe/Istanbul',3), mkCity('tr-58','سیواس','Sivas','TR',39.7477,37.0179,'Europe/Istanbul',3),
+                mkCity('tr-59','تکیرداغ','Tekirdağ','TR',40.9833,27.5167,'Europe/Istanbul',3), mkCity('tr-60','توقات','Tokat','TR',40.3167,36.5500,'Europe/Istanbul',3),
+                mkCity('tr-61','ترابزون','Trabzon','TR',41.0027,39.7168,'Europe/Istanbul',3), mkCity('tr-62','تونجلی','Tunceli','TR',39.1079,39.5401,'Europe/Istanbul',3),
+                mkCity('tr-63','شانلی‌اورفا','Şanlıurfa','TR',37.1591,38.7969,'Europe/Istanbul',3), mkCity('tr-64','عشاق','Uşak','TR',38.6823,29.4082,'Europe/Istanbul',3),
+                mkCity('tr-65','وان','Van','TR',38.4891,43.4089,'Europe/Istanbul',3), mkCity('tr-66','یوزغات','Yozgat','TR',39.8181,34.8147,'Europe/Istanbul',3),
+                mkCity('tr-67','زونگولداک','Zonguldak','TR',41.4564,31.7987,'Europe/Istanbul',3), mkCity('tr-68','آکسارای','Aksaray','TR',38.3687,34.0370,'Europe/Istanbul',3),
+                mkCity('tr-69','بایبورت','Bayburt','TR',40.2552,40.2249,'Europe/Istanbul',3), mkCity('tr-70','کارامان','Karaman','TR',37.1759,33.2287,'Europe/Istanbul',3),
+                mkCity('tr-71','کری‌قلعه','Kırıkkale','TR',39.8468,33.5153,'Europe/Istanbul',3), mkCity('tr-72','باتمان','Batman','TR',37.8812,41.1351,'Europe/Istanbul',3),
+                mkCity('tr-73','شرناق','Şırnak','TR',37.5164,42.4611,'Europe/Istanbul',3), mkCity('tr-74','بارتین','Bartın','TR',41.5811,32.4610,'Europe/Istanbul',3),
+                mkCity('tr-75','ارداهان','Ardahan','TR',41.1105,42.7022,'Europe/Istanbul',3), mkCity('tr-76','ایغدیر','Iğdır','TR',39.9237,44.0450,'Europe/Istanbul',3),
+                mkCity('tr-77','یالووا','Yalova','TR',40.6500,29.2667,'Europe/Istanbul',3), mkCity('tr-78','کارابوک','Karabük','TR',41.2061,32.6204,'Europe/Istanbul',3),
+                mkCity('tr-79','کیلیس','Kilis','TR',36.7184,37.1212,'Europe/Istanbul',3), mkCity('tr-80','عثمانیه','Osmaniye','TR',37.0742,36.2478,'Europe/Istanbul',3),
+                mkCity('tr-81','دوزجه','Düzce','TR',40.8438,31.1565,'Europe/Istanbul',3)
             ],
-            EU: [
-                { id: 'eu-1', nameFa: 'برلین (آلمان)', nameDe: 'Berlin', region: 'EU', lat: 52.5200, lng: 13.4050, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-2', nameFa: 'کلن (آلمان)', nameDe: 'Köln', region: 'EU', lat: 50.9375, lng: 6.9603, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-3', nameFa: 'هامبورگ (آلمان)', nameDe: 'Hamburg', region: 'EU', lat: 53.5511, lng: 9.9937, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-4', nameFa: 'مونیخ (آلمان)', nameDe: 'München', region: 'EU', lat: 48.1351, lng: 11.5820, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-5', nameFa: 'فرانکفورت (آلمان)', nameDe: 'Frankfurt am Main', region: 'EU', lat: 50.1109, lng: 8.6821, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-6', nameFa: 'اشتوتگارت (آلمان)', nameDe: 'Stuttgart', region: 'EU', lat: 48.7758, lng: 9.1829, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-7', nameFa: 'دوسلدورف (آلمان)', nameDe: 'Düsseldorf', region: 'EU', lat: 51.2277, lng: 6.7735, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-8', nameFa: 'دورتموند (آلمان)', nameDe: 'Dortmund', region: 'EU', lat: 51.5136, lng: 7.4653, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-9', nameFa: 'اسن (آلمان)', nameDe: 'Essen', region: 'EU', lat: 51.4556, lng: 7.0116, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-10', nameFa: 'برمن (آلمان)', nameDe: 'Bremen', region: 'EU', lat: 53.0793, lng: 8.8017, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-11', nameFa: 'هانوفر (آلمان)', nameDe: 'Hannover', region: 'EU', lat: 52.3759, lng: 9.7320, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-12', nameFa: 'نورنبرگ (آلمان)', nameDe: 'Nürnberg', region: 'EU', lat: 49.4521, lng: 11.0767, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-13', nameFa: 'لایپزیگ (آلمان)', nameDe: 'Leipzig', region: 'EU', lat: 51.3397, lng: 12.3731, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-14', nameFa: 'درسدن (آلمان)', nameDe: 'Dresden', region: 'EU', lat: 51.0504, lng: 13.7373, tz: 'Europe/Berlin', stdOffset: 1.0 },
-                { id: 'eu-15', nameFa: 'وین (اتریش)', nameDe: 'Wien', region: 'EU', lat: 48.2082, lng: 16.3738, tz: 'Europe/Vienna', stdOffset: 1.0 },
-                { id: 'eu-16', nameFa: 'زوریخ (سوئیس)', nameDe: 'Zürich', region: 'EU', lat: 47.3769, lng: 8.5417, tz: 'Europe/Zurich', stdOffset: 1.0 },
-                { id: 'eu-17', nameFa: 'پاریس (فرانسه)', nameDe: 'Paris', region: 'EU', lat: 48.8566, lng: 2.3522, tz: 'Europe/Paris', stdOffset: 1.0 },
-                { id: 'eu-18', nameFa: 'آمستردام (هلند)', nameDe: 'Amsterdam', region: 'EU', lat: 52.3676, lng: 4.9041, tz: 'Europe/Amsterdam', stdOffset: 1.0 },
-                { id: 'eu-19', nameFa: 'بروکسل (بلژیک)', nameDe: 'Brüssel', region: 'EU', lat: 50.8503, lng: 4.3517, tz: 'Europe/Brussels', stdOffset: 1.0 },
-                { id: 'eu-20', nameFa: 'استکهلم (سوئد)', nameDe: 'Stockholm', region: 'EU', lat: 59.3293, lng: 18.0686, tz: 'Europe/Stockholm', stdOffset: 1.0 }
+            IR: [
+                mkCity('ir-1','تهران','Teheran','IR',35.6892,51.3890,'Asia/Tehran',3.5), mkCity('ir-2','مشهد','Maschhad','IR',36.2605,59.6168,'Asia/Tehran',3.5),
+                mkCity('ir-3','قم','Ghom','IR',34.6416,50.8746,'Asia/Tehran',3.5), mkCity('ir-4','اصفهان','Isfahan','IR',32.6546,51.6680,'Asia/Tehran',3.5),
+                mkCity('ir-5','تبریز','Täbris','IR',38.0962,46.2738,'Asia/Tehran',3.5), mkCity('ir-6','شیراز','Schiras','IR',29.5918,52.5837,'Asia/Tehran',3.5),
+                mkCity('ir-7','اهواز','Ahvaz','IR',31.3183,48.6706,'Asia/Tehran',3.5), mkCity('ir-8','کرج','Karadsch','IR',35.8400,50.9391,'Asia/Tehran',3.5),
+                mkCity('ir-9','کرمانشاه','Kermanschah','IR',34.3142,47.0650,'Asia/Tehran',3.5), mkCity('ir-10','رشت','Rascht','IR',37.2808,49.5832,'Asia/Tehran',3.5),
+                mkCity('ir-11','ارومیه','Urmia','IR',37.5527,45.0761,'Asia/Tehran',3.5), mkCity('ir-12','زاهدان','Zahedan','IR',29.4963,60.8629,'Asia/Tehran',3.5),
+                mkCity('ir-13','همدان','Hamadan','IR',34.7983,48.5146,'Asia/Tehran',3.5), mkCity('ir-14','کرمان','Kerman','IR',30.2839,57.0834,'Asia/Tehran',3.5),
+                mkCity('ir-15','یزد','Yazd','IR',31.8974,54.3569,'Asia/Tehran',3.5), mkCity('ir-16','اردبیل','Ardabil','IR',38.2498,48.2933,'Asia/Tehran',3.5),
+                mkCity('ir-17','بندرعباس','Bandar Abbas','IR',27.1832,56.2666,'Asia/Tehran',3.5), mkCity('ir-18','اراک','Arak','IR',34.0954,49.7013,'Asia/Tehran',3.5),
+                mkCity('ir-19','زنجان','Zandschan','IR',36.6736,48.4787,'Asia/Tehran',3.5), mkCity('ir-20','سنندج','Sanandadsch','IR',35.3219,46.9862,'Asia/Tehran',3.5),
+                mkCity('ir-21','قزوین','Qazvin','IR',36.2797,50.0049,'Asia/Tehran',3.5), mkCity('ir-22','خرم‌آباد','Chorramabad','IR',33.4878,48.3558,'Asia/Tehran',3.5),
+                mkCity('ir-23','گرگان','Gorgan','IR',36.8427,54.4426,'Asia/Tehran',3.5), mkCity('ir-24','ساری','Sari','IR',36.5633,53.0601,'Asia/Tehran',3.5),
+                mkCity('ir-25','بجنورد','Bodschnurd','IR',37.4747,57.3290,'Asia/Tehran',3.5), mkCity('ir-26','بیرجند','Birdschand','IR',32.8649,59.2262,'Asia/Tehran',3.5),
+                mkCity('ir-27','بوشهر','Buschehr','IR',28.9684,50.8385,'Asia/Tehran',3.5), mkCity('ir-28','شهرکرد','Schahr-e Kord','IR',32.3256,50.8644,'Asia/Tehran',3.5),
+                mkCity('ir-29','یاسوج','Yasudsch','IR',30.6682,51.5880,'Asia/Tehran',3.5), mkCity('ir-30','سمنان','Semnan','IR',35.5769,53.3971,'Asia/Tehran',3.5),
+                mkCity('ir-31','ایلام','Ilam','IR',33.6374,46.4227,'Asia/Tehran',3.5), mkCity('ir-32','کاشان','Kaschan','IR',33.9850,51.4100,'Asia/Tehran',3.5),
+                mkCity('ir-33','نیشابور','Nischapur','IR',36.2133,58.7958,'Asia/Tehran',3.5), mkCity('ir-34','سبزوار','Sabzevar','IR',36.2126,57.6819,'Asia/Tehran',3.5),
+                mkCity('ir-35','بابل','Babol','IR',36.5513,52.6790,'Asia/Tehran',3.5), mkCity('ir-36','آمل','Amol','IR',36.4696,52.3507,'Asia/Tehran',3.5),
+                mkCity('ir-37','گنبد کاووس','Gonbad-e Kavus','IR',37.2500,55.1672,'Asia/Tehran',3.5), mkCity('ir-38','چابهار','Tschahbahar','IR',25.2919,60.6430,'Asia/Tehran',3.5),
+                mkCity('ir-39','مهاباد','Mahabad','IR',36.7631,45.7222,'Asia/Tehran',3.5), mkCity('ir-40','مریوان','Marivan','IR',35.5269,46.1761,'Asia/Tehran',3.5),
+                mkCity('ir-41','پیرانشهر','Piranschahr','IR',36.7010,45.1413,'Asia/Tehran',3.5), mkCity('ir-42','خاش','Chasch','IR',28.2211,61.2158,'Asia/Tehran',3.5),
+                mkCity('ir-43','سراوان','Saravan','IR',27.3728,62.3342,'Asia/Tehran',3.5), mkCity('ir-44','تربت جام','Torbat-e Jam','IR',35.2439,60.6225,'Asia/Tehran',3.5),
+                mkCity('ir-45','بندر ترکمن','Bandar Torkaman','IR',36.9044,54.0706,'Asia/Tehran',3.5), mkCity('ir-46','بندر لنگه','Bandar Lengeh','IR',26.5579,54.8807,'Asia/Tehran',3.5),
+                mkCity('ir-47','آبادان','Abadan','IR',30.3392,48.3043,'Asia/Tehran',3.5), mkCity('ir-48','خرمشهر','Chorramschahr','IR',30.4397,48.1664,'Asia/Tehran',3.5),
+                mkCity('ir-49','دزفول','Dezful','IR',32.3811,48.4058,'Asia/Tehran',3.5), mkCity('ir-50','کازرون','Kazerun','IR',29.6195,51.6540,'Asia/Tehran',3.5)
+            ],
+            AF: [
+                mkCity('af-1','کابل','Kabul','AF',34.5553,69.2075,'Asia/Kabul',4.5), mkCity('af-2','هرات','Herat','AF',34.3482,62.1997,'Asia/Kabul',4.5),
+                mkCity('af-3','بلخ (مزار شریف)','Balkh / Masar-i-Scharif','AF',36.7581,67.1109,'Asia/Kabul',4.5), mkCity('af-4','قندهار','Kandahar','AF',31.6289,65.7372,'Asia/Kabul',4.5),
+                mkCity('af-5','ننگرهار (جلال‌آباد)','Nangarhar / Dschalalabad','AF',34.4342,70.4478,'Asia/Kabul',4.5), mkCity('af-6','کندوز','Kundus','AF',36.7286,68.8578,'Asia/Kabul',4.5),
+                mkCity('af-7','غزنی','Ghazni','AF',33.5539,68.4269,'Asia/Kabul',4.5), mkCity('af-8','بامیان','Bamyan','AF',34.8216,67.8273,'Asia/Kabul',4.5),
+                mkCity('af-9','خوست','Chost','AF',33.3395,69.9204,'Asia/Kabul',4.5), mkCity('af-10','بدخشان (فیض‌آباد)','Badachschan','AF',37.1166,70.5800,'Asia/Kabul',4.5),
+                mkCity('af-11','فراه','Farah','AF',32.3430,62.1164,'Asia/Kabul',4.5), mkCity('af-12','نیمروز (زرنج)','Nimrus','AF',30.9596,61.8604,'Asia/Kabul',4.5),
+                mkCity('af-13','غور (فیروزکوه)','Ghor','AF',34.5195,65.2509,'Asia/Kabul',4.5), mkCity('af-14','بادغیس (قلعه‌نو)','Badghis','AF',34.9874,63.1357,'Asia/Kabul',4.5),
+                mkCity('af-15','تخار (تالقان)','Takhar','AF',36.7361,69.5345,'Asia/Kabul',4.5), mkCity('af-16','بغلان (پلخمری)','Baghlan','AF',35.9453,68.7151,'Asia/Kabul',4.5),
+                mkCity('af-17','پروان (چاریکار)','Parwan','AF',35.0136,69.1714,'Asia/Kabul',4.5), mkCity('af-18','لغمان (مهترلام)','Laghman','AF',34.6897,70.1456,'Asia/Kabul',4.5),
+                mkCity('af-19','میدان وردک','Maidan Wardak','AF',34.4470,68.2210,'Asia/Kabul',4.5), mkCity('af-20','کاپیسا (محمود راقی)','Kapisa','AF',35.0189,69.6267,'Asia/Kabul',4.5),
+                mkCity('af-21','لوگر (پل علم)','Logar','AF',33.9986,69.0269,'Asia/Kabul',4.5), mkCity('af-22','پکتیا (گردیز)','Paktia','AF',33.5974,69.2259,'Asia/Kabul',4.5),
+                mkCity('af-23','پکتیکا (شرنه)','Paktika','AF',33.1277,68.7867,'Asia/Kabul',4.5), mkCity('af-24','کنر (اسعدآباد)','Kunar','AF',34.8731,71.1489,'Asia/Kabul',4.5),
+                mkCity('af-25','نورستان (پارون)','Nuristan','AF',35.4250,70.9219,'Asia/Kabul',4.5), mkCity('af-26','پنجشیر (بازارک)','Pandschschir','AF',35.2722,69.5150,'Asia/Kabul',4.5),
+                mkCity('af-27','دایکندی (نیلی)','Daikundi','AF',33.7294,66.0558,'Asia/Kabul',4.5), mkCity('af-28','ارزگان (ترین‌کوت)','Uruzgan','AF',32.6266,65.8736,'Asia/Kabul',4.5),
+                mkCity('af-29','زابل (قلات)','Zabul','AF',32.1057,66.9061,'Asia/Kabul',4.5), mkCity('af-30','هلمند (لشکرگاه)','Helmand','AF',31.5830,64.3600,'Asia/Kabul',4.5),
+                mkCity('af-31','فاریاب (میمنه)','Faryab','AF',35.9214,64.7836,'Asia/Kabul',4.5), mkCity('af-32','جوزجان (شبرغان)','Dschuzdschan','AF',36.6650,65.7522,'Asia/Kabul',4.5),
+                mkCity('af-33','سرپل','Sar-e Pol','AF',36.2156,65.9325,'Asia/Kabul',4.5), mkCity('af-34','سمنگان (آیبک)','Samangan','AF',36.2647,68.0156,'Asia/Kabul',4.5)
             ]
         };
 
         const ALL_CITIES = [
-            ...CITIES_BY_REGION.AF,
-            ...CITIES_BY_REGION.IR,
+            ...CITIES_BY_REGION.DE,
             ...CITIES_BY_REGION.TR,
-            ...CITIES_BY_REGION.EU
+            ...CITIES_BY_REGION.IR,
+            ...CITIES_BY_REGION.AF
         ];
 
         const JUZ_METADATA = [
@@ -868,7 +1100,6 @@
             [111,'المسد','Al-Masad','مکی',5],[112,'الاخلاص','Al-Ikhlas','مکی',4],[113,'الفلق','Al-Falaq','مکی',5],[114,'الناس','An-Nas','مکی',6]
         ];
 
-        // Islamic Occasions & Events across all 12 Hijri Months (Sunni & Shia)
         const ISLAMIC_OCCASIONS = [
             { month: 1, day: '۱ محرم', sect: 'both', titleFa: 'آغاز سال نو هجری قمری', titleDe: 'Islamisches Neujahr (1. Muharram)', descFa: 'آغاز سال هجری قمری و یادآور هجرت تاریخی پیامبر اکرم ﷺ از مکه به مدینه.', descDe: 'Beginn des islamischen Mondjahres und Erinnerung an die Hidschra.' },
             { month: 1, day: '۹ محرم (تاسوعا)', sect: 'shia', titleFa: 'تاسوعای حسینی', titleDe: 'Tasua (9. Muharram)', descFa: 'روز وفاداری حضرت ابوالفضل العباس (ع) و محاصره کاروان امام حسین (ع) در کربلا.', descDe: 'Gedenktag an Abbas ibn Ali und die Belagerung in Kerbela.' },
@@ -1027,6 +1258,7 @@
         ];
 
         // Runtime State
+        let activeLang = 'fa';
         let activeTab = 'prayer';
         let activeSect = 'sunni'; // 'sunni' | 'shia'
         let sunniSubSchool = 'hanafi'; // 'hanafi' | 'shafii' | 'maliki' | 'hanbali'
@@ -1055,7 +1287,7 @@
         let audioCtx = null;
 
         // =====================================================================
-        // 2. PERSISTENCE, TOAST, CLIPBOARD & AUDIO HELPERS
+        // 2. PERSISTENCE, LANGUAGE SWITCHER, TOAST & AUDIO HELPERS
         // =====================================================================
         function loadSavedState() {
             try {
@@ -1069,6 +1301,7 @@
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    activeLang,
                     activeTab,
                     activeSect,
                     sunniSubSchool,
@@ -1083,6 +1316,30 @@
                     tasbihDhikrIndex
                 }));
             } catch (e) {}
+        }
+
+        function setLanguage(langCode) {
+            const cfg = UI_TRANSLATIONS[langCode] || UI_TRANSLATIONS.fa;
+            activeLang = UI_TRANSLATIONS[langCode] ? langCode : 'fa';
+            saveState();
+
+            document.documentElement.lang = activeLang;
+            document.documentElement.dir = cfg.dir;
+            document.body.dir = cfg.dir;
+
+            const sel = document.getElementById('languageSwitcher');
+            if (sel) sel.value = activeLang;
+
+            const brandEl = document.getElementById('brandTitleText');
+            if (brandEl) brandEl.textContent = cfg.brand;
+
+            const installEl = document.getElementById('installBtnText');
+            if (installEl) installEl.textContent = cfg.install;
+
+            document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+                const tKey = btn.getAttribute('data-tab');
+                if (cfg.tabs[tKey]) btn.textContent = cfg.tabs[tKey];
+            });
         }
 
         function showToast(msg) {
@@ -1192,9 +1449,10 @@
         }
 
         // =====================================================================
-        // 3. LIVE CLOCKS, ASTRONOMICAL PRAYER TIMES (SUNNI & SHIA) & ADHAN
+        // 3. LIVE CLOCKS (AF 12h, IR 12h, TR 24h, DE 24h) & PRAYER TIMES
         // =====================================================================
-        const SHAMSI_MONTHS = ['حمل', 'ثور', 'جوزا', 'سرطان', 'اسد', 'سنبله', 'میزان', 'عقرب', 'قوس', 'جدی', 'دلو', 'حوت'];
+        const IRAN_SHAMSI_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+        const AF_SHAMSI_MONTHS = ['حمل', 'ثور', 'جوزا', 'سرطان', 'اسد', 'سنبله', 'میزان', 'عقرب', 'قوس', 'جدی', 'دلو', 'حوت'];
         const WEEKDAYS_FA = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'];
 
         function getZonedParts(dateObj, timeZone) {
@@ -1231,7 +1489,7 @@
             }
         }
 
-        function gregorianToShamsi(gy, gm, gd) {
+        function gregorianToSolarHijri(gy, gm, gd, monthNames) {
             const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
             let jy = gy > 1600 ? 979 : 0;
             gy -= gy > 1600 ? 1600 : 621;
@@ -1247,10 +1505,28 @@
             }
             const jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
             const jd = days < 186 ? 1 + (days % 31) : 1 + ((days - 186) % 30);
-            return { jy, jm, jd, monthName: SHAMSI_MONTHS[jm - 1] };
+            return { jy, jm, jd, monthName: monthNames[jm - 1] };
         }
 
-        // Accurate Astronomical Calculation for Sunni (Hanafi/Shafi'i/Maliki/Hanbali) and Shia Ja'fari
+        function format12HourStr(h24, m, s = null) {
+            const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+            const period = h24 >= 12 ? 'ب.ظ / PM' : 'ق.ظ / AM';
+            const mm = String(m).padStart(2, '0');
+            if (s !== null) {
+                return `${String(h12).padStart(2, '0')}:${mm}:${String(s).padStart(2, '0')} ${period}`;
+            }
+            return `${String(h12).padStart(2, '0')}:${mm} ${period}`;
+        }
+
+        function format24HourStr(h24, m, s = null) {
+            const hh = String(h24).padStart(2, '0');
+            const mm = String(m).padStart(2, '0');
+            if (s !== null) {
+                return `${hh}:${mm}:${String(s).padStart(2, '0')}`;
+            }
+            return `${hh}:${mm}`;
+        }
+
         function computePrayerMinutes(city, dayOfYear, sect, subSchool) {
             const lat = city.lat;
             const lng = city.lng;
@@ -1272,32 +1548,26 @@
 
             const solarNoonMin = 720 + (tzOffset * 60 - lng * 4) - eqTimeMin;
 
-            // Sunrise & Sunset (-0.833 deg refraction)
             const haSun = hourAngleForElevation(-0.833);
             const sunriseMin = solarNoonMin - haSun * 60;
             const sunsetMin = solarNoonMin + haSun * 60;
 
-            // Fajr: Shia Ja'fari uses 16° (Leva Institute Qom) or 17.7° (Tehran); Sunni uses 18°
             const fajrElev = sect === 'shia' ? -16.5 : -18.0;
             const fajrMin = solarNoonMin - hourAngleForElevation(fajrElev) * 60;
             const suhoorEndMin = fajrMin - (sect === 'shia' ? 10 : 8);
 
-            // Asr: Hanafi shadow factor = 2, Shafi'i/Maliki/Hanbali & Shia = 1
             const shadowFactor = (sect === 'sunni' && subSchool === 'hanafi') ? 2 : 1;
             const zenithRad = Math.abs(latRad - declRad);
             const asrAltDeg = (Math.atan(1 / (shadowFactor + Math.tan(zenithRad))) * 180) / Math.PI;
             const asrMin = solarNoonMin + hourAngleForElevation(asrAltDeg) * 60;
 
-            // Maghrib / Iftar: Sunni = Sunset + 2m; Shia = Sunset until eastern redness disappears (~4.5° below horizon, ~16-18 min after sunset)
             const maghribMin = sect === 'shia'
                 ? solarNoonMin + hourAngleForElevation(-4.5) * 60
                 : sunsetMin + 2;
 
-            // Isha: Sunni = 17.5° below horizon; Shia = 14° below horizon
             const ishaElev = sect === 'shia' ? -14.0 : -17.5;
             const ishaMin = solarNoonMin + hourAngleForElevation(ishaElev) * 60;
 
-            // Midnight: Shia = midpoint between Sunset and Fajr; Sunni = midpoint between Sunset and Sunrise
             const nextMorning = (sect === 'shia' ? fajrMin : sunriseMin) + 1440;
             const midnightMin = (sunsetMin + nextMorning) / 2;
 
@@ -1317,45 +1587,39 @@
         function formatMinutesDisplay(totalMin, use12h = false) {
             const norm = ((Math.round(totalMin) % 1440) + 1440) % 1440;
             const h24 = Math.floor(norm / 60);
-            const mm = String(norm % 60).padStart(2, '0');
-            if (use12h) {
-                const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-                const suffix = h24 >= 12 ? 'ب.ظ' : 'ق.ظ';
-                return `${String(h12).padStart(2, '0')}:${mm} ${suffix}`;
-            }
-            return `${String(h24).padStart(2, '0')}:${mm}`;
+            const mm = norm % 60;
+            return use12h ? format12HourStr(h24, mm, null) : format24HourStr(h24, mm, null);
         }
 
         function updateLiveClocksAndCountdown() {
             const now = new Date();
 
-            // 1. Afghanistan Clock (12h + Solar Hijri)
+            // 1. Afghanistan Clock (12-hour format + Afghanistan calendar & weekday)
             const af = getZonedParts(now, 'Asia/Kabul');
-            const afShamsi = gregorianToShamsi(af.year, af.month, af.day);
-            const afH12 = af.hour % 12 === 0 ? 12 : af.hour % 12;
-            const afAmPm = af.hour >= 12 ? 'ب.ظ' : 'ق.ظ';
-            document.getElementById('clockTime-AF').textContent = `${String(afH12).padStart(2, '0')}:${String(af.minute).padStart(2, '0')}:${String(af.second).padStart(2, '0')} ${afAmPm}`;
-            document.getElementById('clockDate-AF').textContent = `${afShamsi.jd} ${afShamsi.monthName} ${afShamsi.jy} هـ.ش • ${af.year}/${String(af.month).padStart(2, '0')}/${String(af.day).padStart(2, '0')}`;
+            const afShamsi = gregorianToSolarHijri(af.year, af.month, af.day, AF_SHAMSI_MONTHS);
+            const afWeekday = WEEKDAYS_FA[new Date(Date.UTC(af.year, af.month - 1, af.day)).getUTCDay()];
+            document.getElementById('clockTime-AF').textContent = format12HourStr(af.hour, af.minute, af.second);
+            document.getElementById('clockDate-AF').textContent = `${afWeekday} • ${afShamsi.jd} ${afShamsi.monthName} ${afShamsi.jy} هـ.ش`;
 
-            // 2. Iran Clock (24h + Solar Hijri)
+            // 2. Iran Clock (12-hour format + Iran Solar Hijri calendar & month)
             const ir = getZonedParts(now, 'Asia/Tehran');
-            const irShamsi = gregorianToShamsi(ir.year, ir.month, ir.day);
-            document.getElementById('clockTime-IR').textContent = `${String(ir.hour).padStart(2, '0')}:${String(ir.minute).padStart(2, '0')}:${String(ir.second).padStart(2, '0')}`;
-            document.getElementById('clockDate-IR').textContent = `${irShamsi.jd} ${irShamsi.monthName} ${irShamsi.jy} هـ.ش • ${ir.year}/${String(ir.month).padStart(2, '0')}/${String(ir.day).padStart(2, '0')}`;
+            const irShamsi = gregorianToSolarHijri(ir.year, ir.month, ir.day, IRAN_SHAMSI_MONTHS);
+            const irWeekday = WEEKDAYS_FA[new Date(Date.UTC(ir.year, ir.month - 1, ir.day)).getUTCDay()];
+            document.getElementById('clockTime-IR').textContent = format12HourStr(ir.hour, ir.minute, ir.second);
+            document.getElementById('clockDate-IR').textContent = `${irWeekday} • ${irShamsi.jd} ${irShamsi.monthName} ${irShamsi.jy} هـ.ش (ایران)`;
 
-            // 3. Turkey Clock (24h)
+            // 3. Turkey Clock (24-hour format)
             const tr = getZonedParts(now, 'Europe/Istanbul');
-            const trW = WEEKDAYS_FA[new Date(Date.UTC(tr.year, tr.month - 1, tr.day)).getUTCDay()];
-            document.getElementById('clockTime-TR').textContent = `${String(tr.hour).padStart(2, '0')}:${String(tr.minute).padStart(2, '0')}:${String(tr.second).padStart(2, '0')}`;
-            document.getElementById('clockDate-TR').textContent = `${trW} • ${tr.year}/${String(tr.month).padStart(2, '0')}/${String(tr.day).padStart(2, '0')}`;
+            const trWeekday = WEEKDAYS_FA[new Date(Date.UTC(tr.year, tr.month - 1, tr.day)).getUTCDay()];
+            document.getElementById('clockTime-TR').textContent = format24HourStr(tr.hour, tr.minute, tr.second);
+            document.getElementById('clockDate-TR').textContent = `${trWeekday} • ${tr.year}/${String(tr.month).padStart(2, '0')}/${String(tr.day).padStart(2, '0')}`;
 
-            // 4. Europe / Germany Clock (24h)
+            // 4. Germany / Europe Clock (24-hour format)
             const eu = getZonedParts(now, 'Europe/Berlin');
-            const euW = WEEKDAYS_FA[new Date(Date.UTC(eu.year, eu.month - 1, eu.day)).getUTCDay()];
-            document.getElementById('clockTime-EU').textContent = `${String(eu.hour).padStart(2, '0')}:${String(eu.minute).padStart(2, '0')}:${String(eu.second).padStart(2, '0')}`;
-            document.getElementById('clockDate-EU').textContent = `${euW} • ${eu.year}/${String(eu.month).padStart(2, '0')}/${String(eu.day).padStart(2, '0')}`;
+            const euWeekday = WEEKDAYS_FA[new Date(Date.UTC(eu.year, eu.month - 1, eu.day)).getUTCDay()];
+            document.getElementById('clockTime-EU').textContent = format24HourStr(eu.hour, eu.minute, eu.second);
+            document.getElementById('clockDate-EU').textContent = `${euWeekday} • ${eu.year}/${String(eu.month).padStart(2, '0')}/${String(eu.day).padStart(2, '0')}`;
 
-            // Highlight active region clock card
             ['AF', 'IR', 'TR', 'EU'].forEach((reg) => {
                 const card = document.getElementById(`clockCard-${reg}`);
                 if (!card) return;
@@ -1364,7 +1628,6 @@
                     : 'rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-3.5 transition';
             });
 
-            // Live Countdown to Next Prayer / Iftar / Sahoor
             const cityParts = getZonedParts(now, activeCity.tz);
             const startOfYear = Date.UTC(cityParts.year, 0, 1);
             const curDayUtc = Date.UTC(cityParts.year, cityParts.month - 1, cityParts.day);
@@ -1395,9 +1658,10 @@
             const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
             const ss = String(diffSec % 60).padStart(2, '0');
 
+            const use12hForCity = activeCity.region === 'AF' || activeCity.region === 'IR';
             document.getElementById('nextPrayerTitle').textContent = `زمان باقی‌مانده تا ${nextEvent.label}:`;
             document.getElementById('nextPrayerCountdown').textContent = `${hh}:${mm}:${ss}`;
-            document.getElementById('nextPrayerSubInfo').textContent = `شهر: ${activeCity.nameFa} (${activeCity.nameDe}) • افطار: ${formatMinutesDisplay(mins.maghrib, activeCity.region === 'AF')}`;
+            document.getElementById('nextPrayerSubInfo').textContent = `شهر: ${activeCity.nameFa} (${activeCity.nameDe}) • افطار: ${formatMinutesDisplay(mins.maghrib, use12hForCity)}`;
         }
 
         function playAdhanAudio(sectType) {
@@ -1405,7 +1669,6 @@
             const audioEl = document.getElementById('adhanAudioElement');
             const statusEl = document.getElementById('adhanPlayerStatus');
 
-            // Reliable public Adhan audio streams + offline Arabic recitation fallback
             const url = sectType === 'shia'
                 ? 'https://www.islamcan.com/audio/adhan/azan2.mp3'
                 : 'https://www.islamcan.com/audio/adhan/azan1.mp3';
@@ -1439,12 +1702,12 @@
             }
 
             showToast(sectType === 'shia'
-                ? '🔊 پخش اذان مذهب شیعه (همراه با حی علی خیر العمل)'
+                ? '🔊 پخش اذان مذهب شیعه'
                 : '🔊 پخش اذان اهل سنت و جماعت');
         }
 
         // =====================================================================
-        // 4. SECT, REGION & CITY UI RENDERERS
+        // 4. SECT, REGION & CITY SEARCH UI RENDERERS
         // =====================================================================
         function setActiveSect(sect) {
             activeSect = sect === 'shia' ? 'shia' : 'sunni';
@@ -1464,7 +1727,6 @@
                 subBar.classList.add('hidden');
             }
 
-            // Sync occasions filter automatically to active sect
             occasionSectFilter = activeSect;
             updateSectLabelsAndTables();
             renderIslamicOccasions();
@@ -1482,6 +1744,23 @@
             updateSectLabelsAndTables();
         }
 
+        function filterCityDropdown() {
+            const list = CITIES_BY_REGION[activeRegion] || CITIES_BY_REGION.AF;
+            const q = (document.getElementById('citySearchInput')?.value || '').trim().toLowerCase();
+            const matches = q
+                ? list.filter((c) => c.nameFa.toLowerCase().includes(q) || c.nameDe.toLowerCase().includes(q))
+                : list;
+
+            const selectEl = document.getElementById('cityDropdownSelect');
+            if (!selectEl) return;
+            const finalList = matches.length ? matches : list;
+            selectEl.innerHTML = finalList.map((c) => `
+                <option value="${c.id}" ${c.id === activeCity.id ? 'selected' : ''}>
+                    ${c.nameFa} — ${c.nameDe}
+                </option>
+            `).join('');
+        }
+
         function selectRegion(reg) {
             activeRegion = CITIES_BY_REGION[reg] ? reg : 'AF';
             document.querySelectorAll('.region-tab-btn').forEach((btn) => {
@@ -1492,18 +1771,12 @@
             });
 
             const list = CITIES_BY_REGION[activeRegion];
-            const selectEl = document.getElementById('cityDropdownSelect');
-            if (selectEl) {
-                selectEl.innerHTML = list.map((c) => `
-                    <option value="${c.id}" ${c.id === activeCity.id ? 'selected' : ''}>
-                        ${c.nameFa} — ${c.nameDe}
-                    </option>
-                `).join('');
-            }
-
             if (!list.some((c) => c.id === activeCity.id)) {
                 activeCity = list[0];
             }
+            const searchEl = document.getElementById('citySearchInput');
+            if (searchEl) searchEl.value = '';
+            filterCityDropdown();
             saveState();
             updateSectLabelsAndTables();
         }
@@ -1530,7 +1803,7 @@
             document.getElementById('headerLocationLabel').textContent = `${activeCity.nameFa} (${activeCity.nameDe})`;
             document.getElementById('countdownSectLabel').textContent = sectTitle;
 
-            const use12h = activeCity.region === 'AF';
+            const use12h = activeCity.region === 'AF' || activeCity.region === 'IR';
             const now = new Date();
             const cityParts = getZonedParts(now, activeCity.tz);
             const startOfYear = Date.UTC(cityParts.year, 0, 1);
@@ -1540,7 +1813,7 @@
             const mins = computePrayerMinutes(activeCity, doy, activeSect, sunniSubSchool);
 
             document.getElementById('prayerTabHeading').textContent = `🕌 اوقات شرعی امروز ${activeCity.nameFa} — ${sectTitle}`;
-            document.getElementById('prayerTabSubheading').textContent = `مختصات جغرافیایی: ${activeCity.lat.toFixed(2)}°N, ${activeCity.lng.toFixed(2)}°E • منطقه زمانی: ${activeCity.tz}`;
+            document.getElementById('prayerTabSubheading').textContent = `مختصات: ${activeCity.lat.toFixed(2)}°N, ${activeCity.lng.toFixed(2)}°E • قالب ساعت: ${use12h ? '۱۲ ساعته' : '۲۴ ساعته'}`;
 
             const cards = activeSect === 'shia'
                 ? [
@@ -1570,13 +1843,13 @@
                 }">
                     <div class="text-xl mb-1">${c.icon}</div>
                     <div class="text-[11px] sm:text-xs font-bold text-slate-600">${c.title}</div>
-                    <div class="text-base sm:text-lg font-extrabold text-emerald-950 mt-1 tabular-nums">${c.time}</div>
+                    <div class="text-sm sm:text-base font-extrabold text-emerald-950 mt-1 tabular-nums">${c.time}</div>
                 </div>
             `).join('');
 
             document.getElementById('sectCalculationNoteBox').innerHTML = activeSect === 'shia'
-                ? `<strong>📘 توضیح محاسبه مذهب شیعه جعفری:</strong> در فقه جعفری، اذان صبح بر اساس زاویه ۱۶.۵ درجه زیر افق محاسبه می‌شود و وقت اذان مغرب و افطار پس از غروب آفتاب و زوال سرخی مشرق (۴.۵ درجه زیر افق، حدود ۱۶ تا ۱۸ دقیقه بعد از غروب) آغاز می‌گردد. همچنین نیمه‌شب شرعی فاصله میانی میان غروب آفتاب تا اذان صبح است.`
-                : `<strong>📗 توضیح محاسبه ${sectTitle}:</strong> در مذهب اهل سنت، اذان مغرب و افطار بلافاصله پس از غروب کامل قرص خورشید آغاز می‌شود. در مذهب حنفی وقت نماز عصر با دو برابر شدن سایه شاخص (مثل ثانی) و در مذاهب شافعی، مالکی و حنبلی با یک برابر شدن سایه (مثل اول) آغاز می‌گردد.`;
+                ? `<strong>📘 توضیح محاسبه مذهب شیعه جعفری (${activeCity.nameFa}):</strong> اذان صبح بر اساس زاویه ۱۶.۵ درجه و اذان مغرب و افطار پس از غروب آفتاب و زوال سرخی مشرق محاسبه می‌شود.`
+                : `<strong>📗 توضیح محاسبه ${sectTitle} (${activeCity.nameFa}):</strong> مناسب برای پیروان اهل سنت در ${activeCity.nameFa} (شامل اهل سنت در ایران، افغانستان، ترکیه و آلمان). عصر در حنفی مثل ثانی و در شافعی، مالکی و حنبلی مثل اول است.`;
 
             renderRamadanTable(use12h);
             updateLiveClocksAndCountdown();
@@ -1614,6 +1887,7 @@
                     <th class="py-3 px-2 border border-emerald-800">اذان عشا</th>
                 `;
 
+            const monthNames = activeCity.region === 'IR' ? IRAN_SHAMSI_MONTHS : AF_SHAMSI_MONTHS;
             const startUtc = Date.UTC(2027, 1, 8);
             const yearStartUtc = Date.UTC(2027, 0, 1);
             let html = '';
@@ -1624,7 +1898,7 @@
                 const gy = dt.getUTCFullYear();
                 const gm = dt.getUTCMonth() + 1;
                 const gd = dt.getUTCDate();
-                const sh = gregorianToShamsi(gy, gm, gd);
+                const sh = gregorianToSolarHijri(gy, gm, gd, monthNames);
                 const doy = Math.floor((dUtc - yearStartUtc) / 86400000) + 1;
                 const pt = computePrayerMinutes(activeCity, doy, activeSect, sunniSubSchool);
 
@@ -1664,7 +1938,7 @@
         }
 
         // =====================================================================
-        // 5. QURAN (30 JUZ & 114 SURAHS) WITH 5 RECITERS & TRANSLATIONS
+        // 5. QURAN (30 JUZ & 114 SURAHS) WITH JUZ START + "توقف" CONTROLS
         // =====================================================================
         function changeReciter(rec) {
             currentReciter = RECITER_INFO[rec] ? rec : 'ar.alafasy';
@@ -1694,22 +1968,50 @@
         }
 
         function initJuzUI() {
-            const grid = document.getElementById('juzSelectorGrid');
+            const listEl = document.getElementById('juzStartStopList');
             const sel = document.getElementById('juzSelect');
-            if (!grid || !sel) return;
+            const markersBar = document.getElementById('surahJuzMarkersBar');
+            if (!listEl || !sel) return;
 
-            grid.innerHTML = JUZ_METADATA.map((j) => `
-                <button type="button" id="juzBtn-${j.juz}" onclick="selectJuzNumber(${j.juz}, false)" class="py-2 px-1.5 rounded-xl border text-xs font-extrabold cursor-pointer transition text-center ${
-                    j.juz === currentJuzNumber ? 'bg-emerald-700 text-white border-emerald-800' : 'bg-white hover:bg-emerald-50 text-slate-800 border-slate-200'
-                }">
-                    <div>پاره ${j.juz}</div>
-                    <div class="text-[10px] font-normal truncate opacity-85">${j.nameAr}</div>
-                </button>
-            `).join('');
+            listEl.innerHTML = JUZ_METADATA.map((j) => {
+                const surahObj = ALL_114_SURAHS[j.startSurah - 1] || ALL_114_SURAHS[0];
+                const isAct = j.juz === currentJuzNumber;
+                return `
+                    <div id="juzRow-${j.juz}" class="rounded-xl border p-2.5 flex items-center justify-between gap-2 transition ${
+                        isAct ? 'bg-emerald-50 border-emerald-600 shadow-sm' : 'bg-white border-slate-200'
+                    }">
+                        <button type="button" onclick="selectJuzNumber(${j.juz}, true)" class="text-start flex-1 cursor-pointer">
+                            <div class="text-xs font-extrabold text-emerald-950">پاره ${j.juz}: ${j.nameAr}</div>
+                            <div class="text-[11px] text-slate-600">شروع: سوره ${surahObj[1]} • آیه ${j.startAyah}</div>
+                        </button>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="selectJuzNumber(${j.juz}, true)" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold cursor-pointer">▶️ پخش</button>
+                            <button type="button" onclick="stopAllAudioPlayback()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold cursor-pointer">⏹️ توقف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
             sel.innerHTML = JUZ_METADATA.map((j) => `
-                <option value="${j.juz}" ${j.juz === currentJuzNumber ? 'selected' : ''}>پاره ${j.juz} — ${j.nameAr} (${j.nameDe})</option>
+                <option value="${j.juz}" ${j.juz === currentJuzNumber ? 'selected' : ''}>پاره ${j.juz} — ${j.nameAr}</option>
             `).join('');
+
+            if (markersBar) {
+                markersBar.innerHTML = JUZ_METADATA.map((j) => {
+                    const surahObj = ALL_114_SURAHS[j.startSurah - 1] || ALL_114_SURAHS[0];
+                    return `
+                        <div class="rounded-xl bg-white border border-amber-300/80 px-3 py-2 flex items-center justify-between gap-2">
+                            <button type="button" onclick="selectSurah(${j.startSurah}, 'verses')" class="text-start flex-1 cursor-pointer">
+                                <div class="text-xs font-extrabold text-emerald-950">شروع پاره ${j.juz} (${j.nameAr})</div>
+                                <div class="text-[11px] text-slate-600">سوره ${j.startSurah}. ${surahObj[1]} • آیه ${j.startAyah}</div>
+                            </button>
+                            <button type="button" onclick="stopAllAudioPlayback()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold shrink-0 cursor-pointer">
+                                ⏹️ توقف
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
         }
 
         function buildJuzFallback(juzNum) {
@@ -1764,10 +2066,10 @@
             saveState();
 
             JUZ_METADATA.forEach((j) => {
-                const b = document.getElementById(`juzBtn-${j.juz}`);
-                if (b) {
-                    b.className = `py-2 px-1.5 rounded-xl border text-xs font-extrabold cursor-pointer transition text-center ${
-                        j.juz === currentJuzNumber ? 'bg-emerald-700 text-white border-emerald-800' : 'bg-white hover:bg-emerald-50 text-slate-800 border-slate-200'
+                const row = document.getElementById(`juzRow-${j.juz}`);
+                if (row) {
+                    row.className = `rounded-xl border p-2.5 flex items-center justify-between gap-2 transition ${
+                        j.juz === currentJuzNumber ? 'bg-emerald-50 border-emerald-600 shadow-sm' : 'bg-white border-slate-200'
                     }`;
                 }
             });
@@ -1775,7 +2077,8 @@
             if (sel) sel.value = String(currentJuzNumber);
 
             const meta = JUZ_METADATA[currentJuzNumber - 1];
-            document.getElementById('activeJuzTitle').textContent = `پاره ${currentJuzNumber}: ${meta.nameAr} (${meta.nameDe})`;
+            const surahObj = ALL_114_SURAHS[meta.startSurah - 1] || ALL_114_SURAHS[0];
+            document.getElementById('activeJuzTitle').textContent = `پاره ${currentJuzNumber}: ${meta.nameAr} (شروع: سوره ${surahObj[1]} آیه ${meta.startAyah})`;
             document.getElementById('activeJuzMeta').textContent = 'در حال بارگذاری آیات و ترجمه‌ها...';
 
             const verses = await fetchJuzData(currentJuzNumber);
@@ -1788,6 +2091,7 @@
                         <div class="flex items-center gap-1.5">
                             <button type="button" onclick="copyJuzVerse(${idx})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">📋 کپی</button>
                             <button type="button" onclick="playJuzVerseAt(${currentJuzNumber}, ${idx}, true)" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">▶️ پخش</button>
+                            <button type="button" onclick="stopAllAudioPlayback()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">⏹️ توقف</button>
                         </div>
                     </div>
                     <div class="font-arabic text-xl sm:text-2xl text-emerald-950">${v.arabic}</div>
@@ -1849,7 +2153,6 @@
             }
         }
 
-        // 114 Surahs
         function buildSurahFallback(surahNum) {
             const info = ALL_114_SURAHS[surahNum - 1] || ALL_114_SURAHS[0];
             return Array.from({ length: Math.min(7, info[4]) }, (_, i) => ({
@@ -1903,24 +2206,34 @@
             saveState();
             renderSurahsList();
 
-            document.getElementById('activeSurahHeading').textContent = `${info[0]}. ${info[1]} (${info[2]})`;
+            const matchingJuz = JUZ_METADATA.find((j) => j.startSurah === info[0]);
+            const juzNote = matchingJuz ? ` • شروع پاره ${matchingJuz.juz} (${matchingJuz.nameAr})` : '';
+
+            document.getElementById('activeSurahHeading').textContent = `${info[0]}. ${info[1]} (${info[2]})${juzNote}`;
             document.getElementById('activeSurahInfo').textContent = `${info[3]} • ${info[4]} آیه • متن عربی و ترجمه فارسی و آلمانی`;
 
             const verses = await fetchSurahData(info[0]);
-            document.getElementById('activeSurahVersesList').innerHTML = verses.map((v, idx) => `
-                <div id="surahVerse-${idx}" class="rounded-xl bg-emerald-900/70 border border-emerald-700/70 p-3.5 space-y-1.5 transition">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-emerald-950 text-amber-200">آیه ${v.numberInSurah}</span>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="copySurahVerse(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-amber-100 text-xs font-bold cursor-pointer">📋 کپی</button>
-                            <button type="button" onclick="playSurahVerseByVerse(${currentSurahNumber}, ${idx}, true)" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold cursor-pointer">▶️ پخش</button>
+            document.getElementById('activeSurahVersesList').innerHTML = verses.map((v, idx) => {
+                const juzStartHere = JUZ_METADATA.find((j) => j.startSurah === info[0] && j.startAyah === v.numberInSurah);
+                return `
+                    <div id="surahVerse-${idx}" class="rounded-xl bg-emerald-900/70 border border-emerald-700/70 p-3.5 space-y-1.5 transition">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-emerald-950 text-amber-200">آیه ${v.numberInSurah}</span>
+                                ${juzStartHere ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-400 text-emerald-950">🔖 شروع پاره ${juzStartHere.juz}: ${juzStartHere.nameAr}</span>` : ''}
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="copySurahVerse(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-amber-100 text-xs font-bold cursor-pointer">📋 کپی</button>
+                                <button type="button" onclick="playSurahVerseByVerse(${currentSurahNumber}, ${idx}, true)" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold cursor-pointer">▶️ پخش</button>
+                                <button type="button" onclick="stopAllAudioPlayback()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">⏹️ توقف</button>
+                            </div>
                         </div>
+                        <div class="font-arabic text-lg sm:text-xl text-white">${v.arabic}</div>
+                        <div class="text-xs sm:text-sm text-emerald-100">🇮🇷 ${v.fa}</div>
+                        <div class="text-xs sm:text-sm text-emerald-200/90" dir="ltr">🇩🇪 ${v.de}</div>
                     </div>
-                    <div class="font-arabic text-lg sm:text-xl text-white">${v.arabic}</div>
-                    <div class="text-xs sm:text-sm text-emerald-100">🇮🇷 ${v.fa}</div>
-                    <div class="text-xs sm:text-sm text-emerald-200/90" dir="ltr">🇩🇪 ${v.de}</div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
 
             if (autoMode === 'full') playSurahFullAudio(info[0], true);
             else if (autoMode === 'verses') playSurahVerseByVerse(info[0], 0, true);
@@ -2033,7 +2346,7 @@
         }
 
         // =====================================================================
-        // 6. ISLAMIC OCCASIONS (12 HIJRI MONTHS), FIQH, KALIMAS, DUAS & TASBIH
+        // 6. ISLAMIC OCCASIONS, FIQH, KALIMAS, DUAS & TASBIH
         // =====================================================================
         function setOccasionSectFilter(filterVal) {
             occasionSectFilter = filterVal;
@@ -2169,7 +2482,6 @@
             `).join('');
         }
 
-        // Digital Tasbih
         function updateTasbihUI() {
             const dhikr = TASBIH_DHIKRS[tasbihDhikrIndex] || TASBIH_DHIKRS[0];
             document.getElementById('tasbihDhikrLabel').textContent = dhikr.ar;
@@ -2287,6 +2599,7 @@
         // =====================================================================
         function initApp() {
             const saved = loadSavedState();
+            activeLang = saved.activeLang || 'fa';
             activeTab = saved.activeTab || 'prayer';
             activeSect = saved.activeSect === 'shia' ? 'shia' : 'sunni';
             sunniSubSchool = saved.sunniSubSchool || 'hanafi';
@@ -2304,6 +2617,7 @@
                 btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
             });
 
+            setLanguage(activeLang);
             bindSurahTimeLabels();
             changeReciter(currentReciter);
             changePlaybackSpeed(currentPlaybackSpeed);
